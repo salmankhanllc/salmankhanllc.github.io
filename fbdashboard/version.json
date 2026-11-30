@@ -1,7 +1,1 @@
-{
-  "versionCode": 39,
-  "versionName": "2.15.0",
-  "apkUrl": "https://github.com/salmankhanllc/salmankhanllc.github.io/releases/download/fbdashboard-v2.15.0/FBDashboard.apk",
-  "exeUrl": "https://github.com/salmankhanllc/salmankhanllc.github.io/releases/download/fbdashboard-v2.15.0/FBDashboard-Portable.exe",
-  "notes": "Naya design 'Solar Orbit': safed porcelain rang, suraj gradient, har Page ki Orbit Ring (aaj ki posts), Home hero card, mobile bottom navigation, laptop par tabs + control panel. Notes ab Sheet jaisi table hai \u2014 Status, Name, UID, Email, Password, ID name, Page name, 2FA, custom columns, category filter + search. Naya Master Running/Stop switch (Auto Post + Auto RePost). Notifications ki durusti aur YouTube downloader ka khud-theek hone wala nizam bhi shamil hai."
-}
+{"versionCode": 40, "versionName": "2.16.0", "apkUrl": "https://github.com/salmankhanllc/salmankhanllc.github.io/releases/download/fbdashboard-v2.16.0/FBDashboard.apk", "exeUrl": "https://github.com/salmankhanllc/salmankhanllc.github.io/releases/download/fbdashboard-v2.16.0/FBDashboard-Portable.exe", "notes": "Phone se ab PC ke emulator ka control: phone app ke menu (⋮) mein naya 'PC Emulator' — PC ka address daal kar phone se hi PC ke LDPlayer phones kholein, band karein, apps install karein, screenshot aur recording lein. Yaad rahe: emulator phone par nahi chalta — wo PC par chalta hai, control phone se hota hai; phone aur PC ek hi Wi-Fi par hon aur PC par FB Dashboard khula ho. Desktop par Android Emulator section pehle se maujood hai — is dafa laptop wali app mein phone ke control ke liye zaroori durusti bhi shamil hai, is liye laptop par bhi yehi naya version chalayein."}
