@@ -270,6 +270,22 @@
   </div>
 </section>
 
+<section id="invite" style="padding-top:6px">
+  <div class="wrap">
+    <div class="cta" style="text-align:left">
+      <h2 style="text-align:center">Invited by a friend? 🎁</h2>
+      <p style="text-align:center">Enter your name and WhatsApp number below — your friend's referral code is already filled in. One tap opens WhatsApp with everything ready; just press send, and your friend gets credit for inviting you.</p>
+      <form id="invite-form" style="max-width:440px;margin:18px auto 0;display:flex;flex-direction:column;gap:10px">
+        <input id="inv-name" type="text" required placeholder="Your name" style="padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font-size:15px">
+        <input id="inv-phone" type="tel" required placeholder="Your WhatsApp number (03XX-XXXXXXX)" style="padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font-size:15px">
+        <input id="inv-code" type="text" placeholder="Referral code (CS-XXXXXXXX)" style="padding:12px 14px;border-radius:10px;border:1px solid rgba(34,229,132,.45);background:rgba(34,229,132,.07);color:#22E584;font-size:15px;font-weight:600;letter-spacing:.04em">
+        <button type="submit" class="btn btn-grad" style="justify-content:center;cursor:pointer;border:none;font-size:16px">Claim on WhatsApp</button>
+      </form>
+      <p style="text-align:center;font-size:13px;opacity:.75;margin-top:10px">Your details open in WhatsApp — nothing is sent until you press send there.</p>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap foot-in">
     <a class="brand" href="#" style="font-size:18px">
@@ -280,5 +296,27 @@
   </div>
 </footer>
 
+<script>
+(function(){
+  var ref = new URLSearchParams(window.location.search).get('ref');
+  var codeInput = document.getElementById('inv-code');
+  if (ref && codeInput) { codeInput.value = ref.toUpperCase(); }
+  var form = document.getElementById('invite-form');
+  if (form) {
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var name = document.getElementById('inv-name').value.trim();
+      var phone = document.getElementById('inv-phone').value.trim();
+      var code = codeInput.value.trim().toUpperCase();
+      var msg = 'CreatorSpy Invite Claim\n'
+        + 'Name: ' + name + '\n'
+        + 'WhatsApp: ' + phone + '\n'
+        + (code ? ('Referral code: ' + code + '\n') : '')
+        + 'I was invited by a friend and I want CreatorSpy.';
+      window.open('https://wa.me/923305913259?text=' + encodeURIComponent(msg), '_blank');
+    });
+  }
+})();
+</script>
 </body>
 </html>
