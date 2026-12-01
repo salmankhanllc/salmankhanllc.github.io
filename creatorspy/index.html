@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CreatorSpy — Find Rising YouTube Creators, Before Anyone Else</title>
+<meta name="description" content="CreatorSpy finds rising YouTube creators who upload almost every day and get real views — then checks whether they are already on Facebook and TikTok. Quality Score 0–100, research history and CSV/Excel export. Windows 10+.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#060A13;
+    --bg2:#0A0F1E;
+    --surface:#0D1526;
+    --surface2:#111B31;
+    --line:#1C2A45;
+    --text:#EDF2FA;
+    --muted:#8CA0BE;
+    --green:#22E584;
+    --green2:#00C853;
+    --grad:linear-gradient(120deg,#00C853,#22E584);
+    --radius:18px;
+    --shadow:0 24px 60px rgba(0,0,0,.5),0 0 0 1px rgba(34,229,132,.06);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:'Sora',sans-serif;line-height:1.15;letter-spacing:-.02em}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+  a{text-decoration:none;color:inherit}
+  ::selection{background:rgba(34,229,132,.3)}
+
+  /* ---------- Nav ---------- */
+  nav{position:sticky;top:0;z-index:50;background:rgba(6,10,19,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;padding:15px 0}
+  .brand{display:flex;align-items:center;gap:12px;font-family:'Sora',sans-serif;font-weight:800;font-size:21px}
+  .brand small{display:block;font-family:'Inter',sans-serif;font-weight:500;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .logo{width:42px;height:42px;flex:none}
+  .nav-links{display:flex;gap:30px;font-size:15px;font-weight:500;color:var(--muted)}
+  .nav-links a:hover{color:var(--text)}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;padding:13px 26px;border-radius:12px;transition:.2s;border:1px solid transparent}
+  .btn-grad{background:var(--grad);color:#04150A;box-shadow:0 10px 30px rgba(0,200,83,.35)}
+  .btn-grad:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(0,200,83,.45)}
+  .btn-ghost{background:transparent;border-color:var(--line);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--green)}
+  .btn-nav{padding:10px 22px}
+  @media(max-width:760px){.nav-links{display:none}}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:76px 0 84px;position:relative;overflow:hidden;background:radial-gradient(900px 480px at 75% -10%,rgba(0,200,83,.13),transparent 60%),radial-gradient(700px 420px at 8% 110%,rgba(34,229,132,.07),transparent 60%),var(--bg)}
+  .hero-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:52px;align-items:center}
+  @media(max-width:940px){.hero-grid{grid-template-columns:1fr}}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(34,229,132,.08);border:1px solid rgba(34,229,132,.35);border-radius:999px;padding:7px 16px;font-size:13px;font-weight:600;color:var(--green)}
+  .hero h1{font-size:clamp(36px,4.8vw,54px);font-weight:800;margin:22px 0 18px}
+  .hero h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{font-size:18.5px;color:var(--muted);max-width:500px;margin-bottom:30px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+  .hero-fine{font-size:13.5px;color:var(--muted)}
+  .hero-fine b{color:var(--text);font-weight:600}
+
+  .shot-frame{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+  .shot-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg2)}
+  .shot-bar i{width:11px;height:11px;border-radius:50%;display:block}
+  .shot-bar .r{background:#FF5F57}.shot-bar .y{background:#FEBC2E}.shot-bar .gr{background:#28C840}
+  .shot-bar span{margin-left:10px;font-size:12.5px;color:var(--muted);letter-spacing:.04em}
+  .shot-frame img{display:block;width:100%;height:auto}
+
+  /* ---------- Sections ---------- */
+  section{padding:76px 0}
+  .sec-head{max-width:660px;margin-bottom:42px}
+  .sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+  .kicker{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--green);margin-bottom:12px}
+  .sec-head h2{font-size:clamp(27px,3.5vw,38px);font-weight:800;margin-bottom:12px}
+  .sec-head p{color:var(--muted);font-size:16.5px}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media(max-width:800px){.steps{grid-template-columns:1fr}}
+  .step{background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px}
+  .step .num{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;background:rgba(34,229,132,.1);border:1px solid rgba(34,229,132,.4);color:var(--green);font-family:'Sora',sans-serif;font-weight:800;font-size:18px;margin-bottom:16px}
+  .step h3{font-size:18.5px;margin-bottom:8px}
+  .step p{color:var(--muted);font-size:15px}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.grid{grid-template-columns:1fr}}
+  .card{background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px;transition:.2s}
+  .card:hover{transform:translateY(-4px);border-color:rgba(34,229,132,.45);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+  .icon{width:48px;height:48px;border-radius:13px;background:rgba(34,229,132,.09);border:1px solid rgba(34,229,132,.3);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+  .icon svg{width:23px;height:23px;stroke:var(--green);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{font-size:18px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:14.5px}
+  .score-pill{display:inline-block;margin-top:12px;font-size:12px;font-weight:700;letter-spacing:.05em;padding:5px 12px;border-radius:999px;background:rgba(34,229,132,.12);color:var(--green);border:1px solid rgba(34,229,132,.35)}
+
+  /* Plans */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+  @media(max-width:800px){.plans{grid-template-columns:1fr}}
+  .plan{background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:22px;padding:34px 28px;display:flex;flex-direction:column}
+  .plan.hot{border-color:rgba(34,229,132,.55);box-shadow:0 0 0 1px rgba(34,229,132,.25),0 22px 50px rgba(0,200,83,.12)}
+  .plan .pname{font-family:'Sora',sans-serif;font-weight:800;font-size:21px;margin-bottom:4px}
+  .plan .pdur{color:var(--muted);font-size:14px;margin-bottom:20px}
+  .plan ul{list-style:none;display:flex;flex-direction:column;gap:11px;font-size:14.5px;color:var(--muted);margin-bottom:26px}
+  .plan ul li::before{content:"✓";color:var(--green);font-weight:700;margin-right:9px}
+  .plan .btn{margin-top:auto;justify-content:center}
+  .plan .pop{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--grad);color:#04150A;padding:5px 12px;border-radius:999px;margin-bottom:16px}
+
+  /* CTA */
+  .cta{background:linear-gradient(140deg,#0B1A10,#0A0F1E 55%);border:1px solid rgba(34,229,132,.35);border-radius:28px;padding:56px 44px;text-align:center;position:relative;overflow:hidden}
+  .cta h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:13px}
+  .cta p{color:var(--muted);max-width:540px;margin:0 auto 28px}
+  .pay-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+  .pay{font-size:13.5px;font-weight:600;border:1px solid var(--line);background:rgba(255,255,255,.03);padding:8px 18px;border-radius:999px;color:var(--text)}
+
+  footer{padding:34px 0 42px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+  .foot-in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="#">
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="none" stroke="#22E584" stroke-width="3.5"/><circle cx="24" cy="24" r="4.5" fill="#22E584"/><path d="M24 2v10M24 36v10M2 24h10M36 24h10" stroke="#22E584" stroke-width="3.5" stroke-linecap="round"/></svg>
+      <span>CreatorSpy<small>Channel Intelligence</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="#how">How It Works</a>
+      <a href="#features">Features</a>
+      <a href="#plans">License</a>
+    </div>
+    <a class="btn btn-grad btn-nav" href="https://drive.google.com/file/d/14Vbx4OJzEHeQlRZiciNFLuh7XBZYrT4J/view?usp=drivesdk" target="_blank" rel="noopener">Download</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill">◉ Channel Intelligence for Creators &amp; Page Owners</span>
+      <h1>Find rising YouTube creators — <span class="g">before anyone else.</span></h1>
+      <p class="lead">CreatorSpy finds creators who upload almost every day and get real views — then checks whether they are already on Facebook and TikTok. You reach their audience first.</p>
+      <div class="hero-cta">
+        <a class="btn btn-grad" href="https://drive.google.com/file/d/14Vbx4OJzEHeQlRZiciNFLuh7XBZYrT4J/view?usp=drivesdk" target="_blank" rel="noopener">⬇ Download for Windows</a>
+        <a class="btn btn-ghost" href="#plans">See License Plans</a>
+      </div>
+      <p class="hero-fine"><b>Windows 10+</b> · License-based access · Monthly / Yearly / Lifetime</p>
+    </div>
+    <div class="shot-frame">
+      <div class="shot-bar"><i class="r"></i><i class="y"></i><i class="gr"></i><span>CreatorSpy — Dashboard</span></div>
+      <img src="dashboard.png" alt="CreatorSpy dashboard — What CreatorSpy Does, live counters and recent research">
+    </div>
+  </div>
+</header>
+
+<section id="how" style="padding-top:26px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">What It Does · How It Works</div>
+      <h2>From one keyword to a ranked creator list</h2>
+      <p>Type a niche, run the research, and get scored creators who are not yet on Facebook or TikTok — the opportunity, before anyone else sees it.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="num">1</span><h3>Type a keyword</h3><p>Enter your niche or topic — paper crafts, history, cooking, anything you want to build a Page around.</p></div>
+      <div class="step"><span class="num">2</span><h3>Run the research</h3><p>CreatorSpy searches YouTube with real data, reads each channel&apos;s stats, and checks Facebook and TikTok — 6 signals per platform.</p></div>
+      <div class="step"><span class="num">3</span><h3>Get scored creators</h3><p>Every creator is ranked with a Quality Score from 0 to 100, so the best opportunities sit at the top. Export or save the job for later.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="features" style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Features</div>
+      <h2>Everything checked. Nothing guessed.</h2>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
+        <h3>YouTube Research</h3>
+        <p>Real YouTube data — search any keyword or niche and get channels that upload consistently and pull real views.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.3 5.5.7-4 4 1 5.6-5-2.7-5 2.7 1-5.6-4-4 5.5-.7z"/></svg></div>
+        <h3>Quality Score 0–100</h3>
+        <p>Every creator scored on consistency, views and engagement — so you spend time only on channels worth chasing.</p>
+        <span class="score-pill">SCORE 95 · TOP PICK</span>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V9H6.5v3.5H9V21h3.8v-8.5h2.6l.6-3.5h-3.2V6.8c0-.7.5-1.2 1.2-1.2H15z"/></svg></div>
+        <h3>Facebook Check</h3>
+        <p>Six presence signals per creator tell you whether they already run a Facebook Page — or whether the space is open.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M9 18.5a3.5 3.5 0 1 1-3.4-4.3M9 18.5V6l11-2v11.5"/><circle cx="16.5" cy="15.5" r="3.5"/></svg></div>
+        <h3>TikTok Check</h3>
+        <p>Six more signals for TikTok, so you know exactly where each creator is present — and where they are not.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/><path d="M18 15l3 3-3 3" transform="translate(-1.5 -1)"/></svg></div>
+        <h3>Research History</h3>
+        <p>Every research run is saved as a job. Revisit past searches, compare niches and pick up right where you left off.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3v11M7.5 10.5L12 15l4.5-4.5"/><path d="M4 19h16"/></svg></div>
+        <h3>CSV / Excel Export</h3>
+        <p>Take your results anywhere — export the full ranked list to CSV or Excel for your records and planning.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="plans" style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-head center">
+      <div class="kicker">License Plans</div>
+      <h2>One key. Full access.</h2>
+      <p>CreatorSpy is licensed software. Pick a plan, activate your key in the app, and research without limits on your plan&apos;s daily allowance.</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <div class="pname">Monthly</div>
+        <div class="pdur">30 days of full access</div>
+        <ul>
+          <li>Full YouTube research</li>
+          <li>Facebook + TikTok checks</li>
+          <li>Quality Score &amp; exports</li>
+          <li>Research history saved</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://wa.me/923305913259?text=I%20want%20the%20CreatorSpy%20Monthly%20license" target="_blank" rel="noopener">Contact for Price</a>
+      </div>
+      <div class="plan hot">
+        <span class="pop">Most Popular</span>
+        <div class="pname">Yearly</div>
+        <div class="pdur">1 full year of full access</div>
+        <ul>
+          <li>Everything in Monthly</li>
+          <li>Higher daily research limits</li>
+          <li>Best value for active Page owners</li>
+          <li>Research history saved</li>
+        </ul>
+        <a class="btn btn-grad" href="https://wa.me/923305913259?text=I%20want%20the%20CreatorSpy%20Yearly%20license" target="_blank" rel="noopener">Contact for Price</a>
+      </div>
+      <div class="plan">
+        <div class="pname">Lifetime</div>
+        <div class="pdur">Pay once — yours forever</div>
+        <ul>
+          <li>Everything in Yearly</li>
+          <li>No renewals, ever</li>
+          <li>Higher daily research limits</li>
+          <li>Research history saved</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://wa.me/923305913259?text=I%20want%20the%20CreatorSpy%20Lifetime%20license" target="_blank" rel="noopener">Contact for Price</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:6px">
+  <div class="wrap">
+    <div class="cta">
+      <h2>Get CreatorSpy today</h2>
+      <p>Download the Windows app, message us on WhatsApp for your license key, activate it in the app — and run your first research in minutes.</p>
+      <a class="btn btn-grad" href="https://wa.me/923305913259?text=I%20want%20CreatorSpy%20—%20please%20share%20license%20details" target="_blank" rel="noopener">Buy on WhatsApp</a>
+      <div class="pay-row">
+        <span class="pay">💳 JazzCash</span>
+        <span class="pay">💳 Easypaisa</span>
+        <span class="pay">🏦 Bank Transfer</span>
+        <span class="pay">💻 Windows 10+</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <a class="brand" href="#" style="font-size:18px">
+      <svg class="logo" style="width:34px;height:34px" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="none" stroke="#22E584" stroke-width="3.5"/><circle cx="24" cy="24" r="4.5" fill="#22E584"/><path d="M24 2v10M24 36v10M2 24h10M36 24h10" stroke="#22E584" stroke-width="3.5" stroke-linecap="round"/></svg>
+      <span>CreatorSpy</span>
+    </a>
+    <span>© 2026 CreatorSpy — Channel Intelligence. Commercial software. All rights reserved.</span>
+  </div>
+</footer>
+
+</body>
+</html>
