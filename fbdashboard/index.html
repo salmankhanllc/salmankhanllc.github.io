@@ -117,6 +117,19 @@
   .trow span{color:var(--ink-soft)}
   .tag{font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(255,138,61,.14);color:#D9622B;white-space:nowrap}
 
+  /* Pricing */
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media(max-width:900px){.price-grid{grid-template-columns:1fr}}
+  .price-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:34px 30px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .price-card.hot{background:var(--ink);color:#F7F4ED;border-color:var(--ink)}
+  .price-card .pname{font-family:'Sora',sans-serif;font-weight:700;font-size:17px;margin-bottom:8px}
+  .price-card .pamount{font-family:'Sora',sans-serif;font-size:40px;font-weight:800;line-height:1.1}
+  .price-card .pamount small{font-size:15px;font-weight:600;color:var(--ink-soft)}
+  .price-card.hot .pamount small{color:#CFC6B8}
+  .price-card .pdesc{color:var(--ink-soft);font-size:14.5px;margin:12px 0 24px;flex:1}
+  .price-card.hot .pdesc{color:#CFC6B8}
+  .pbadge{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.06em;padding:5px 12px;border-radius:999px;background:var(--grad);color:#fff;margin-bottom:16px}
+
   /* CTA */
   .cta{background:var(--ink);border-radius:36px;padding:60px 48px;text-align:center;color:#F7F4ED;position:relative;overflow:hidden}
   .cta::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,138,61,.35),transparent 65%);bottom:-220px;left:50%;transform:translateX(-50%)}
@@ -141,6 +154,7 @@
       <a href="#features">Features</a>
       <a href="#how">How It Works</a>
       <a href="#why">Why FBDash</a>
+      <a href="#pricing">Pricing</a>
     </div>
     <a class="btn btn-grad btn-nav" href="https://wa.me/923305913259?text=I%20want%20FBDash%20for%20my%20Facebook%20Pages" target="_blank" rel="noopener">Get FBDash</a>
   </div>
@@ -254,6 +268,37 @@
       <div class="trow"><b>Page Name</b><span>UID · Authenticator</span><span class="tag">Active</span></div>
       <div class="trow"><b>Page Name</b><span>UID · Email</span><span class="tag">Active</span></div>
       <p style="font-size:13px;color:var(--ink-soft);margin-top:14px">Names, emails, Page names, UIDs and authenticators — one tidy table with search, instead of scattered notes.</p>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head center">
+      <div class="kicker">Pricing</div>
+      <h2>Simple, honest pricing</h2>
+      <p class="sub">One license works on your phone and your laptop. Every plan includes all features — Auto Post, Auto RePost, Browser Profiles, Page Setup — and all future updates.</p>
+    </div>
+    <div class="price-grid">
+      <div class="price-card">
+        <div class="pname">Monthly</div>
+        <div class="pamount">Rs 2,000<small> / month</small></div>
+        <p class="pdesc">Start with one month of full FBDash for all your Pages. Renew only if it earns its place in your daily work.</p>
+        <a class="btn btn-ghost" href="https://wa.me/923305913259?text=I%20want%20FBDash%20Monthly%20plan%20(Rs%202%2C000)" target="_blank" rel="noopener">Get Monthly</a>
+      </div>
+      <div class="price-card hot">
+        <span class="pbadge">BEST VALUE</span>
+        <div class="pname">Yearly</div>
+        <div class="pamount">Rs 20,000<small> / year</small></div>
+        <p class="pdesc">A full year of FBDash — two months free compared to paying monthly, and no renewals to think about all year.</p>
+        <a class="btn btn-grad" href="https://wa.me/923305913259?text=I%20want%20FBDash%20Yearly%20plan%20(Rs%2020%2C000)" target="_blank" rel="noopener">Get Yearly</a>
+      </div>
+      <div class="price-card">
+        <div class="pname">Lifetime</div>
+        <div class="pamount">Rs 50,000<small> one time</small></div>
+        <p class="pdesc">Pay once and FBDash is yours forever — every feature, every future update, no subscription ever again.</p>
+        <a class="btn btn-ghost" href="https://wa.me/923305913259?text=I%20want%20FBDash%20Lifetime%20plan%20(Rs%2050%2C000)" target="_blank" rel="noopener">Get Lifetime</a>
+      </div>
     </div>
   </div>
 </section>
