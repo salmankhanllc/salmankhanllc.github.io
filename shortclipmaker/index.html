@@ -1,0 +1,2003 @@
+<!doctype html>
+<html lang="ur">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<link rel="icon" href="data:," />
+<title>Short Clip Maker — YouTube Clips Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ===== Vmaker-style palette: safaid saaf, gehra navy text, orange gradient CTA ===== */
+  :root{
+    --bg:#f7f7fa; --surface:#ffffff; --surface2:#fff6ec; --line:#e6e6ef;
+    --ink:#23233a; --muted:#5d5d78; --faint:#9a97b3;
+    --placeholder:#b3aed1;
+    --orange:#ff7a00; --orange2:#ff3d00; --orange-soft:#ffedd9;
+    --grad:linear-gradient(90deg,#ff8a00,#ff3d00);
+    --purple:#7c4dff; --teal:#00b8c4;
+    --green:#0e9f6e; --red:#e5484d;
+    --shadow:0 4px 24px rgba(35,35,58,.07);
+    --shadow-lg:0 12px 36px rgba(35,35,58,.10);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#101019; --surface:#1b1b2a; --surface2:#2a1c10; --line:#2e2e44;
+      --ink:#f2f2f9; --muted:#a9a7c2; --faint:#7f7d99;
+      --placeholder:#6d6a8c; --orange-soft:#3a2410;
+      --shadow:0 4px 24px rgba(0,0,0,.35); --shadow-lg:0 12px 36px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-padding-top:88px}
+  html,body{margin:0;padding:0}
+  #results,#createCard,#projectsSec,#howSec{scroll-margin-top:88px}
+  body{font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.brand,.btn{font-family:'Poppins','Inter',sans-serif}
+  button,[role="button"],select,input,textarea,a.btn{min-height:44px}
+  a{color:var(--orange);text-decoration:none}
+  a:hover{text-decoration:underline}
+  :focus-visible{outline:3px solid rgba(255,122,0,.5);outline-offset:2px;border-radius:8px}
+
+  /* ---------- Shell ---------- */
+  .shell{display:flex;min-height:100vh}
+  .sidebar{
+    width:250px;flex:0 0 250px;background:var(--surface);border-right:1px solid var(--line);
+    padding:20px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh;
+  }
+  .brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:19px;padding:4px 8px 18px;color:var(--ink)}
+  .brand:hover{text-decoration:none}
+  .brand .mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#8b5cf6,#6d28d9);display:grid;place-items:center;flex:0 0 42px;position:relative;box-shadow:0 6px 14px rgba(124,77,255,.30)}
+  .brand .mark svg{width:22px;height:22px}
+  .brand .mark::after{content:"";position:absolute;right:-4px;bottom:-4px;width:15px;height:15px;border-radius:5px;background:var(--teal);border:2.5px solid var(--surface)}
+  .brand small{display:block;font-family:'Inter',sans-serif;font-weight:600;font-size:10.5px;color:var(--faint);letter-spacing:.09em}
+  .navitem{
+    display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:12px;color:var(--muted);
+    font-weight:600;font-size:14.5px;border:0;background:transparent;width:100%;text-align:left;cursor:pointer;font-family:inherit;
+  }
+  .navitem svg{width:19px;height:19px;flex:0 0 19px}
+  .navitem:hover{background:var(--bg);color:var(--ink)}
+  .navitem.active{background:var(--orange-soft);color:var(--orange)}
+  .side-note{margin-top:auto;background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:14px;font-size:13px;color:var(--muted)}
+  .side-note strong{color:var(--ink);display:block;margin-bottom:4px;font-size:13.5px}
+
+  .main{flex:1;min-width:0}
+  /* Vmaker-jaisa top header: safed, right par text links + orange pill */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:13px 28px;background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;
+  }
+  .topbar .crumb{font-size:13.5px;color:var(--faint)}
+  .topbar .crumb b{color:var(--ink)}
+  .top-actions{display:flex;align-items:center;gap:18px}
+  .top-actions .tlink{color:var(--muted);font-weight:500;font-size:14.5px;background:none;border:0;cursor:pointer;font-family:inherit;padding:6px 2px;min-height:44px}
+  .top-actions .tlink:hover{color:var(--ink);text-decoration:none}
+  .pillbtn{
+    border:0;cursor:pointer;font-family:'Poppins',sans-serif;font-weight:600;font-size:14.5px;color:#fff;
+    background:var(--grad);border-radius:999px;padding:10px 22px;min-height:44px;box-shadow:0 6px 16px rgba(255,90,0,.30);
+  }
+  .pillbtn:hover{filter:brightness(1.06)}
+  .avatar{width:40px;height:40px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:700;font-family:'Poppins',sans-serif;flex:0 0 40px}
+  .content{max-width:1060px;margin:0 auto;padding:30px 22px 64px}
+
+  /* ---------- Hero ---------- */
+  .hero{text-align:center;margin-bottom:26px}
+  .hero h1{font-size:32px;line-height:1.22;margin:0 0 8px;font-weight:700;letter-spacing:-.01em}
+  .hero h1 .hl{color:var(--orange)}
+  .hero p{margin:0 auto;color:var(--muted);max-width:620px;font-size:15.5px}
+
+  /* ---------- Cards & form (Vmaker card style) ---------- */
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-lg)}
+  .create-card{padding:26px}
+  .create-card h2{margin:0 0 4px;font-size:20px;font-weight:600}
+  .create-card .sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+  label.flabel{display:block;font-weight:600;font-size:13.5px;margin:18px 0 7px;font-family:'Poppins',sans-serif}
+  label.flabel:first-of-type{margin-top:0}
+  .hint{font-size:12.5px;color:var(--faint);margin-top:6px}
+  input[type="url"],input[type="text"],select,textarea{
+    width:100%;padding:12px 15px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);
+    color:var(--ink);font:inherit;font-size:15px;
+  }
+  input::placeholder,textarea::placeholder{color:var(--placeholder)}
+  input[type="url"]:focus,input[type="text"]:focus,select:focus,textarea:focus{border-color:var(--orange);outline:none;box-shadow:0 0 0 3px rgba(255,122,0,.16)}
+  .url-row{display:flex;gap:10px}
+  .url-row input{flex:1;min-width:0}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .seg{display:flex;gap:8px;flex-wrap:wrap}
+  .seg button{
+    flex:1 1 auto;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);
+    font:inherit;font-weight:600;font-size:14.5px;color:var(--muted);cursor:pointer;min-width:86px;font-family:'Poppins',sans-serif;
+  }
+  .seg button[aria-pressed="true"]{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 6px 14px rgba(255,90,0,.28)}
+
+  /* Source tabs: YouTube link / Video file */
+  .srctabs{display:flex;gap:10px;margin-bottom:18px}
+  .srctabs button{
+    flex:1;display:flex;align-items:center;justify-content:center;gap:9px;padding:13px 12px;border-radius:12px;cursor:pointer;
+    border:1.5px solid var(--line);background:var(--surface);color:var(--muted);font-family:'Poppins',sans-serif;font-weight:600;font-size:15px;
+  }
+  .srctabs button svg{width:19px;height:19px;flex:0 0 19px}
+  .srctabs button[aria-pressed="true"]{border-color:var(--orange);color:var(--orange);background:var(--surface2);box-shadow:0 0 0 3px rgba(255,122,0,.12)}
+  .dropzone{
+    border:2px dashed var(--placeholder);border-radius:16px;padding:30px 18px;text-align:center;cursor:pointer;background:var(--bg);
+  }
+  .dropzone:hover,.dropzone.drag{border-color:var(--orange);background:var(--surface2)}
+  .dropzone .dic{width:52px;height:52px;margin:0 auto 10px;border-radius:50%;background:var(--orange-soft);display:grid;place-items:center}
+  .dropzone .dic svg{width:25px;height:25px;stroke:var(--orange)}
+  .dropzone b{display:block;font-family:'Poppins',sans-serif;font-size:15.5px}
+  .dropzone span{font-size:13px;color:var(--muted)}
+  .fileinfo{display:none;margin-top:12px;font-size:14px;color:var(--muted)}
+  .fileinfo.show{display:block}
+  .fileinfo b{color:var(--ink)}
+
+  .checkline{display:flex;gap:10px;align-items:flex-start;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:18px;cursor:pointer}
+  .checkline input{width:20px;height:20px;margin-top:2px;accent-color:var(--orange);flex:0 0 20px;min-height:20px}
+  .checkline span{font-size:14px}
+  .checkline span b{display:block;font-size:14.5px}
+  .checkline span small{color:var(--muted)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;cursor:pointer;font-family:'Poppins',sans-serif;
+    font-weight:600;font-size:15.5px;border-radius:10px;padding:13px 22px;color:#fff;
+    background:var(--grad);box-shadow:0 8px 20px rgba(255,80,0,.28);
+  }
+  .btn:hover{filter:brightness(1.05);text-decoration:none}
+  .btn:active{transform:translateY(1px)}
+  .btn:disabled{opacity:.55;cursor:wait;transform:none}
+  .btn.secondary{background:var(--surface);color:var(--ink);border:1.5px solid var(--line);box-shadow:none;font-weight:600}
+  .btn.big{width:100%;font-size:17px;padding:16px 22px;border-radius:12px;margin-top:22px}
+  .btn svg{width:19px;height:19px;flex:0 0 19px}
+  .error{display:none;margin-top:16px;background:#fdecec;border:1px solid #f5b5b5;color:#8f1d1d;border-radius:12px;padding:12px 14px;font-size:14px}
+  @media (prefers-color-scheme: dark){.error{background:#3a1719;border-color:#6e2a2e;color:#ffb4b4}}
+  .error.show{display:block}
+  .statusline{margin-top:12px;font-size:13.5px;color:var(--muted);min-height:20px}
+  .statusline.ok{color:var(--green);font-weight:600}
+
+  /* video preview strip */
+  .vprev{display:none;margin-top:18px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .vprev.show{display:block}
+  .vprev .thumbwrap{position:relative;background:linear-gradient(135deg,#2c2350,#131a30);aspect-ratio:16/9}
+  .vprev iframe,.vprev img,.vprev video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+  .playbtn{position:absolute;inset:0;width:100%;height:100%;border:0;background:rgba(10,8,24,.22);cursor:pointer;display:grid;place-items:center;padding:0}
+  .playbtn .pico{width:66px;height:66px;border-radius:50%;background:var(--grad);display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+  .playbtn .pico svg{width:28px;height:28px;fill:#fff;margin-left:3px}
+  .playbtn:hover .pico{filter:brightness(1.08)}
+  /* YouTube embed error (maslan Error 153) par saaf fallback — kaali error screen ki jagah */
+  .yt-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(8,6,20,.78);color:#fff;text-align:center;padding:18px;z-index:3}
+  .yt-fallback p{margin:0;font-size:14px;line-height:1.5;max-width:360px}
+  .yt-fallback a{background:var(--grad);color:#fff;font-weight:600;padding:11px 20px;border-radius:10px;font-family:'Poppins',sans-serif;font-size:14.5px;box-shadow:0 8px 20px rgba(255,80,0,.35)}
+  .yt-fallback a:hover{text-decoration:none;filter:brightness(1.07)}
+  /* Thumbnail bilkul load na ho to kaali screen ki jagah ye saaf panel dikhega */
+  .thumbph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;background:linear-gradient(135deg,#2c2350,#131a30);color:#d8d2f5;font-size:13.5px;font-weight:600;text-align:center;padding:14px}
+  .thumbph svg{width:34px;height:34px;stroke:var(--orange);opacity:.95}
+  .vprev .vmeta{padding:12px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .vprev .vmeta b{font-size:14.5px}
+  .vprev .vmeta span{font-size:13px;color:var(--muted)}
+
+  /* ---------- Stats ---------- */
+  .stats{display:none;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
+  .stats.show{display:grid}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+  .stat .num{font-family:'Poppins',sans-serif;font-size:24px;font-weight:700;line-height:1.1;color:var(--ink)}
+  .stat .lbl{font-size:12.5px;color:var(--faint);margin-top:3px}
+
+  /* ---------- Download box ---------- */
+  .dlbox{display:none;margin:0 0 20px;padding:20px;border-radius:var(--radius);border:2px dashed var(--orange);background:var(--surface2)}
+  .dlbox.show{display:block}
+  .dlbox h3{margin:0 0 4px;font-size:17px;font-weight:600}
+  .dlbox p{margin:0 0 14px;color:var(--muted);font-size:14px}
+  .dlrow{display:flex;gap:10px;flex-wrap:wrap}
+  .dlrow .btn{flex:1 1 220px}
+
+  /* ---------- Clip cards ---------- */
+  #results{display:none}
+  #results.show{display:block}
+  #results h2{font-size:21px;margin:26px 0 4px;font-weight:600}
+  #results .rsub{color:var(--muted);font-size:14px;margin:0 0 16px}
+  .clipgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .clip{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+  .clip .chead{display:flex;align-items:center;gap:10px;padding:14px 16px 0}
+  .clipnum{width:34px;height:34px;border-radius:10px;background:var(--orange-soft);color:var(--orange);display:grid;place-items:center;font-family:'Poppins',sans-serif;font-weight:700;flex:0 0 34px}
+  .clip .chead b{font-size:15.5px;font-family:'Poppins',sans-serif}
+  .hooktag{margin-left:auto;background:var(--grad);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.04em}
+  .timerow{padding:8px 16px 0;font-size:14px;color:var(--muted)}
+  .timerow b{color:var(--ink);font-variant-numeric:tabular-nums}
+  .clip .cbody{padding:12px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .clip textarea{min-height:64px;resize:vertical;font-size:14px}
+  .clip .crow{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+  .clip .crow .btn{flex:1 1 120px;padding:10px 12px;font-size:14px;border-radius:10px}
+  .clipframe{display:none;aspect-ratio:16/9;background:linear-gradient(135deg,#2c2350,#131a30);position:relative}
+  .clipframe.show{display:block}
+  .clipframe iframe,.clipframe video{width:100%;height:100%;border:0;display:block}
+  .clipframe img{width:100%;height:100%;object-fit:cover;display:block}
+  .plantext-wrap{margin-top:22px}
+  .plantext-wrap summary{cursor:pointer;font-weight:600;padding:12px 4px;min-height:44px;display:flex;align-items:center;font-family:'Poppins',sans-serif}
+  .plantext-wrap textarea{width:100%;min-height:220px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+
+  /* ---------- Steps / projects ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+  .step .ic{width:42px;height:42px;border-radius:12px;background:var(--orange-soft);display:grid;place-items:center;margin-bottom:12px}
+  .step .ic svg{width:21px;height:21px;stroke:var(--orange)}
+  .step h3{margin:0 0 5px;font-size:15.5px;font-weight:600}
+  .step p{margin:0;color:var(--muted);font-size:13.5px}
+  .projects{margin-top:32px}
+  .projects h2{font-size:19px;margin:0 0 12px;font-weight:600}
+  .empty{border:1.5px dashed var(--line);border-radius:var(--radius);padding:28px;text-align:center;color:var(--muted);font-size:14.5px;background:var(--surface)}
+  .projgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+  .proj{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+  .proj .pthumb{aspect-ratio:16/9;background:#000;position:relative}
+  .proj .pthumb img,.proj .pthumb video{width:100%;height:100%;object-fit:cover;display:block}
+  .proj .pthumb .filethumb{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(135deg,#3b2a63,#17203a);color:#fff;font-family:'Poppins',sans-serif;font-weight:600;font-size:14px;padding:10px;text-align:center}
+  .proj .pm{padding:12px 14px}
+  .proj .pm b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .proj .pm span{font-size:13px;color:var(--muted);display:block;margin:2px 0 10px}
+  .proj .pm .btn{width:100%;padding:10px 12px;font-size:14px;border-radius:10px}
+  footer{margin-top:44px;color:var(--faint);font-size:12.5px;text-align:center}
+
+  /* ---------- Trust pills ---------- */
+  .trustrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+  .trustrow .pill{display:inline-flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:600;color:var(--muted);box-shadow:var(--shadow)}
+  .trustrow .pill svg{width:14px;height:14px;stroke:var(--green);flex:0 0 14px}
+  .steps4{grid-template-columns:repeat(4,1fr)}
+
+  /* ---------- Clip card: download-first layout ---------- */
+  .clip .chead .hooktag{margin-left:10px}
+  .clip .chead .ctime{margin-left:auto;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .clip .cdl{width:100%;padding:13px 14px;font-size:15px}
+  .clip .cdl:disabled{opacity:.6;cursor:wait}
+  .dlprog{display:none;font-size:13px;color:var(--muted)}
+  .dlprog.show{display:block}
+  .dlprog .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}
+  .dlprog .bar i{display:block;height:100%;width:0;background:var(--grad);border-radius:99px;transition:width .35s ease}
+  .dlprog.ok{color:var(--green);font-weight:600}
+  .dlprog.err{color:var(--red);font-weight:600}
+
+  /* Kata hua clip card ke andar dikhana — player + file download link */
+  .clipshow{margin-top:2px}
+  .clipshow video{width:100%;border-radius:12px;background:#000;display:block;aspect-ratio:16/9}
+  .clipshow .btn{width:100%;margin-top:8px;padding:11px 12px;font-size:14px}
+
+  /* Bane hue clips ki list — har kata clip yahan jama hota hai */
+  .makeall{margin-top:18px}
+  .madesec{display:none;margin-top:26px}
+  .madesec.show{display:block}
+  .madesec h2{font-size:21px;margin:0 0 4px;font-weight:600}
+  .madesec .rsub{color:var(--muted);font-size:14px;margin:0 0 16px}
+  .madeitem{display:flex;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:var(--shadow);margin-bottom:12px;align-items:center}
+  .madeitem video{width:200px;flex:0 0 200px;aspect-ratio:16/9;border-radius:10px;background:#000;display:block}
+  .madeitem .mm{flex:1;min-width:0}
+  .madeitem .mm b{display:block;font-size:15px;font-family:'Poppins',sans-serif}
+  .madeitem .mm span{font-size:13px;color:var(--muted);display:block;margin:2px 0 10px}
+  .madeitem .mm .btn{padding:10px 16px;font-size:14px}
+  @media (max-width:560px){ .madeitem{flex-direction:column;align-items:stretch} .madeitem video{width:100%;flex:none} }
+
+  /* ---------- Radio Download ---------- */
+  .radiobox{margin-top:34px;padding:24px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow-lg)}
+  .radiobox h2{margin:0 0 4px;font-size:19px;font-weight:600;display:flex;align-items:center;gap:10px}
+  .radiobox h2 svg{width:22px;height:22px;stroke:var(--orange);flex:0 0 22px}
+  .radiobox p{margin:0 0 16px;color:var(--muted);font-size:14px}
+  .radio-ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .radio-ctl select{width:auto;flex:1 1 220px}
+  .radiobox audio{width:100%;margin-top:12px}
+  .radio-note{font-size:12.5px;color:var(--faint);margin-top:12px}
+
+  @media (max-width:860px){
+    .shell{flex-direction:column}
+    .sidebar{width:100%;flex:none;height:auto;position:static;flex-direction:row;align-items:center;flex-wrap:wrap;padding:12px 14px;border-right:0;border-bottom:1px solid var(--line)}
+    .brand{padding:0 6px 0 0;font-size:17px}
+    .brand small{display:none}
+    .navitem{width:auto;padding:10px 12px}
+    .navitem span.lbl{display:none}
+    .side-note{display:none}
+    .topbar{padding:10px 14px}
+    .top-actions{gap:10px}
+    .top-actions .tlink{display:none}
+    .content{padding:20px 14px 52px}
+    .hero h1{font-size:25px}
+    .grid2,.steps,.steps4{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .url-row{flex-direction:column}
+    .srctabs{flex-direction:column}
+    .create-card{padding:18px}
+  }
+
+  /* ---------- Auth gate ---------- */
+  .authwrap{position:fixed;inset:0;z-index:200;display:flex;background:var(--bg);overflow:auto}
+  .authwrap[hidden]{display:none}
+  .authbrand{flex:1 1 46%;background:linear-gradient(150deg,#2c2350,#131a30 60%,#3a1503);color:#fff;padding:44px 40px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+  .authbrand .mark{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#8b5cf6,#6d28d9);display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+  .authbrand .mark svg{width:30px;height:30px}
+  .authbrand h1{font-size:30px;line-height:1.25;margin:0;font-weight:700}
+  .authbrand h1 .hl{color:#ff9a3d}
+  .authbrand p{margin:0;color:#cfcbea;font-size:15px;max-width:440px}
+  .authfeat{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+  .authfeat span{display:flex;gap:9px;align-items:center;font-size:14px;color:#e9e6fb}
+  .authfeat svg{width:16px;height:16px;stroke:#0e9f6e;flex:0 0 16px}
+  .authpanel{flex:1 1 54%;display:flex;align-items:center;justify-content:center;padding:28px 18px}
+  .authcard{width:100%;max-width:430px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-lg);padding:28px 26px}
+  .authcard h2{margin:0 0 4px;font-size:22px;font-weight:700}
+  .authcard .sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+  .authtabs{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;margin-bottom:18px}
+  .authtabs button{flex:1;border:0;background:transparent;padding:10px;border-radius:9px;font:inherit;font-weight:600;font-size:14.5px;color:var(--muted);cursor:pointer;font-family:'Poppins',sans-serif;min-height:44px}
+  .authtabs button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+  .gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:11px;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:12px 16px;font:inherit;font-weight:600;font-size:15px;color:var(--ink);cursor:pointer;min-height:48px}
+  .gbtn:hover{border-color:var(--faint)}
+  .gbtn svg{width:20px;height:20px;flex:0 0 20px}
+  .ordiv{display:flex;align-items:center;gap:12px;color:var(--faint);font-size:12.5px;margin:16px 0}
+  .ordiv::before,.ordiv::after{content:"";flex:1;height:1px;background:var(--line)}
+  .authfield{margin-bottom:13px}
+  .authfield label{display:block;font-weight:600;font-size:13.5px;margin-bottom:6px;font-family:'Poppins',sans-serif}
+  .authmsg{display:none;border-radius:10px;padding:11px 13px;font-size:13.5px;margin-bottom:13px}
+  .authmsg.show{display:block}
+  .authmsg.err{background:#fdecec;border:1px solid #f5b5b5;color:#8f1d1d}
+  .authmsg.ok{background:#e7f8f0;border:1px solid #a9e6cd;color:#0b6b4a}
+  @media (prefers-color-scheme: dark){.authmsg.err{background:#3a1719;border-color:#6e2a2e;color:#ffb4b4}.authmsg.ok{background:#123528;border-color:#1f5c40;color:#9fe8c6}}
+  .authfine{font-size:12.5px;color:var(--faint);margin-top:14px;text-align:center}
+  .ownersetup{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+  .ownersetup summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--muted);min-height:32px}
+  .ownersetup p{font-size:12.5px;color:var(--muted)}
+  .ownersetup .row{display:flex;gap:8px}
+  .ownersetup input{flex:1;min-width:0}
+  #userNameChip{font-weight:600;font-size:14px;color:var(--muted);max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  @media (max-width:860px){ .authbrand{display:none} #userNameChip{display:none} }
+
+  @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ===================== Login / Sign up gate ===================== -->
+<div class="authwrap" id="authWrap">
+  <div class="authbrand">
+    <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="6" cy="6" r="2.6" stroke="#fff" stroke-width="1.8"/><circle cx="6" cy="18" r="2.6" stroke="#fff" stroke-width="1.8"/><path d="M8.2 7.6 20 19M8.2 16.4 20 5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+    <h1>Turn long videos into <span class="hl">short clips</span> that get watched.</h1>
+    <p>Short Clip Maker plans, cuts and downloads ready-to-post clips right in your browser. Sign in to start — your plans stay saved to your account on this device.</p>
+    <div class="authfeat">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M4.5 12.5 10 18 19.5 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Real clips, cut in the browser — no uploads, no waiting</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M4.5 12.5 10 18 19.5 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>9:16 vertical, square or original size</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M4.5 12.5 10 18 19.5 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Saved plans you can reopen any time</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M4.5 12.5 10 18 19.5 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Free — no card, ever</span>
+    </div>
+  </div>
+  <div class="authpanel">
+    <div class="authcard">
+      <h2 id="authTitle">Welcome back</h2>
+      <p class="sub" id="authSub">Log in to open your Short Clip Maker dashboard.</p>
+      <div class="authtabs" role="group" aria-label="Log in or sign up">
+        <button type="button" id="tabSignIn" aria-pressed="true">Log In</button>
+        <button type="button" id="tabSignUp" aria-pressed="false">Sign Up</button>
+      </div>
+      <div class="authmsg" id="authMsg" role="alert"></div>
+      <button class="gbtn" type="button" id="googleBtn">
+        <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.3-2.1 3.7-5.2 3.7-9z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-5.9-2.1-6.8-5l-3.9 3C2.3 21.3 6.9 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.4c-.2-.7-.4-1.5-.4-2.4s.1-1.7.4-2.4l-3.9-3C.5 8.2 0 10 0 12s.5 3.8 1.3 5.4l3.9-3z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 6.9 0 2.3 2.7 1.3 6.6l3.9 3c.9-2.8 3.6-4.9 6.8-4.9z"/></svg>
+        Continue with Google
+      </button>
+      <div id="gisHolder" style="margin-top:10px"></div>
+      <div class="ordiv">or with your Gmail address</div>
+      <form id="authForm" novalidate>
+        <div class="authfield" id="nameField" hidden>
+          <label for="authName">Your name</label>
+          <input type="text" id="authName" placeholder="e.g. Salman Khan" autocomplete="name" />
+        </div>
+        <div class="authfield">
+          <label for="authEmail">Gmail address</label>
+          <input type="text" id="authEmail" placeholder="you@gmail.com" autocomplete="email" inputmode="email" />
+        </div>
+        <div class="authfield">
+          <label for="authPass">Password</label>
+          <input type="password" id="authPass" placeholder="At least 8 characters" autocomplete="current-password" style="width:100%;padding:12px 15px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:15px" />
+        </div>
+        <button class="btn big" type="submit" id="authSubmit" style="margin-top:6px">Log In</button>
+      </form>
+      <p class="authfine">By continuing you agree to use Short Clip Maker for your own videos. Accounts are kept on this device — no card, no fees.</p>
+      <details class="ownersetup">
+        <summary>App owner? Switch on Google sign-in</summary>
+        <p>Google sign-in needs a free Google Client ID (Google Cloud Console → APIs &amp; Services → Credentials → OAuth client ID → Web application — no card needed). Paste it here once and the “Continue with Google” button goes live on this device. Add this page’s web address under “Authorized JavaScript origins” in that same Google form.</p>
+        <div class="row">
+          <input type="text" id="gClientId" placeholder="…apps.googleusercontent.com" autocomplete="off" />
+          <button class="btn secondary" type="button" id="gSaveBtn">Save</button>
+        </div>
+        <p id="gSavedNote"></p>
+      </details>
+    </div>
+  </div>
+</div>
+
+<div class="shell">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <a class="brand" href="#" onclick="return false" aria-label="Short Clip Maker">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="6" cy="6" r="2.6" stroke="#fff" stroke-width="1.8"/><circle cx="6" cy="18" r="2.6" stroke="#fff" stroke-width="1.8"/><path d="M8.2 7.6 20 19M8.2 16.4 20 5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </span>
+      <span>Short Clip Maker<small>AI CLIPS PLANNER</small></span>
+    </a>
+    <button class="navitem active" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.8"/></svg>
+      <span class="lbl">Dashboard</span>
+    </button>
+    <button class="navitem" type="button" onclick="document.getElementById('createCard').scrollIntoView({behavior:'smooth'})">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M8.2 7.6 20 19M8.2 16.4 20 5" stroke-linecap="round"/></svg>
+      <span class="lbl">Naya Clip Plan</span>
+    </button>
+    <button class="navitem" type="button" onclick="document.getElementById('projectsSec').scrollIntoView({behavior:'smooth'})">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H9l2 2.5h7.5A1.5 1.5 0 0 1 20 8v10.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z"/></svg>
+      <span class="lbl">Mere Plans</span>
+    </button>
+    <button class="navitem" type="button" onclick="document.getElementById('howSec').scrollIntoView({behavior:'smooth'})">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.4V13" stroke-linecap="round"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>
+      <span class="lbl">Kaise Kaam Karta Hai</span>
+    </button>
+    <div class="side-note">
+      <strong>Bina login ke</strong>
+      Ye dashboard seedha khulta hai — koi sign in nahi. Link ya apni video file dalen — clips ka plan, har clip ka Download aur .txt file yahin milega.
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="main">
+    <div class="topbar">
+      <div class="crumb">Home &nbsp;/&nbsp; <b>Dashboard</b></div>
+      <div class="top-actions">
+        <button class="tlink" type="button" onclick="document.getElementById('howSec').scrollIntoView({behavior:'smooth'})">Kaise Kaam Karta Hai</button>
+        <button class="tlink" type="button" onclick="document.getElementById('projectsSec').scrollIntoView({behavior:'smooth'})">Mere Plans</button>
+        <button class="pillbtn" type="button" onclick="document.getElementById('createCard').scrollIntoView({behavior:'smooth'})">+ Naya Plan</button>
+        <span id="userNameChip"></span><button class="tlink" type="button" id="logoutBtn">Log out</button><div class="avatar" id="userAvatar" aria-hidden="true">?</div>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="hero">
+        <h1>Long Video se <span class="hl">Short Clips</span> Banao — Seedha Download</h1>
+        <p>YouTube link dalen ya apni video file upload karen — video 2:00 se 3:00 minute ke clips me bant jayegi, aur har clip ke neeche bara <b>Download</b> button hoga: dabane par clip yahin browser me kat kar card me dikhega aur asal clip file download hogi. Poora plan .txt file me bhi milega.</p>
+        <div class="trustrow" aria-label="Khas baatein">
+          <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M4.5 12.5 10 18 19.5 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Bina login ke</span>
+          <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M4.5 12.5 10 18 19.5 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Har clip par Download button</span>
+          <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M4.5 12.5 10 18 19.5 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>2:00 – 3:00 minute ke clips</span>
+          <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M4.5 12.5 10 18 19.5 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Plan .txt download</span>
+        </div>
+      </div>
+
+      <!-- Create card -->
+      <section class="card create-card" id="createCard">
+        <h2>Naya Clip Plan Banao</h2>
+        <p class="sub">YouTube link paste karte hi video ki length khud aa jayegi — phir “Clips ka Plan Banao” dabayen. Har clip card par Download button hoga. Apni file ke liye doosra tab chunein.</p>
+
+        <div class="srctabs" role="group" aria-label="Video ka source">
+          <button type="button" id="tabYt" aria-pressed="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.2 9.3v5.4l4.8-2.7z" fill="currentColor" stroke="none"/></svg>
+            YouTube Link
+          </button>
+          <button type="button" id="tabFile" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 16V5m0 0L8 8.5M12 5l4 3.5M4.5 19.5h15" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Video File Upload Karo
+          </button>
+        </div>
+
+        <!-- YouTube pane -->
+        <div id="paneYt">
+          <label class="flabel" for="ytUrl">YouTube video ka link</label>
+          <div class="url-row">
+            <input type="url" id="ytUrl" placeholder="https://www.youtube.com/watch?v=… ya https://youtu.be/…" autocomplete="off" inputmode="url" />
+            <button class="btn secondary" type="button" id="loadBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4.5v15l14-7.5z" stroke-linejoin="round"/></svg>
+              Video Load Karo
+            </button>
+          </div>
+          <div class="vprev" id="vPrev">
+            <div class="thumbwrap" id="vThumbWrap"></div>
+            <div class="vmeta"><b id="vTitle">Video</b><span id="vDur"></span><a id="vOpen" href="#" target="_blank" rel="noopener" style="display:none;margin-left:auto;font-weight:600;font-size:13.5px">YouTube par kholo ↗</a></div>
+          </div>
+        </div>
+
+        <!-- File pane -->
+        <div id="paneFile" hidden>
+          <label class="flabel">Apni video file chunein</label>
+          <div class="dropzone" id="dropZone" role="button" tabindex="0" aria-label="Video file chunein">
+            <div class="dic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9"><path d="M12 16V6m0 0L8.5 9.5M12 6l3.5 3.5M4.5 19.5h15" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <b>Video file yahan tap kar ke chunein</b>
+            <span>MP4 / MOV / WebM — file ki length khud parh li jayegi, file kahin upload nahi hoti, aap ke phone/computer me hi rehti hai.</span>
+          </div>
+          <input type="file" id="fileInput" accept="video/*" hidden />
+          <div class="fileinfo" id="fileInfo"></div>
+          <div class="vprev" id="fPrev">
+            <div class="thumbwrap" id="fThumbWrap"></div>
+            <div class="vmeta"><b id="fTitle">Video file</b><span id="fDur"></span></div>
+          </div>
+        </div>
+
+        <div class="statusline" id="loadStatus"></div>
+
+        <div class="grid2">
+          <div>
+            <label class="flabel" for="durInput">Video ki total length</label>
+            <input type="text" id="durInput" placeholder="Misal: 12:03 ya 12:00" inputmode="numeric" autocomplete="off" />
+            <div class="hint">Format: minutes:seconds (12:03). Link paste karne ya file chunne se length khud aa jati hai — khali reh jaye to “Clips ka Plan Banao” dabane par bhi khud dhoondh legi.</div>
+          </div>
+          <div>
+            <label class="flabel">Har clip ki length</label>
+            <div class="seg" id="lenSeg" role="group" aria-label="Clip length">
+              <button type="button" data-len="120" aria-pressed="false">2:00</button>
+              <button type="button" data-len="150" aria-pressed="true">2:30</button>
+              <button type="button" data-len="180" aria-pressed="false">3:00</button>
+            </div>
+            <div class="hint">Har clip 2 minute se 3 minute ke darmiyan — default: 2:30 walay clips. Aakhri chhota tukra pichle clip me mil jata hai, taake bohat chhota clip na bane.</div>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div>
+            <label class="flabel" for="ratioSel">Clip ka size — asal clip isi size me katega</label>
+            <select id="ratioSel">
+              <option value="9:16 vertical (Shorts / Reels / TikTok)">9:16 — Vertical (Shorts / Reels)</option>
+              <option value="16:9 horizontal">16:9 — Horizontal</option>
+              <option value="1:1 square">1:1 — Square</option>
+            </select>
+          </div>
+          <div>
+            <label class="flabel" for="titleInput">Plan ka naam (optional)</label>
+            <input type="text" id="titleInput" placeholder="Misal: Sitinjau Lauik — clips plan" autocomplete="off" />
+          </div>
+        </div>
+
+        <label class="checkline">
+          <input type="checkbox" id="hookChk" checked />
+          <span><b>Clip 1 par hook lagao</b><small>Plan me Clip 1 ke liye hidayat aayegi: sab se zor-daar lamha (5–8 sec) shuru me lagao, taake viewer ruk jaye.</small></span>
+        </label>
+
+        <div class="error" id="errBox" role="alert"></div>
+
+        <button class="btn big" type="button" id="makeBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M8.2 7.6 20 19M8.2 16.4 20 5" stroke-linecap="round"/></svg>
+          Clips ka Plan Banao
+        </button>
+
+        <div class="dlbox show" style="margin:18px 0 0">
+          <h3>⬇ Clips Plan Download Karo (.txt file)</h3>
+          <p>Plan banne ke baad yehi button .txt file download karega — har clip ka start–end time aur link us file me hoga. Asal clip files ke liye plan banne ke baad har clip card par alag Download button aayega.</p>
+          <div class="dlrow">
+            <button class="btn" type="button" data-dl>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11m0 0 4.2-4.2M12 15 7.8 10.8M4.5 19.5h15" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Plan Download Karo (.txt)
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stats -->
+      <div class="stats" id="statsBox">
+        <div class="stat"><div class="num" id="stClips">0</div><div class="lbl">Total clips</div></div>
+        <div class="stat"><div class="num" id="stDur">0:00</div><div class="lbl">Video ki length</div></div>
+        <div class="stat"><div class="num" id="stLen">2:30</div><div class="lbl">Har clip</div></div>
+        <div class="stat"><div class="num" id="stRatio">9:16</div><div class="lbl">Clip size</div></div>
+      </div>
+
+      <!-- Results -->
+      <section id="results">
+        <div class="dlbox show" id="dlBoxTop">
+          <h3>⬇ Clips Plan Download Karo (.txt file)</h3>
+          <p>Is file me har clip ka number, start–end time aur YouTube link hoga. Asal clip files har clip card ke Download button se milengi; ye plan Muse ko bhejne se bhi asal clips ban jayenge.</p>
+          <div class="dlrow">
+            <button class="btn" type="button" data-dl>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11m0 0 4.2-4.2M12 15 7.8 10.8M4.5 19.5h15" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Plan Download Karo (.txt)
+            </button>
+            <button class="btn secondary" type="button" id="copyBtnTop">Poora Plan Copy Karo</button>
+          </div>
+        </div>
+
+        <h2 id="resTitle">Aap ke Clips</h2>
+        <p class="rsub">Har clip card par bara <b>Download</b> button hai. Dabane par clip yahin browser me asal video se kat kar — chune hue size (vertical / square / original) me — card me chalega aur asal clip file download hogi. Pehli baar clip engine (~31 MB) load hoga, phir har clip tez katega. Saare clips ek saath banane hon to neeche wala bara button dabayen — clips bari bari ban kar “Bane Hue Clips” list me aate jayenge. Topic wali jagah me har clip ka mozū likh sakti hain — plan file me wo bhi shamil ho jayega, aur plan yahin save bhi ho jayega.</p>
+        <div class="clipgrid" id="clipGrid"></div>
+
+        <button class="btn big makeall" type="button" id="makeAllBtn" style="display:none">🎬 Saare Clips Ek Saath Banao aur Download Karo</button>
+        <div class="statusline" id="makeAllStatus"></div>
+
+        <div class="madesec" id="madeSec">
+          <h2>✅ Bane Hue Clips — List</h2>
+          <p class="rsub">Jo clip banta jayega, wo yahan list me aata jayega — yahin chala kar dekho, aur Download button se file le lo. List is visit ke liye hai; page band karne par clips yahan se ghayab ho jayenge, is liye download kar ke rakh lein.</p>
+          <div id="madeList"></div>
+        </div>
+
+        <div class="dlbox show" style="margin-top:20px">
+          <h3>⬇ Clips Plan Download Karo (.txt file)</h3>
+          <p>Topics likh liye hon to dobara download kar lein — updated plan file me shamil ho jayega.</p>
+          <div class="dlrow">
+            <button class="btn" type="button" data-dl>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11m0 0 4.2-4.2M12 15 7.8 10.8M4.5 19.5h15" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Plan Download Karo (.txt)
+            </button>
+            <button class="btn secondary" type="button" id="copyBtnBottom">Poora Plan Copy Karo</button>
+          </div>
+        </div>
+
+        <details class="plantext-wrap">
+          <summary>Poora plan text yahan dekho / copy karo (agar download ruk jaye)</summary>
+          <textarea id="planText" readonly></textarea>
+          <div class="dlrow" style="margin-top:10px">
+            <button class="btn secondary" type="button" id="copyBtn2">Plan Copy Karo</button>
+            <button class="btn" type="button" data-dl>Plan Download Karo (.txt)</button>
+          </div>
+        </details>
+      </section>
+
+      <!-- How it works -->
+      <div class="steps steps4" id="howSec">
+        <div class="step">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9"><path d="M10.5 14.5a4 4 0 0 0 5.7 0l2.3-2.3a4 4 0 1 0-5.7-5.7l-1.1 1.1M13.5 9.5a4 4 0 0 0-5.7 0l-2.3 2.3a4 4 0 1 0 5.7 5.7l1.1-1.1" stroke-linecap="round"/></svg></div>
+          <h3>1. Video chunein</h3>
+          <p>YouTube link dalen — watch, youtu.be, Shorts ya live link chalega — ya apni video file upload karen. Length khud aa jayegi.</p>
+        </div>
+        <div class="step">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M8.2 7.6 20 19M8.2 16.4 20 5" stroke-linecap="round"/></svg></div>
+          <h3>2. Plan banao</h3>
+          <p>Video 2:00–3:00 minute ke barabar clips me bant jayegi — har clip ka start, end aur (YouTube par) seedha link tayyar milega.</p>
+        </div>
+        <div class="step">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9"><path d="M12 4v11m0 0 4.2-4.2M12 15 7.8 10.8M4.5 19.5h15" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>3. Clip Download karo</h3>
+          <p>Har clip card par Download dabayen — clip yahin browser me kat kar card me chalega aur asal clip file download hogi.</p>
+        </div>
+        <div class="step">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9"><path d="M7 3.5h7L19 8v12.5H7zM14 3.5V8h5" stroke-linejoin="round"/></svg></div>
+          <h3>4. Plan bhi rakho</h3>
+          <p>Poora plan .txt file me download karo aur Muse ko bhej do — asal video clips usi plan ke timestamps se bhi ban jayenge.</p>
+        </div>
+      </div>
+
+      <!-- Projects -->
+      <section class="projects" id="projectsSec">
+        <h2>Mere Plans — Saved Projects</h2>
+        <div id="projList">
+          <div class="empty" id="projEmpty">Abhi koi saved plan nahi hai. Upar pehla plan banayen — wo yahan save ho jayega aur agli visit me bhi milega.</div>
+        </div>
+      </section>
+
+      <!-- Radio Download -->
+      <section class="radiobox" id="radioSec">
+        <h2><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9"><path d="M4 10v4h3.5L12 18.5v-13L7.5 10H4z" stroke-linejoin="round"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10" stroke-linecap="round"/></svg>Radio Download</h2>
+        <p>Live radio sunen, aur jo pasand aaye use record kar ke download kar lein — recording aap ke browser me hi banti hai.</p>
+        <div class="radio-ctl">
+          <select id="radioSel" aria-label="Radio station chunein"></select>
+          <button class="btn secondary" type="button" id="radioRecBtn" disabled>⏺ Record Karo</button>
+        </div>
+        <div class="statusline" id="radioStatus"></div>
+        <audio id="radioAudio" controls preload="none" crossorigin="anonymous" style="display:none"></audio>
+        <div id="radioDlWrap"></div>
+        <div class="radio-note">Note: kuch stations apna signal recording ke liye band rakhte hain — un par sirf suna ja sakta hai, Record dabane par saaf paigham aa jayega. Jitni lambi recording, utni bari file.</div>
+      </section>
+
+      <footer>Short Clip Maker — YouTube link se video download, apni file se asal clips, plan .txt aur Radio Download — sab kuchh isi page par, bina login ke.</footer>
+    </div>
+  </div>
+</div>
+
+<div id="ytApiHolder" style="position:absolute;width:1px;height:1px;overflow:hidden;left:-9999px;top:-9999px" aria-hidden="true"></div>
+
+<script>
+(function(){
+  "use strict";
+  var state = { source:"yt", videoId:null, url:"", duration:0, clipLen:150, clips:[], title:"", ratio:"", fileUrl:"", fileName:"", ytBlobUrl:"", ytBlobId:"", cutSrc:"", cutName:"", ytInfo:null, currentProjectId:null, _restoring:false };
+  var $ = function(id){ return document.getElementById(id); };
+  var ytUrl=$("ytUrl"), durInput=$("durInput"), errBox=$("errBox"), loadStatus=$("loadStatus");
+
+  function showErr(msg){ errBox.textContent=msg; errBox.classList.add("show"); errBox.scrollIntoView({behavior:"smooth",block:"center"}); }
+  function hideErr(){ errBox.classList.remove("show"); errBox.textContent=""; }
+
+  function parseVideoId(raw){
+    if(!raw) return null;
+    raw=raw.trim();
+    var m;
+    m = raw.match(/(?:youtube\.com\/(?:watch\?[^#]*v=|shorts\/|live\/|embed\/|v\/))([A-Za-z0-9_-]{11})/);
+    if(m) return m[1];
+    m = raw.match(/youtu\.be\/([A-Za-z0-9_-]{11})/);
+    if(m) return m[1];
+    m = raw.match(/^([A-Za-z0-9_-]{11})$/);
+    if(m) return m[1];
+    return null;
+  }
+  function parseDuration(str){
+    if(!str) return 0;
+    str=String(str).trim();
+    if(/^\d+$/.test(str)) return parseInt(str,10)*60;
+    var parts=str.split(":").map(function(x){return parseInt(x,10);});
+    if(parts.some(isNaN)) return 0;
+    if(parts.length===2) return parts[0]*60+parts[1];
+    if(parts.length===3) return parts[0]*3600+parts[1]*60+parts[2];
+    return 0;
+  }
+  function fmt(sec){
+    sec=Math.max(0,Math.round(sec));
+    var h=Math.floor(sec/3600), m=Math.floor((sec%3600)/60), s=sec%60;
+    function p(n){return (n<10?"0":"")+n;}
+    return h>0 ? h+":"+p(m)+":"+p(s) : m+":"+p(s);
+  }
+  function tsLink(id, start){
+    return "https://www.youtube.com/watch?v="+id+"&t="+start+"s";
+  }
+  function fmtSize(bytes){
+    if(!bytes) return "";
+    var mb=bytes/(1024*1024);
+    return mb>=1024 ? (mb/1024).toFixed(2)+" GB" : mb.toFixed(1)+" MB";
+  }
+
+  /* ---- Source tabs ---- */
+  var tabYt=$("tabYt"), tabFile=$("tabFile"), paneYt=$("paneYt"), paneFile=$("paneFile");
+  function setSource(src){
+    state.source=src;
+    tabYt.setAttribute("aria-pressed", src==="yt" ? "true":"false");
+    tabFile.setAttribute("aria-pressed", src==="file" ? "true":"false");
+    paneYt.hidden = src!=="yt";
+    paneFile.hidden = src!=="file";
+    hideErr();
+  }
+  tabYt.addEventListener("click",function(){ setSource("yt"); });
+  tabFile.addEventListener("click",function(){ setSource("file"); });
+
+  /* ---- Video file upload: length browser me khud parhna ---- */
+  var fileInput=$("fileInput"), dropZone=$("dropZone");
+  dropZone.addEventListener("click",function(){ fileInput.click(); });
+  dropZone.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); fileInput.click(); } });
+  ["dragover","dragenter"].forEach(function(ev){ dropZone.addEventListener(ev,function(e){ e.preventDefault(); dropZone.classList.add("drag"); }); });
+  ["dragleave","drop"].forEach(function(ev){ dropZone.addEventListener(ev,function(e){ e.preventDefault(); dropZone.classList.remove("drag"); }); });
+  dropZone.addEventListener("drop",function(e){
+    var f=e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if(f) handleFile(f);
+  });
+  fileInput.addEventListener("change",function(){ if(fileInput.files[0]) handleFile(fileInput.files[0]); });
+
+  function handleFile(f){
+    hideErr();
+    if(state.fileUrl){ try{ URL.revokeObjectURL(state.fileUrl); }catch(e){} }
+    state.fileName=f.name;
+    state.cutSrc=""; state.cutName="";
+    state.fileUrl=URL.createObjectURL(f);
+    $("fileInfo").innerHTML="File: <b></b> · "+fmtSize(f.size)+" · length parhi ja rahi hai…";
+    $("fileInfo").querySelector("b").textContent=f.name;
+    $("fileInfo").classList.add("show");
+    /* Preview foran dikhao — length ka intezar bilkul nahi. Pehle preview
+       sirf length milne ke baad aata tha; jin files ki length atak jati
+       hai (Infinity wali) un par preview kabhi dikhta hi nahi tha —
+       yehi "preview nahi dikh raha" wali shikayat thi. */
+    $("fThumbWrap").innerHTML='<video controls preload="metadata" playsinline src="'+state.fileUrl+'"></video>';
+    $("fTitle").textContent=f.name;
+    $("fDur").textContent="Length parhi ja rahi hai…";
+    $("fPrev").classList.add("show");
+    loadStatus.textContent=""; loadStatus.className="statusline";
+    var v=document.createElement("video");
+    v.preload="metadata";
+    v.onloadedmetadata=function(){
+      var d=Math.round(v.duration||0);
+      /* Kuch files (khaas kar WebM) pehle Infinity length deti hain —
+         aakhir tak seek karne se asal length khul jati hai. Ye na ho to
+         length ghalat parh kar sirf 1 hi clip banta tha. */
+      if(!isFinite(v.duration)){
+        v.addEventListener("durationchange", function onDur(){
+          var dd=Math.round(v.duration||0);
+          if(isFinite(v.duration) && dd>0){ v.removeEventListener("durationchange", onDur); applyFileDuration(f, dd); }
+        });
+        try{ v.currentTime=1e7; }catch(e){}
+        return;
+      }
+      if(d>0){ applyFileDuration(f, d); }
+      else {
+        showErr("Is file ki length nahi parhi ja saki. Length neeche wale box me khud likh dein, plan phir bhi ban jayega.");
+      }
+    };
+    function applyFileDuration(f, d){
+        durInput.value=fmt(d);
+        /* Preview video pehle se laga hua hai — use dobara mat banao,
+           warna chalti hui jhalak reset ho jati hai. Sirf length update karo. */
+        $("fTitle").textContent=f.name;
+        $("fDur").textContent="Length: "+fmt(d);
+        $("fPrev").classList.add("show");
+        $("fileInfo").innerHTML="File: <b></b> · "+fmtSize(f.size)+" · <b>Length mil gayi: "+fmt(d)+"</b> — ab neeche “Clips ka Plan Banao” dabayen.";
+        $("fileInfo").querySelector("b").textContent=f.name;
+        loadStatus.textContent="✓ File ki length khud mil gayi: "+fmt(d);
+        loadStatus.className="statusline ok";
+        if(!$("titleInput").value) $("titleInput").value=f.name.replace(/\.[^.]+$/,"");
+    }
+    v.onerror=function(){ showErr("Ye file browser me nahi khuli. MP4 file try karen, ya length khud likh kar plan banayen."); };
+    v.src=state.fileUrl;
+  }
+
+  /* ---- Clip length segmented control ---- */
+  var seg=$("lenSeg");
+  seg.addEventListener("click",function(e){
+    var b=e.target.closest("button[data-len]"); if(!b) return;
+    seg.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed","false");});
+    b.setAttribute("aria-pressed","true");
+    state.clipLen=parseInt(b.getAttribute("data-len"),10);
+  });
+
+  /* ---- YouTube IFrame API se duration khud lena ---- */
+  var ytPlayer=null, apiReady=false, pendingId=null;
+  window.onYouTubeIframeAPIReady=function(){
+    apiReady=true;
+    if(pendingId){ createPlayer(pendingId); }
+  };
+  var tag=document.createElement("script");
+  tag.src="https://www.youtube.com/iframe_api";
+  document.head.appendChild(tag);
+
+  function createPlayer(id){
+    $("ytApiHolder").innerHTML='<div id="ytHiddenPlayer"></div>';
+    try{
+      ytPlayer=new YT.Player("ytHiddenPlayer",{
+        videoId:id, width:"10", height:"10",
+        playerVars:{playsinline:1},
+        events:{ onReady:function(ev){
+          setTimeout(function(){
+            try{
+              var d=Math.round(ev.target.getDuration()||0);
+              if(d>0){ durInput.value=fmt(d); loadStatus.textContent="✓ Video ki length khud mil gayi: "+fmt(d)+" — neeche confirm hai."; loadStatus.className="statusline ok"; $("vDur").textContent="Length: "+fmt(d); }
+            }catch(e){}
+          },600);
+        }}
+      });
+    }catch(e){}
+  }
+
+  /* YouTube ki length kai jagah se dhoondhna — chhupa hua player embed-band
+     video par aksar 0 deta hai aur API script block ho to bilkul nahi aata;
+     yehi wajah thi ke YouTube link par plan ruk jata tha jabke file par
+     length khud aa jati thi. Public mirrors se lengthSeconds le lo. */
+  function fetchWithTimeout(url, ms){
+    return new Promise(function(resolve,reject){
+      var done=false;
+      var to=setTimeout(function(){ if(!done){ done=true; reject(new Error("timeout")); } }, ms);
+      fetch(url).then(function(r){ if(!done){ done=true; clearTimeout(to); resolve(r); } })
+        .catch(function(e){ if(!done){ done=true; clearTimeout(to); reject(e); } });
+    });
+  }
+  var INV_INSTANCES=[
+    "https://yt.chocolatemoo53.com",
+    "https://inv.nadeko.net",
+    "https://invidious.nerdvpn.de",
+    "https://yewtu.be",
+    "https://invidious.privacyredirect.com"
+  ];
+  function pickFormats(j){
+    var out={ video:null, audio:null };
+    var vids=(j.adaptiveFormats||[]).filter(function(f){ return f.type && f.type.indexOf("video/mp4")===0 && f.url; });
+    function qh(f){ var m=String(f.qualityLabel||"").match(/(\d+)p/); return m?parseInt(m[1],10):0; }
+    vids.sort(function(x,y){ return (qh(y)-qh(x)) || ((parseInt(y.bitrate,10)||0)-(parseInt(x.bitrate,10)||0)); });
+    var under=vids.filter(function(f){ return qh(f)<=720; });
+    out.video=(under[0]||vids[0]||null);
+    var auds=(j.adaptiveFormats||[]).filter(function(f){ return f.type && f.type.indexOf("audio/mp4")===0 && f.url; });
+    auds.sort(function(x,y){ return (parseInt(y.bitrate,10)||0)-(parseInt(x.bitrate,10)||0); });
+    out.audio=auds[0]||null;
+    if(!out.video && (j.formatStreams||[]).length){
+      var fs=j.formatStreams.filter(function(f){ return f.url; });
+      fs.sort(function(x,y){ return qh(y)-qh(x); });
+      if(fs[0]){ out.video={ url:fs[0].url, qualityLabel:fs[0].qualityLabel||"" }; out.audio=null; out.combined=true; }
+    }
+    return out;
+  }
+  function fetchYtInfo(id){
+    if(state.ytInfo && state.ytInfo.id===id) return Promise.resolve(state.ytInfo);
+    var chain=Promise.reject(new Error("start"));
+    INV_INSTANCES.forEach(function(base){
+      chain=chain.catch(function(){
+        return fetchWithTimeout(base+"/api/v1/videos/"+id+"?local=true", 10000)
+          .then(function(r){ if(!r.ok) throw new Error("inv-"+r.status); return r.json(); })
+          .then(function(j){
+            if(!j || !j.lengthSeconds) throw new Error("inv-empty");
+            var fm=pickFormats(j);
+            var info={ id:id, title:j.title||"", duration:Math.round(j.lengthSeconds), instance:base, video:fm.video, audio:fm.audio, combined:!!fm.combined };
+            state.ytInfo=info;
+            return info;
+          });
+      });
+    });
+    return chain.catch(function(){
+      /* Sirf duration ke liye purana fallback chain (watch page proxies) */
+      return fetchYtDurationLegacy(id).then(function(d){
+        var info={ id:id, title:"", duration:d, instance:"", video:null, audio:null, combined:false };
+        if(d>0) state.ytInfo=info;
+        return info;
+      });
+    });
+  }
+  function fetchYtDurationLegacy(id){
+    var watchUrl="https://www.youtube.com/watch?v="+id;
+    var jobs=[];
+    [
+      "https://api.allorigins.win/raw?url=",
+      "https://corsproxy.io/?url="
+    ].forEach(function(px){
+      jobs.push(fetchWithTimeout(px+encodeURIComponent(watchUrl), 9000).then(function(r){ return r.text(); }).then(function(t){
+        var m=String(t).match(/"lengthSeconds":"(\d+)"/);
+        return m ? parseInt(m[1],10) : 0;
+      }));
+    });
+    return new Promise(function(resolve){
+      var left=jobs.length, finished=false;
+      if(!left){ resolve(0); return; }
+      jobs.forEach(function(pr){
+        pr.then(function(d){
+          if(d>0 && !finished){ finished=true; resolve(d); }
+          else if(--left===0 && !finished){ resolve(0); }
+        }).catch(function(){ if(--left===0 && !finished){ resolve(0); } });
+      });
+    });
+  }
+  function fetchYtDuration(id){
+    return fetchYtInfo(id).then(function(info){ return info.duration||0; }).catch(function(){ return 0; });
+  }
+
+  function notYtMessage(raw){
+    raw=String(raw||"");
+    if(/vmaker/i.test(raw)) return "Ye Vmaker ke dashboard ka link hai — wo yahan nahi chalega, aur topic wali jagah me bhi nahi dalna. Yahan sirf YouTube video ka link dalen: https://www.youtube.com/watch?v=… ya https://youtu.be/…";
+    if(/^https?:\/\//i.test(raw.trim()) && !/youtu/i.test(raw)) return "Ye kisi aur website ka link lagta hai, YouTube ka nahi. Yahan sirf YouTube video ka link dalen: https://www.youtube.com/watch?v=… ya https://youtu.be/…";
+    return "Ye YouTube link samajh nahi aaya. Poora link dalen, misal: https://www.youtube.com/watch?v=…";
+  }
+  /* Thumbnail fail ho to pehle chhoti quality try karo; wo bhi na aaye to tooti
+     image + kaala box kabhi nahi — us ki jagah saaf placeholder panel aayega. */
+  window.__tfail=function(img){
+    if(img.getAttribute("data-tstep")!=="1"){
+      img.setAttribute("data-tstep","1");
+      img.src=img.getAttribute("data-mq");
+    } else if(img.parentNode){
+      var d=document.createElement("div");
+      d.className="thumbph";
+      d.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/></svg><span>Jhalak load nahi hui</span>';
+      img.parentNode.replaceChild(d,img);
+    }
+  };
+
+  /* ---- Video load: sirf title + length (preview player hata diya gaya) ---- */
+  function loadVideo(){
+    hideErr();
+    var id=parseVideoId(ytUrl.value);
+    if(!id){ showErr(notYtMessage(ytUrl.value)); return; }
+    state.videoId=id;
+    state.url="https://www.youtube.com/watch?v="+id;
+    var vOpen=$("vOpen");
+    vOpen.href=state.url; vOpen.style.display="";
+    $("vPrev").classList.add("show");
+    /* Video ki jhalak (thumbnail) — pehle is box me sirf text aata tha,
+       koi preview nazar hi nahi aata tha. Thumbnail na mile to __tfail
+       chhoti quality, phir saaf placeholder panel laga deta hai —
+       kaala box kabhi nahi aayega. Jhalak par tap = YouTube par video. */
+    $("vThumbWrap").innerHTML='<a href="'+state.url+'" target="_blank" rel="noopener" aria-label="Is video ko YouTube par dekho"><img alt="Video ki jhalak" src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg" data-mq="https://i.ytimg.com/vi/'+id+'/mqdefault.jpg" onerror="window.__tfail&&window.__tfail(this)"></a>';
+    $("vTitle").textContent="Video ID: "+id;
+    $("vDur").textContent="";
+    loadStatus.textContent="Video ki title aur length dhoondhi ja rahi hai…";
+    loadStatus.className="statusline";
+    try{
+      fetch("https://noembed.com/embed?url="+encodeURIComponent(state.url))
+        .then(function(r){return r.json();})
+        .then(function(j){
+          if(j && j.title){ $("vTitle").textContent=j.title; state.title=j.title; if(!$("titleInput").value) $("titleInput").value=j.title; }
+        }).catch(function(){});
+    }catch(e){}
+    if(apiReady){ createPlayer(id); } else { pendingId=id; }
+    fetchYtDuration(id).then(function(d){
+      if(state.videoId!==id) return;
+      if(state.ytInfo && state.ytInfo.id===id && state.ytInfo.title && $("vTitle").textContent.indexOf("Video ID:")===0){
+        $("vTitle").textContent=state.ytInfo.title; state.title=state.ytInfo.title;
+        if(!$("titleInput").value) $("titleInput").value=state.ytInfo.title;
+      }
+      if(d>0){
+        durInput.value=fmt(d);
+        $("vDur").textContent="Length: "+fmt(d);
+        loadStatus.textContent="✓ Video ki length khud mil gayi: "+fmt(d)+" — ab “Clips ka Plan Banao” dabayen, clips ban jayenge.";
+        loadStatus.className="statusline ok";
+      } else {
+        $("vDur").textContent="Length neeche wale box me confirm karen.";
+        loadStatus.textContent="Title aa gaya hai — length neeche wale box me likh dein, ya “Clips ka Plan Banao” dabayen, wo khud dhoondh lega.";
+        loadStatus.className="statusline";
+      }
+    });
+  }
+  $("loadBtn").addEventListener("click",loadVideo);
+  ytUrl.addEventListener("change",function(){ if(parseVideoId(ytUrl.value)) loadVideo(); });
+  /* Link paste karte hi khud load — alag se "Video Load Karo" dabana lazmi nahi */
+  var ytDebounce=null;
+  ytUrl.addEventListener("input",function(){
+    clearTimeout(ytDebounce);
+    ytDebounce=setTimeout(function(){
+      var id=parseVideoId(ytUrl.value);
+      if(id && id!==state.videoId) loadVideo();
+    },500);
+  });
+
+  /* ---- Plan banana ---- */
+  function buildPlanText(){
+    var lines=[];
+    var name=$("titleInput").value.trim()||state.title||(state.source==="file"?state.fileName:"YouTube Clips Plan");
+    lines.push("SHORT CLIP MAKER — CLIPS PLAN");
+    lines.push("================================");
+    lines.push("Video: "+name);
+    if(state.source==="file"){ lines.push("Source: Video file — "+state.fileName); }
+    else { lines.push("Link: "+state.url); }
+    lines.push("Total length: "+fmt(state.duration));
+    lines.push("Har clip: "+fmt(state.clipLen)+"  |  Size: "+state.ratio);
+    lines.push("Total clips: "+state.clips.length);
+    lines.push("");
+    state.clips.forEach(function(c,i){
+      lines.push("Clip "+(i+1)+": "+fmt(c.start)+" – "+fmt(c.end)+"  ("+fmt(c.end-c.start)+")");
+      if(state.source!=="file" && state.videoId) lines.push("  Link: "+tsLink(state.videoId,c.start));
+      if(i===0 && $("hookChk").checked) lines.push("  HOOK: Sab se zor-daar lamha (5–8 sec) is clip ke shuru me lagana hai.");
+      var topic=(c.topic||"").trim();
+      lines.push("  Topic: "+(topic?topic:"(likhna baqi)"));
+      lines.push("");
+    });
+    lines.push("Note: Ye plan hai — asal clips isi plan ke timestamps se cut honge.");
+    return lines.join("\n");
+  }
+
+  function refreshPlanText(){ $("planText").value=buildPlanText(); }
+
+  function downloadPlan(){
+    if(!state.clips.length){ showErr("Pehle clips ka plan banayen, phir download hoga."); document.getElementById("createCard").scrollIntoView({behavior:"smooth"}); return; }
+    refreshPlanText();
+    var text=buildPlanText();
+    var rawName=($("titleInput").value.trim()||"").replace(/[^\w\- ]+/g,"").trim().replace(/\s+/g,"-").toLowerCase().replace(/-+/g,"-").replace(/^-+|-+$/g,"");
+    while(rawName.indexOf("clips-plan-clips-plan")!==-1){ rawName=rawName.replace(/clips-plan-clips-plan/g,"clips-plan"); }
+    var fileBase;
+    if(!rawName || rawName==="clips-plan"){ fileBase="clips-plan"; }
+    else if(rawName.slice(-11)==="-clips-plan"){ fileBase=rawName; }
+    else { fileBase=rawName+"-clips-plan"; }
+    var fileName=fileBase+".txt";
+    try{
+      var blob=new Blob([text],{type:"text/plain;charset=utf-8"});
+      var a=document.createElement("a");
+      a.href=URL.createObjectURL(blob);
+      a.download=fileName;
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },400);
+      loadStatus.textContent="✓ Plan download ho gaya: "+fileName;
+      loadStatus.className="statusline ok";
+    }catch(e){
+      showErr("Download ruk gaya — neeche 'Poora plan text' khol kar copy kar lein.");
+      document.querySelector(".plantext-wrap").open=true;
+    }
+  }
+
+  function copyPlan(btn){
+    if(!state.clips.length){ showErr("Pehle clips ka plan banayen, phir copy hoga."); return; }
+    refreshPlanText();
+    var ta=$("planText");
+    function done(){ var old=btn.textContent; btn.textContent="✓ Copy ho gaya!"; setTimeout(function(){btn.textContent=old;},1800); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(ta.value).then(done).catch(function(){ ta.select(); document.execCommand("copy"); done(); });
+    } else { ta.select(); document.execCommand("copy"); done(); }
+  }
+
+  document.querySelectorAll("[data-dl]").forEach(function(b){ b.addEventListener("click",downloadPlan); });
+  $("copyBtnTop").addEventListener("click",function(){ copyPlan(this); });
+  var cb=$("copyBtnBottom"); if(cb) cb.addEventListener("click",function(){ copyPlan(this); });
+  $("copyBtn2").addEventListener("click",function(){ copyPlan(this); });
+
+  function makePlan(){
+    hideErr();
+    if(state.source==="file"){
+      if(!state.fileUrl){ showErr("Pehle apni video file chunein — phir plan banega."); return; }
+      state.videoId=null; state.url="";
+      var fdur=parseDuration(durInput.value);
+      if(!fdur){ showErr("File ki length box me likhen, misal 12:03 — phir clips banenge."); durInput.focus(); return; }
+      buildPlan(fdur);
+      return;
+    }
+    var id=parseVideoId(ytUrl.value);
+    if(!id){ showErr(notYtMessage(ytUrl.value)); ytUrl.focus(); return; }
+    state.videoId=id; state.url="https://www.youtube.com/watch?v="+id;
+    var dur=parseDuration(durInput.value);
+    if(dur){ buildPlan(dur); return; }
+    /* Length khali hai to pehle khud dhoondho — yehi woh jagah thi jahan
+       YouTube link wale clips ruk jate thay: file ki length khud aa jati
+       hai, YouTube ki yahan haath se likhna lazmi kar diya gaya tha. */
+    var btn=$("makeBtn");
+    btn.disabled=true;
+    loadStatus.textContent="YouTube se video ki length dhoondhi ja rahi hai — clips ban rahe hain…";
+    loadStatus.className="statusline";
+    fetchYtDuration(id).then(function(d){
+      btn.disabled=false;
+      if(d>0){
+        durInput.value=fmt(d);
+        loadStatus.textContent="✓ Length mil gayi: "+fmt(d);
+        loadStatus.className="statusline ok";
+        buildPlan(d);
+      } else {
+        loadStatus.textContent=""; loadStatus.className="statusline";
+        showErr("Is video ki length khud nahi mil saki (video private ho sakti hai ya us ka data band hai). Length neeche wale box me minutes:seconds me likh dein, misal 12:03 — phir “Clips ka Plan Banao” dabayen, clips isi se ban jayenge.");
+        durInput.focus();
+      }
+    });
+  }
+
+  function buildPlan(dur){
+    state.duration=dur;
+    state.ratio=$("ratioSel").value;
+    state.clips=[];
+    for(var s=0; s<dur; s+=state.clipLen){
+      state.clips.push({ start:s, end:Math.min(dur,s+state.clipLen), topic:"" });
+    }
+    if(state.clips.length>1){
+      var last=state.clips[state.clips.length-1];
+      if((last.end-last.start) < state.clipLen/2){
+        state.clips[state.clips.length-2].end=last.end;
+        state.clips.pop();
+      }
+    }
+    $("stClips").textContent=state.clips.length;
+    $("stDur").textContent=fmt(dur);
+    $("stLen").textContent=fmt(state.clipLen);
+    $("stRatio").textContent=state.ratio.split(" ")[0];
+    $("statsBox").classList.add("show");
+
+    var grid=$("clipGrid"); grid.innerHTML="";
+    var hookOn=$("hookChk").checked;
+    var isFile = state.source==="file";
+    state.clips.forEach(function(c,i){
+      var card=document.createElement("article"); card.className="clip";
+      var lastNote = (i===state.clips.length-1 && (c.end-c.start)<state.clipLen) ? " · aakhri clip" : "";
+      card.innerHTML =
+        '<div class="chead"><span class="clipnum">'+(i+1)+'</span><b>Clip '+(i+1)+'</b><span class="ctime">'+fmt(c.start)+' – '+fmt(c.end)+'</span>'+(i===0&&hookOn?'<span class="hooktag">HOOK</span>':'')+'</div>'+
+        '<div class="timerow">⏱ Kul length <b>'+fmt(c.end-c.start)+'</b>'+lastNote+'</div>'+
+        '<div class="cbody">'+
+          (i===0&&hookOn?'<div class="hint" style="margin:0">Hook: sab se zor-daar lamha (5–8 sec) is clip ke bilkul shuru me lagana hai.</div>':'')+
+          '<label style="font-size:13px;font-weight:600">Is clip ka topic / mozū'+
+          '<textarea data-topic="'+i+'" autocomplete="off" spellcheck="false" placeholder="Misal: Truck phansa hua hai, log madad kar rahe hain…"></textarea></label>'+
+          '<button class="btn cdl" type="button" data-clipdl="'+i+'">'+DLICON+' Clip '+(i+1)+' Download Karo</button>'+
+          '<div class="dlprog" id="dlp-'+i+'"><span></span><div class="bar"><i></i></div></div>'+
+          '<div class="clipshow" id="cs-'+i+'" hidden></div>'+
+          (isFile ? '' : '<a class="btn secondary" href="'+tsLink(state.videoId,c.start)+'" target="_blank" rel="noopener">Us Time ka Link ↗</a>')+
+        '</div>';
+      grid.appendChild(card);
+    });
+    grid.querySelectorAll("textarea[data-topic]").forEach(function(ta){
+      ta.addEventListener("input",function(){
+        state.clips[parseInt(ta.getAttribute("data-topic"),10)].topic=ta.value;
+        refreshPlanText();
+        persistCurrentProject();
+      });
+    });
+    grid.querySelectorAll("button[data-clipdl]").forEach(function(b){
+      b.addEventListener("click",function(){ downloadClip(parseInt(b.getAttribute("data-clipdl"),10), b); });
+    });
+
+    var nClips=state.clips.length;
+    $("resTitle").textContent=(nClips===1 ? "Aap ka 1 Clip" : "Aap ke "+nClips+" Clips")+" — "+($("titleInput").value.trim()||state.title||(isFile?state.fileName:"YouTube Video"));
+    $("results").classList.add("show");
+    /* Naya plan bane to purani bani-hui clips ki list saaf — aur file
+       source par "Saare Clips Ek Saath Banao" button dikhao, taake ek
+       ek kar ke dabana na pare: saare clips bari bari ban jayenge. */
+    var ml=$("madeList"); if(ml) ml.innerHTML="";
+    var ms=$("madeSec"); if(ms) ms.classList.remove("show");
+    var mab=$("makeAllBtn");
+    if(mab) mab.style.display = (nClips>1) ? "" : "none";
+    var mas=$("makeAllStatus"); if(mas){ mas.textContent=""; mas.className="statusline"; }
+    refreshPlanText();
+    addProject();
+    $("results").scrollIntoView({behavior:"smooth"});
+  }
+  $("makeBtn").addEventListener("click",makePlan);
+
+  /* ================= Clip Download engine =================
+     YouTube: asal video file unhi do Cobalt 11 servers se aati hai jo
+     browser se parhe ja sakte hain (cjs.nz + xenon.zone) — race + 4
+     rounds retry, phir Invidious/Piped backups, aakhir me relay site
+     ka link. File: clip asal me yahin browser me kat kar download
+     hota hai. Preview hata diya gaya hai — us ki jagah yehi Download
+     button har clip card par hai. */
+  var DLICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11m0 0 4.2-4.2M12 15 7.8 10.8M4.5 19.5h15" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var DL_SERVERS=[
+    { api:"https://cobaltapi.cjs.nz/", name:"cjs.nz" },
+    { api:"https://rue-cobalt.xenon.zone/", name:"xenon.zone" }
+  ];
+  var DL_INVIDIOUS=["https://yewtu.be","https://invidious.0011.lt","https://inv.us.projectsegfau.lt","https://yt.chocolatemoo53.com"];
+  var DL_PIPED=["https://api.piped.private.coffee","https://pipedapi.reallyaweso.me","https://pipedapi.kavin.rocks"];
+  var fileBaseCache={};
+
+  function fetchT(url, opts, ms){
+    return new Promise(function(resolve,reject){
+      var done=false;
+      var to=setTimeout(function(){ if(!done){ done=true; reject(new Error("timeout")); } }, ms||15000);
+      fetch(url, opts||{}).then(function(r){ if(!done){ done=true; clearTimeout(to); resolve(r); } })
+        .catch(function(e){ if(!done){ done=true; clearTimeout(to); reject(e); } });
+    });
+  }
+  function waitMs(ms){ return new Promise(function(res){ setTimeout(res,ms); }); }
+  function setProg(i, pct, msg, cls){
+    var box=$("dlp-"+i); if(!box) return;
+    box.className="dlprog show"+(cls?" "+cls:"");
+    box.querySelector("span").textContent=msg;
+    box.querySelector(".bar i").style.width=(pct||0)+"%";
+  }
+  function triggerDl(url, name){
+    var a=document.createElement("a");
+    a.href=url; if(name) a.download=name;
+    a.rel="noopener"; a.target="_blank";
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ a.remove(); },600);
+  }
+  function cobaltBody(url){
+    return {
+      url:url, filenameStyle:"pretty", localProcessing:"disabled", disableMetadata:false,
+      downloadMode:"auto", videoQuality:"720", youtubeVideoCodec:"h264",
+      youtubeVideoContainer:"mp4", youtubeBetterAudio:true
+    };
+  }
+  function tryServer(srv, body){
+    return fetchT(srv.api, { method:"POST", headers:{ "Accept":"application/json", "Content-Type":"application/json" }, body:JSON.stringify(body) }, 45000)
+      .then(function(r){ return r.json().catch(function(){ return null; }); })
+      .then(function(data){
+        var ok=data && (data.url || (data.status==="picker" && data.picker) || (data.status==="local-processing" && data.tunnel && data.tunnel.length));
+        if(!ok) throw new Error("bad-response");
+        data._server=srv.name;
+        return data;
+      });
+  }
+  function raceServers(servers, body){
+    return new Promise(function(resolve,reject){
+      var left=servers.length, settled=false;
+      servers.forEach(function(srv){
+        tryServer(srv, body).then(function(d){ if(!settled){ settled=true; resolve(d); } })
+          .catch(function(){ left--; if(!left && !settled){ settled=true; reject(new Error("race-failed")); } });
+      });
+    });
+  }
+  function tryRounds(body, round, i){
+    setProg(i, 8+round*6, "Download server dhoondha ja raha hai — koshish "+(round+1)+" / 4…");
+    return raceServers(DL_SERVERS, body).catch(function(){
+      if(round>=3) throw new Error("rounds-failed");
+      return waitMs([4000,8000,12000][round]).then(function(){ return tryRounds(body, round+1, i); });
+    });
+  }
+  function backupFormats(id){
+    var jobs=[];
+    DL_INVIDIOUS.forEach(function(base){
+      jobs.push(fetchT(base+"/api/v1/videos/"+id, {}, 9000).then(function(r){ if(!r.ok) throw new Error("inv"); return r.json(); })
+        .then(function(d){
+          var best=null;
+          (d.formatStreams||[]).forEach(function(f){
+            var h=parseInt(String(f.qualityLabel||"").replace(/[^0-9]/g,""),10)||0;
+            if(f.url && (!best || h>best.h)) best={ url:f.url, h:h };
+          });
+          if(!best) throw new Error("inv-empty");
+          return { url:best.url, filename:"", server:base.replace("https://","") };
+        }));
+    });
+    DL_PIPED.forEach(function(base){
+      jobs.push(fetchT(base+"/streams/"+id, {}, 9000).then(function(r){ if(!r.ok) throw new Error("piped"); return r.json(); })
+        .then(function(d){
+          var best=null;
+          (d.videoStreams||[]).forEach(function(f){
+            if(f.videoOnly || !f.url) return;
+            var h=parseInt(String(f.quality||"").replace(/[^0-9]/g,""),10)||0;
+            if(!best || h>best.h) best={ url:f.url, h:h };
+          });
+          if(!best) throw new Error("piped-empty");
+          return { url:best.url, filename:"", server:base.replace("https://","") };
+        }));
+    });
+    return new Promise(function(resolve,reject){
+      var left=jobs.length, settled=false;
+      jobs.forEach(function(p){
+        p.then(function(v){ if(!settled){ settled=true; resolve(v); } })
+         .catch(function(){ left--; if(!left && !settled){ settled=true; reject(new Error("backups-failed")); } });
+      });
+    });
+  }
+  function resolveVideoFile(id, i){
+    if(fileBaseCache[id]) return Promise.resolve(fileBaseCache[id]);
+    var body=cobaltBody("https://www.youtube.com/watch?v="+id);
+    return tryRounds(body, 0, i).then(function(data){
+      var out=null;
+      if(data.url){ out={ url:data.url, filename:data.filename||"", server:data._server }; }
+      else if(data.status==="picker" && data.picker && data.picker.length){
+        var vids=data.picker.filter(function(p){ return p.type==="video"; });
+        var pick=vids[0]||data.picker[0];
+        if(pick && pick.url) out={ url:pick.url, filename:"", server:data._server };
+      }
+      if(!out) throw new Error("shape");
+      fileBaseCache[id]=out;
+      return out;
+    }).catch(function(){
+      setProg(i, 30, "Pehle servers band mile — backup servers try ho rahe hain…");
+      return backupFormats(id).then(function(out){ fileBaseCache[id]=out; return out; });
+    });
+  }
+
+  /* Kata hua clip card ke andar hi dikhana — video player + usi clip ki
+     file ka download link. Yehi woh hissa ghayab tha: pehle YouTube par
+     sirf poori video ki file khulti thi, clip na kat-ta tha, na kahin
+     dikhta tha — is liye "download nahi ho raha, show nahi ho raha". */
+  function showClipResult(i, url, name, size){
+    var box=$("cs-"+i); if(box){
+      box.hidden=false;
+      box.innerHTML="";
+      var v=document.createElement("video");
+      v.controls=true; v.playsInline=true; v.preload="metadata"; v.src=url;
+      box.appendChild(v);
+      var a=document.createElement("a");
+      a.className="btn"; a.href=url; a.download=name;
+      a.textContent="⬇ Clip "+(i+1)+" ki file download karo"+(size?" ("+fmtSize(size)+")":"");
+      box.appendChild(a);
+    }
+    addToMadeList(i, url, name, size);
+  }
+  /* Bane hue clips ki list — har kata hua clip yahan jama hota hai,
+     taake saare clips ek jagah dikhen aur wahin se download hon.
+     Dobara wahi clip bane to purani entry badal jati hai. */
+  function addToMadeList(i, url, name, size){
+    var sec=$("madeSec"), list=$("madeList");
+    if(!sec || !list) return;
+    sec.classList.add("show");
+    var old=list.querySelector('[data-made="'+i+'"]');
+    if(old) old.remove();
+    var c=state.clips[i]||{start:0,end:0};
+    var item=document.createElement("div");
+    item.className="madeitem"; item.setAttribute("data-made", String(i));
+    var v=document.createElement("video");
+    v.controls=true; v.playsInline=true; v.preload="metadata"; v.src=url;
+    item.appendChild(v);
+    var mm=document.createElement("div"); mm.className="mm";
+    var b=document.createElement("b"); b.textContent="Clip "+(i+1);
+    var s=document.createElement("span");
+    s.textContent=fmt(c.start)+" – "+fmt(c.end)+" · "+fmt(c.end-c.start)+(size?" · "+fmtSize(size):"");
+    var a=document.createElement("a");
+    a.className="btn"; a.href=url; a.download=name;
+    a.textContent="⬇ Download Karo";
+    mm.appendChild(b); mm.appendChild(s); mm.appendChild(a);
+    item.appendChild(mm);
+    /* List hamesha clip number ki tartib me rahe */
+    var placed=false;
+    list.querySelectorAll("[data-made]").forEach(function(el){
+      if(!placed && parseInt(el.getAttribute("data-made"),10)>i){ list.insertBefore(item, el); placed=true; }
+    });
+    if(!placed) list.appendChild(item);
+  }
+  /* YouTube ki asal video file page ke andar laana (blob) — file page me
+     aa jaye tab hi usi se clip yahin kat kar card me dikh sakta hai.
+     Download ki progress bhi clip card par dikhti hai. */
+  function fetchVideoBlob(info, i){
+    return fetchT(info.url, {}, 240000).then(function(r){
+      if(!r.ok) throw new Error("fetch-failed");
+      if(!r.body || !r.body.getReader) return r.blob();
+      var total=parseInt(r.headers.get("Content-Length")||"0",10)||0;
+      var reader=r.body.getReader(); var chunks=[]; var got=0;
+      function pump(){
+        return reader.read().then(function(res){
+          if(res.done) return new Blob(chunks, { type:"video/mp4" });
+          chunks.push(res.value); got+=res.value.length;
+          if(total>0) setProg(i, Math.min(58, 10+Math.round(48*got/total)), "Video file page me aa rahi hai — "+fmtSize(got)+" / "+fmtSize(total)+" …");
+          else setProg(i, 30, "Video file page me aa rahi hai — ab tak "+fmtSize(got)+" …");
+          return pump();
+        });
+      }
+      return pump();
+    }).then(function(blob){
+      if(!blob || !blob.size) throw new Error("empty-file");
+      return URL.createObjectURL(blob);
+    });
+  }
+
+  function downloadClip(i, btn){
+    var c=state.clips[i]; if(!c) return;
+    if(state.source!=="file" && !state.videoId) return;
+    cutFileClip(i, btn);
+  }
+
+  /* ================= ffmpeg.wasm cutting engine =================
+     Asal clip yahin browser me ffmpeg (WebAssembly) se kat-ta hai —
+     tez, sahi timestamp par, aur chune hue size (9:16 / 1:1) me crop
+     ho kar. Engine pehli baar ~31 MB load hota hai, phir har clip
+     baghair intezar ke kat-ta hai. Engine load na ho sake to purana
+     real-time recorder tareeqa fallback hai — Download button kabhi
+     khali nahi jayega. */
+  var ffInstance=null, ffLoading=null;
+  function ensureFFmpeg(){
+    if(ffInstance) return Promise.resolve(ffInstance);
+    if(ffLoading) return ffLoading;
+    ffLoading=new Promise(function(resolve,reject){
+      var tries=0;
+      function attempt(){
+        tries++;
+        if(!window.__FFmpeg || !window.__ffUtil){
+          if(tries>80){ reject(new Error("ffmpeg-libs")); return; }
+          setTimeout(attempt,500); return;
+        }
+        var ff=new window.__FFmpeg.FFmpeg();
+        ff.on("progress",function(e){ if(window.__scmProgCb){ try{ window.__scmProgCb(e.progress||0); }catch(err){} } });
+        var bases=["https://unpkg.com","https://cdn.jsdelivr.net/npm"];
+        var bi=0;
+        function loadCore(){
+          var base=bases[bi];
+          Promise.all([
+            window.__ffUtil.toBlobURL(base+"/@ffmpeg/ffmpeg@0.12.15/dist/esm/worker.js","text/javascript"),
+            window.__ffUtil.toBlobURL(base+"/@ffmpeg/core@0.12.10/dist/esm/ffmpeg-core.js","text/javascript"),
+            window.__ffUtil.toBlobURL(base+"/@ffmpeg/core@0.12.10/dist/esm/ffmpeg-core.wasm","application/wasm")
+          ]).then(function(urls){
+            return ff.load({ classWorkerURL:urls[0], coreURL:urls[1], wasmURL:urls[2] });
+          }).then(function(){ ffInstance=ff; resolve(ff); })
+          .catch(function(){ bi++; if(bi<bases.length) loadCore(); else reject(new Error("ffmpeg-core")); });
+        }
+        loadCore();
+      }
+      attempt();
+    });
+    ffLoading.then(function(){},function(){ ffLoading=null; });
+    return ffLoading;
+  }
+  function fetchBlobRaw(url, i, from, to, label){
+    return fetchT(url, {}, 600000).then(function(r){
+      if(!r.ok) throw new Error("fetch-"+r.status);
+      if(!r.body || !r.body.getReader) return r.blob();
+      var total=parseInt(r.headers.get("Content-Length")||"0",10)||0;
+      var reader=r.body.getReader(); var chunks=[]; var got=0;
+      function pump(){
+        return reader.read().then(function(res){
+          if(res.done) return new Blob(chunks);
+          chunks.push(res.value); got+=res.value.length;
+          if(total>0) setProg(i, Math.round(from+(to-from)*got/total), label+" — "+fmtSize(got)+" / "+fmtSize(total)+" …");
+          else setProg(i, from, label+" — ab tak "+fmtSize(got)+" …");
+          return pump();
+        });
+      }
+      return pump();
+    });
+  }
+  var ffSrcKey="";
+  function prepFFmpegSource(ff, i){
+    if(state.source==="file"){
+      if(!state.fileUrl) return Promise.reject(new Error("no-file"));
+      var key="file:"+state.fileUrl;
+      if(ffSrcKey===key) return Promise.resolve({ inputs:["src.mp4"], maps:null });
+      return window.__ffUtil.fetchFile(state.fileUrl).then(function(data){
+        return ff.writeFile("src.mp4", data);
+      }).then(function(){ ffSrcKey=key; return { inputs:["src.mp4"], maps:null }; });
+    }
+    /* YouTube */
+    var info=state.ytInfo;
+    if(!info || info.id!==state.videoId || !info.video){
+      return fetchYtInfo(state.videoId).then(function(inf){
+        if(!inf.video) throw new Error("no-stream");
+        return prepFFmpegSource(ff, i);
+      });
+    }
+    var ykey="yt:"+state.videoId;
+    if(ffSrcKey===ykey) return Promise.resolve(ytInputs(info));
+    function ytInputs(inf){
+      if(inf.audio && !inf.combined) return { inputs:["ytv.mp4","yta.m4a"], maps:true };
+      return { inputs:["ytv.mp4"], maps:null };
+    }
+    setProg(i, 8, "YouTube se video file laayi ja rahi hai…");
+    return fetchBlobRaw(info.video.url, i, 8, 34, "Video file aa rahi hai")
+    .then(function(vb){ return blobToU8(vb); })
+    .then(function(u8){ return ff.writeFile("ytv.mp4", u8); })
+    .then(function(){
+      if(info.audio && !info.combined){
+        return fetchBlobRaw(info.audio.url, i, 36, 44, "Audio file aa rahi hai")
+          .then(function(ab){ return blobToU8(ab); })
+          .then(function(u8){ return ff.writeFile("yta.m4a", u8); });
+      }
+    }).then(function(){ ffSrcKey=ykey; return ytInputs(info); });
+  }
+  function blobToU8(blob){ return blob.arrayBuffer().then(function(ab){ return new Uint8Array(ab); }); }
+
+  function cutFileClip(i, btn, cb){
+    var c=state.clips[i];
+    if(!c){ if(cb) cb(false); return; }
+    btn.disabled=true;
+    var old=btn.innerHTML;
+    btn.textContent="⏳ Clip ban raha hai…";
+    setProg(i, 3, "Clip engine load ho raha hai — pehli baar ~31 MB lagega, phir har clip tez katega…");
+    ensureFFmpeg().then(function(ff){
+      return prepFFmpegSource(ff, i).then(function(src){
+        setProg(i, 48, "Clip kat raha hai…");
+        var dur=c.end-c.start;
+        var args=[];
+        src.inputs.forEach(function(name){ args.push("-ss", String(c.start), "-i", name); });
+        if(src.maps){ args.push("-map","0:v:0","-map","1:a:0"); }
+        args.push("-t", String(dur));
+        var r=String(state.ratio||"");
+        if(r.indexOf("9:16")===0) args.push("-vf","scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280");
+        else if(r.indexOf("1:1")===0) args.push("-vf","scale=720:720:force_original_aspect_ratio=increase,crop=720:720");
+        args.push("-c:v","libx264","-preset","ultrafast","-crf","23","-c:a","aac","-b:a","128k","-movflags","+faststart","out-"+i+".mp4");
+        window.__scmProgCb=function(pr){
+          var pc=Math.max(0,Math.min(1,pr||0));
+          setProg(i, 48+Math.round(47*pc), "Clip kat raha hai — "+Math.round(100*pc)+"% …");
+        };
+        return ff.exec(args).then(function(code){
+          window.__scmProgCb=null;
+          if(code!==0) throw new Error("ffmpeg-exec-"+code);
+          return ff.readFile("out-"+i+".mp4").then(function(data){
+            try{ ff.deleteFile("out-"+i+".mp4"); }catch(e){}
+            return data;
+          });
+        });
+      });
+    }).then(function(data){
+      var blob=new Blob([data], { type:"video/mp4" });
+      var u=URL.createObjectURL(blob);
+      var rawBase=(state.source==="file" ? (state.fileName||"clip") : ((state.ytInfo&&state.ytInfo.title)||state.title||"youtube-video"));
+      var base=rawBase.replace(/\.[^.]+$/,"").replace(/[^\w\- ]+/g,"").trim().replace(/\s+/g,"-").toLowerCase()||"clip";
+      var nm=base+"-clip-"+(i+1)+".mp4";
+      showClipResult(i, u, nm, blob.size);
+      triggerDl(u, nm);
+      setProg(i, 100, "✓ Clip "+(i+1)+" download ho gaya: "+nm+" ("+fmt(c.start)+" – "+fmt(c.end)+")", "ok");
+      btn.disabled=false; btn.innerHTML=old;
+      if(cb) cb(true);
+    }).catch(function(err){
+      window.__scmProgCb=null;
+      btn.disabled=false; btn.innerHTML=old;
+      if(err && err.message==="no-file"){
+        setProg(i, 100, "Pehle is plan ki video file dobara chunein (upar File tab) — browser band hone par file paas nahi rehti, lekin plan save hai.", "err");
+        if(cb) cb(false);
+        return;
+      }
+      setProg(i, 5, "Tez engine nahi chala — purane real-time tareeqe se clip kat raha hai…");
+      if(state.source!=="file" && !(state.ytBlobUrl && state.ytBlobId===state.videoId)){
+        resolveVideoFile(state.videoId, i).then(function(info){
+          return fetchVideoBlob(info, i);
+        }).then(function(blobUrl){
+          state.ytBlobUrl=blobUrl; state.ytBlobId=state.videoId; state.cutSrc=blobUrl; state.cutName="youtube-video";
+          cutViaRecorder(i, btn, cb);
+        }).catch(function(){
+          setProg(i, 100, "YouTube se file nahi aa saki — thodi dair baad dobara try karen, ya video download kar ke File tab me dal kar clip katein.", "err");
+          if(cb) cb(false);
+        });
+      } else {
+        if(state.source!=="file"){ state.cutSrc=state.ytBlobUrl; state.cutName="youtube-video"; }
+        cutViaRecorder(i, btn, cb);
+      }
+    });
+  }
+
+  /* Apni file ka clip: file browser me load kar ke sirf clip wala hissa
+     record kar ke asal clip file download — koi server nahi. */
+  function cutViaRecorder(i, btn, cb){
+    var c=state.clips[i];
+    btn.disabled=true;
+    var old=btn.innerHTML;
+    btn.textContent="⏳ Clip kat raha hai…";
+    setProg(i, 10, "Clip kat raha hai — "+fmt(c.end-c.start)+" ka clip real time me record hoga, is liye clip ki length jitna waqt lagega…");
+    var v=document.createElement("video");
+    v.src=state.cutSrc||state.fileUrl; v.playsInline=true;
+    var chunks=[], rec=null, done=false;
+    function finish(ok){
+      if(done) return; done=true;
+      try{ v.pause(); }catch(e){}
+      btn.disabled=false; btn.innerHTML=old;
+      if(cb){ try{ cb(ok); }catch(e){} }
+      if(!ok){ setProg(i, 100, "Is browser me clip nahi kat saka — poori file ka plan neeche .txt me hai, asal cutting ke liye plan Muse ko bhej dein.", "err"); return; }
+      var type=(rec && rec.mimeType) || "video/webm";
+      var blob=new Blob(chunks, { type:type });
+      var ext=type.indexOf("mp4")!==-1 ? "mp4" : "webm";
+      var u=URL.createObjectURL(blob);
+      var nm=((state.cutName||state.fileName||"clip").replace(/\.[^.]+$/,""))+"-clip-"+(i+1)+"."+ext;
+      showClipResult(i, u, nm, blob.size);
+      triggerDl(u, nm);
+      setProg(i, 100, "✓ Clip "+(i+1)+" download ho gaya: "+nm+" ("+fmt(c.start)+" – "+fmt(c.end)+")", "ok");
+    }
+    v.addEventListener("loadedmetadata", function(){
+      var stream=null;
+      try{ stream=(v.captureStream ? v.captureStream() : (v.mozCaptureStream ? v.mozCaptureStream() : null)); }catch(e){}
+      if(!stream || typeof MediaRecorder==="undefined"){ finish(false); return; }
+      var mime="";
+      ["video/mp4","video/webm;codecs=vp9,opus","video/webm"].forEach(function(m){ if(!mime && MediaRecorder.isTypeSupported(m)) mime=m; });
+      try{ rec=new MediaRecorder(stream, mime?{ mimeType:mime }:{ }); }catch(e){ finish(false); return; }
+      rec.ondataavailable=function(ev){ if(ev.data && ev.data.size) chunks.push(ev.data); };
+      rec.onstop=function(){ finish(chunks.length>0); };
+      var total=Math.max(1,(c.end-c.start));
+      var tick=setInterval(function(){
+        if(done){ clearInterval(tick); return; }
+        var p=Math.min(95, 10+Math.round(85*Math.max(0,(v.currentTime-c.start))/total));
+        setProg(i, p, "Clip kat raha hai — "+fmt(Math.max(0,Math.round(v.currentTime-c.start)))+" / "+fmt(total)+" record ho gaya…");
+        if(v.currentTime>=c.end-0.05){ clearInterval(tick); try{ rec.stop(); }catch(e){ finish(false); } }
+      },300);
+      v.currentTime=c.start;
+      /* Recording pehle sirf "seeked" event par shuru hoti thi — clip
+         0:00 se shuru ho (har plan ka Clip 1) to video pehle se hi wahan
+         hota hai, seek hota hi nahi aur "seeked" kabhi fire nahi hota:
+         recording shuru hi nahi hoti thi, is liye clip na banta tha, na
+         card/list me us ka preview dikhta tha. Ab event aaye ya na aaye,
+         thodi dair me recording pakki shuru ho jati hai. */
+      var recStarted=false;
+      function startRec(){
+        if(recStarted || done) return; recStarted=true;
+        try{ rec.start(250); }catch(e){ finish(false); return; }
+        var pr=v.play(); if(pr && pr.catch) pr.catch(function(){ finish(false); });
+      }
+      v.addEventListener("seeked", startRec);
+      setTimeout(startRec, 700);
+    });
+    v.addEventListener("error", function(){ finish(false); });
+    setTimeout(function(){
+      if(!done){ try{ if(rec && rec.state!=="inactive") rec.stop(); else finish(false); }catch(e){ finish(false); } }
+    }, (c.end-c.start)*1000+20000);
+  }
+
+  /* Saare clips ek saath, bari bari: upload hui file ke tamam clips
+     ek ek kar ke kat-te hain, har kata clip upar wali list me aata
+     jata hai aur download bhi hota jata hai — user ko har card par
+     alag alag dabana nahi parta, aur "sirf ek clip bana" wala masla
+     khatam ho jata hai. */
+  var makeAllRunning=false;
+  function makeAllClips(){
+    if(makeAllRunning) return;
+    if(!state.clips.length) return;
+    var btn=$("makeAllBtn"), st=$("makeAllStatus");
+    var total=state.clips.length, idx=0, madeOk=0;
+    makeAllRunning=true;
+    btn.disabled=true;
+    var oldLabel=btn.textContent;
+    btn.textContent="⏳ Clips ban rahe hain…";
+    function step(){
+      if(idx>=total){
+        makeAllRunning=false;
+        btn.disabled=false; btn.textContent=oldLabel;
+        st.textContent="✓ Ho gaya — "+madeOk+" / "+total+" clips ban gaye. Neeche “Bane Hue Clips” list me saare clips dikh rahe hain, wahin se chala kar dekho aur download karo.";
+        st.className="statusline ok";
+        var sec=$("madeSec"); if(sec) sec.scrollIntoView({behavior:"smooth"});
+        return;
+      }
+      var i=idx; idx++;
+      st.textContent="Clip "+(i+1)+" / "+total+" ban raha hai… (har clip apni length ke barabar real time me record hota hai)";
+      st.className="statusline";
+      var cardBtn=document.querySelector('button[data-clipdl="'+i+'"]');
+      if(!cardBtn){ step(); return; }
+      cutFileClip(i, cardBtn, function(ok){ if(ok) madeOk++; setTimeout(step, 400); });
+    }
+    step();
+  }
+  var makeAllBtnEl=$("makeAllBtn");
+  if(makeAllBtnEl) makeAllBtnEl.addEventListener("click", makeAllClips);
+
+  /* ================= Radio Download =================
+     Station ka live stream seedha usi ke server se chalta hai.
+     Recording browser ke MediaRecorder se banti hai — kuch stations
+     apna signal band rakhte hain, un par recording nahi hogi. */
+  var STATIONS=[
+    { name:"BBC World Service (English khabrein)", url:"https://stream.live.vc.bbcmedia.co.uk/bbc_world_service" },
+    { name:"SomaFM — Groove Salad (music)", url:"https://ice1.somafm.com/groovesalad-128-mp3" },
+    { name:"SomaFM — Lush (music)", url:"https://ice1.somafm.com/lush-128-mp3" },
+    { name:"Radio Paradise (music)", url:"https://stream.radioparadise.com/aac-320" },
+    { name:"FIP Paris (music)", url:"https://icecast.radiofrance.fr/fip-midfi.mp3" }
+  ];
+  var radioSel=$("radioSel"), radioAudio=$("radioAudio"), radioRecBtn=$("radioRecBtn"), radioStatus=$("radioStatus");
+  STATIONS.forEach(function(s,idx){
+    var o=document.createElement("option"); o.value=String(idx); o.textContent=s.name; radioSel.appendChild(o);
+  });
+  function radioSetStatus(msg, ok){ radioStatus.textContent=msg; radioStatus.className="statusline"+(ok?" ok":""); }
+  var rRec=null, rChunks=[], rTimer=null, rSecs=0, rMime="", rDiscard=false;
+  function radioStopRec(discard){
+    rDiscard=!!discard;
+    if(rRec && rRec.state!=="inactive"){ try{ rRec.stop(); }catch(e){ rRec=null; } }
+    else rRec=null;
+    if(rTimer){ clearInterval(rTimer); rTimer=null; }
+    radioRecBtn.textContent="⏺ Record Karo";
+  }
+  function radioLoad(idx, autoplay){
+    var s=STATIONS[idx]; if(!s) return;
+    if(rRec) radioStopRec(true);
+    radioAudio.src=s.url;
+    radioAudio.style.display="";
+    radioRecBtn.disabled=false;
+    radioSetStatus(s.name+" lag gaya — neeche player par Play dabayen.");
+    if(autoplay){ var p=radioAudio.play(); if(p && p.catch) p.catch(function(){}); }
+  }
+  radioSel.addEventListener("change",function(){ radioLoad(parseInt(radioSel.value,10), true); });
+  radioRecBtn.addEventListener("click",function(){
+    if(rRec){ radioStopRec(false); return; }
+    var stream=null;
+    try{ stream=(radioAudio.captureStream ? radioAudio.captureStream() : (radioAudio.mozCaptureStream ? radioAudio.mozCaptureStream() : null)); }catch(e){}
+    if(!stream || typeof MediaRecorder==="undefined"){
+      radioSetStatus("Is station ki recording is browser me nahi ho sakti — is station ne apna signal band rakha hai. Sirf sun sakti hain, ya doosra station try karen.");
+      return;
+    }
+    rChunks=[]; rDiscard=false;
+    var mime="";
+    ["audio/mp4","audio/webm;codecs=opus","audio/webm","audio/ogg"].forEach(function(m){ if(!mime && MediaRecorder.isTypeSupported(m)) mime=m; });
+    rMime=mime;
+    try{ rRec=new MediaRecorder(stream, mime?{ mimeType:mime }:{ }); }catch(e){ radioSetStatus("Recording shuru nahi ho saki — doosra station try karen."); return; }
+    rRec.ondataavailable=function(ev){ if(ev.data && ev.data.size) rChunks.push(ev.data); };
+    rRec.onstop=function(){
+      if(rTimer){ clearInterval(rTimer); rTimer=null; }
+      radioRecBtn.textContent="⏺ Record Karo";
+      var wasDiscard=rDiscard; rDiscard=false; rRec=null;
+      if(wasDiscard) return;
+      if(!rChunks.length){ radioSetStatus("Recording khali rahi — pehle radio chalayen, phir record karen."); return; }
+      var type=rMime||"audio/webm";
+      var ext=type.indexOf("mp4")!==-1?"m4a":(type.indexOf("ogg")!==-1?"ogg":"webm");
+      var blob=new Blob(rChunks,{ type:type });
+      var u=URL.createObjectURL(blob);
+      var wrap=$("radioDlWrap"); wrap.innerHTML="";
+      var a=document.createElement("a");
+      a.href=u; a.download="radio-recording."+ext;
+      a.className="btn"; a.style.marginTop="12px";
+      a.innerHTML=DLICON+" Radio Recording Download Karo ("+fmtSize(blob.size)+")";
+      wrap.appendChild(a);
+      radioSetStatus("✓ Recording tayyar hai — neeche button se download kar lein.", true);
+    };
+    if(radioAudio.paused){ var p=radioAudio.play(); if(p && p.catch) p.catch(function(){}); }
+    rRec.start(500);
+    rSecs=0;
+    radioRecBtn.textContent="⏹ Recording Band Karo (0:00)";
+    rTimer=setInterval(function(){ rSecs++; radioRecBtn.textContent="⏹ Recording Band Karo ("+fmt(rSecs)+")"; },1000);
+    radioSetStatus("Recording ho rahi hai — jitni dair record karengi, utni lambi file banegi. Band karne par download button aayega.");
+  });
+  radioLoad(0,false);
+  renderProjects();
+
+  var PROJ_KEY="scm-projects-v1";
+  function loadProjects(){ try{ return JSON.parse(localStorage.getItem(PROJ_KEY)||"[]"); }catch(e){ return []; } }
+  function saveProjects(list){ try{ localStorage.setItem(PROJ_KEY, JSON.stringify(list)); }catch(e){} }
+  function currentProjectData(){
+    return {
+      id: state.currentProjectId || (state.currentProjectId=String(Date.now())),
+      name: ($("titleInput").value.trim()||state.title||(state.source==="file"?state.fileName:"YouTube Video")),
+      source: state.source, videoId: state.videoId||"", url: state.url||"", fileName: state.fileName||"",
+      duration: state.duration, clipLen: state.clipLen, ratio: state.ratio,
+      hook: $("hookChk").checked,
+      clips: state.clips.map(function(c){ return { start:c.start, end:c.end, topic:c.topic||"" }; }),
+      createdAt: Date.now()
+    };
+  }
+  function persistCurrentProject(){
+    if(!state.clips.length || state._restoring) return;
+    var list=loadProjects(); var data=currentProjectData();
+    var idx=-1; list.forEach(function(x,j){ if(x.id===data.id) idx=j; });
+    if(idx>=0) list[idx]=data; else list.unshift(data);
+    saveProjects(list.slice(0,30));
+  }
+  function addProject(){
+    if(state._restoring){ renderProjects(); return; }
+    persistCurrentProject();
+    renderProjects();
+  }
+  function renderProjects(){
+    var list=loadProjects();
+    var wrap=$("projList"); if(!wrap) return;
+    wrap.innerHTML="";
+    if(!list.length){
+      var e=document.createElement("div"); e.className="empty"; e.id="projEmpty";
+      e.textContent="Abhi koi saved plan nahi hai. Upar pehla plan banayen — wo yahan save ho jayega aur agli visit me bhi milega.";
+      wrap.appendChild(e); return;
+    }
+    var grid=document.createElement("div"); grid.className="projgrid"; wrap.appendChild(grid);
+    list.forEach(function(pj){
+      var div=document.createElement("div"); div.className="proj";
+      var thumb = pj.source==="file"
+        ? '<div class="pthumb"><div class="filethumb">▶ VIDEO FILE</div></div>'
+        : '<div class="pthumb"><img alt="" src="https://i.ytimg.com/vi/'+pj.videoId+'/mqdefault.jpg" loading="lazy" onerror="window.__tfail&&window.__tfail(this)"></div>';
+      div.innerHTML=thumb+
+        '<div class="pm"><b></b><span>'+pj.clips.length+' clips · har clip '+fmt(pj.clipLen)+' · kul '+fmt(pj.duration)+'</span>'+
+        '<button class="btn" type="button" data-open>📂 Plan Kholo</button>'+
+        '<button class="btn secondary" type="button" data-dlplan style="margin-top:8px;width:100%">⬇ Plan (.txt)</button>'+
+        '<button class="btn secondary" type="button" data-del style="margin-top:8px;width:100%">🗑 Delete</button></div>';
+      div.querySelector("b").textContent=pj.name;
+      div.querySelector("[data-open]").addEventListener("click", function(){ openProject(pj.id, false); });
+      div.querySelector("[data-dlplan]").addEventListener("click", function(){ openProject(pj.id, true); });
+      div.querySelector("[data-del]").addEventListener("click", function(){
+        saveProjects(loadProjects().filter(function(x){ return x.id!==pj.id; }));
+        if(state.currentProjectId===pj.id) state.currentProjectId=null;
+        renderProjects();
+      });
+      grid.appendChild(div);
+    });
+  }
+  function openProject(id, dlOnly){
+    var pj=null;
+    loadProjects().forEach(function(x){ if(x.id===id) pj=x; });
+    if(!pj) return;
+    state._restoring=true;
+    state.currentProjectId=pj.id;
+    setSource(pj.source);
+    if(pj.source==="file"){
+      $("titleInput").value=pj.name||"";
+      if(!state.fileUrl || state.fileName!==pj.fileName){
+        loadStatus.textContent="Ye saved plan khul gaya hai. Clips banane ke liye File tab me wahi file ("+(pj.fileName||"video file")+") dobara chunein — browser band hone par file paas nahi rehti, plan save rehta hai.";
+        loadStatus.className="statusline";
+      }
+    } else {
+      ytUrl.value=pj.url||("https://www.youtube.com/watch?v="+pj.videoId);
+      state.videoId=pj.videoId; state.url=pj.url||"";
+      state.ytInfo=null;
+      $("titleInput").value=pj.name||"";
+    }
+    if(pj.ratio) $("ratioSel").value=pj.ratio;
+    $("hookChk").checked=!!pj.hook;
+    state.clipLen=pj.clipLen||150;
+    seg.querySelectorAll("button").forEach(function(x){
+      x.setAttribute("aria-pressed", parseInt(x.getAttribute("data-len"),10)===state.clipLen ? "true":"false");
+    });
+    durInput.value=fmt(pj.duration);
+    buildPlan(pj.duration);
+    pj.clips.forEach(function(c, idx){
+      if(state.clips[idx]) state.clips[idx].topic=c.topic||"";
+      var ta=document.querySelector('textarea[data-topic="'+idx+'"]');
+      if(ta) ta.value=c.topic||"";
+    });
+    refreshPlanText();
+    state._restoring=false;
+    if(dlOnly) downloadPlan();
+  }
+
+  durInput.addEventListener("keydown",function(e){ if(e.key==="Enter") makePlan(); });
+})();
+</script>
+
+
+<script>
+(function(){
+  "use strict";
+  var USERS_KEY="scm-users-v1", SES_KEY="scm-session-v1", GID_KEY="scm-gclient-id";
+  var $=function(id){ return document.getElementById(id); };
+  var wrap=$("authWrap"), msg=$("authMsg"), mode="in";
+  function showMsg(text, ok){
+    msg.textContent=text; msg.className="authmsg show "+(ok?"ok":"err");
+  }
+  function hideMsg(){ msg.className="authmsg"; msg.textContent=""; }
+  function loadUsers(){ try{ return JSON.parse(localStorage.getItem(USERS_KEY)||"[]"); }catch(e){ return []; } }
+  function saveUsers(u){ try{ localStorage.setItem(USERS_KEY, JSON.stringify(u)); }catch(e){} }
+  function hashPass(email, pass){
+    var text=email.toLowerCase()+"::"+pass;
+    if(window.crypto && crypto.subtle && window.isSecureContext){
+      return crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function(buf){
+        return Array.prototype.map.call(new Uint8Array(buf), function(b){ return ("0"+b.toString(16)).slice(-2); }).join("");
+      });
+    }
+    var h1=0xdeadbeef, h2=0x41c6ce57, t=text+"::scm";
+    for(var i=0;i<t.length;i++){ var ch=t.charCodeAt(i); h1=Math.imul(h1^ch,2654435761); h2=Math.imul(h2^ch,1597334677); }
+    h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);
+    h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+    return Promise.resolve("fnv"+(h2>>>0).toString(16)+(h1>>>0).toString(16));
+  }
+  function setSession(user){
+    try{ localStorage.setItem(SES_KEY, JSON.stringify(user)); }catch(e){}
+    applySession(user);
+  }
+  function applySession(user){
+    if(!user) return;
+    wrap.hidden=true;
+    document.body.style.overflow="";
+    var chip=$("userNameChip"); if(chip) chip.textContent=user.name||user.email||"";
+    var av=$("userAvatar");
+    if(av){
+      if(user.picture){ av.textContent=""; av.style.backgroundImage="url("+user.picture+")"; av.style.backgroundSize="cover"; }
+      else { av.style.backgroundImage=""; av.textContent=((user.name||user.email||"?").trim().charAt(0)||"?").toUpperCase(); }
+    }
+  }
+  function getSession(){ try{ return JSON.parse(localStorage.getItem(SES_KEY)||"null"); }catch(e){ return null; } }
+  function setMode(m){
+    mode=m;
+    $("tabSignIn").setAttribute("aria-pressed", m==="in"?"true":"false");
+    $("tabSignUp").setAttribute("aria-pressed", m==="up"?"true":"false");
+    $("nameField").hidden = m!=="up";
+    $("authTitle").textContent = m==="up" ? "Create your account" : "Welcome back";
+    $("authSub").textContent = m==="up" ? "Sign up free with your Gmail address — it takes a few seconds." : "Log in to open your Short Clip Maker dashboard.";
+    $("authSubmit").textContent = m==="up" ? "Sign Up Free" : "Log In";
+    $("authPass").setAttribute("autocomplete", m==="up" ? "new-password" : "current-password");
+    hideMsg();
+  }
+  $("tabSignIn").addEventListener("click", function(){ setMode("in"); });
+  $("tabSignUp").addEventListener("click", function(){ setMode("up"); });
+  $("authForm").addEventListener("submit", function(ev){
+    ev.preventDefault(); hideMsg();
+    var email=($("authEmail").value||"").trim().toLowerCase();
+    var pass=$("authPass").value||"";
+    var name=($("authName").value||"").trim();
+    if(!/^[^\s@]+@gmail\.com$/.test(email)){ showMsg("Please use a valid Gmail address (ending in @gmail.com)."); return; }
+    if(pass.length<8){ showMsg("Password must be at least 8 characters."); return; }
+    var users=loadUsers();
+    if(mode==="up"){
+      if(!name){ showMsg("Please enter your name."); return; }
+      if(users.some(function(u){ return u.email===email; })){ showMsg("This Gmail address already has an account — switch to Log In."); return; }
+      hashPass(email, pass).then(function(h){
+        users.push({ name:name, email:email, passHash:h, provider:"email", createdAt:Date.now() });
+        saveUsers(users);
+        setSession({ name:name, email:email, provider:"email" });
+        showMsg("Account created — welcome!", true);
+      });
+    } else {
+      var found=null;
+      users.forEach(function(u){ if(u.email===email) found=u; });
+      if(!found){ showMsg("No account found for this Gmail address — switch to Sign Up first."); return; }
+      hashPass(email, pass).then(function(h){
+        if(h!==found.passHash){ showMsg("Wrong password — please try again."); return; }
+        setSession({ name:found.name, email:found.email, provider:"email" });
+      });
+    }
+  });
+  /* ---- Google sign-in (live when the owner adds a free Client ID) ---- */
+  function googleClientId(){
+    try{ return (localStorage.getItem(GID_KEY)||"").trim(); }catch(e){ return ""; }
+  }
+  function decodeJwt(token){
+    try{
+      var part=token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");
+      var json=decodeURIComponent(atob(part).split("").map(function(c){ return "%"+("00"+c.charCodeAt(0).toString(16)).slice(-2); }).join(""));
+      return JSON.parse(json);
+    }catch(e){ return null; }
+  }
+  function initGoogle(){
+    var cid=googleClientId();
+    if(!cid) return false;
+    if(!(window.google && google.accounts && google.accounts.id)) return false;
+    google.accounts.id.initialize({
+      client_id: cid,
+      callback: function(resp){
+        var prof=decodeJwt(resp.credential||"");
+        if(!prof || !prof.email){ showMsg("Google sign-in did not complete — please try again."); return; }
+        var users=loadUsers();
+        if(!users.some(function(u){ return u.email===prof.email; })){
+          users.push({ name:prof.name||prof.email, email:prof.email, passHash:"", provider:"google", createdAt:Date.now() });
+          saveUsers(users);
+        }
+        setSession({ name:prof.name||prof.email, email:prof.email, picture:prof.picture||"", provider:"google" });
+      }
+    });
+    var holder=$("gisHolder");
+    holder.innerHTML="";
+    google.accounts.id.renderButton(holder, { theme:"outline", size:"large", width:360, text:"continue_with" });
+    return true;
+  }
+  var gisScript=null;
+  function loadGis(){
+    if(window.google && google.accounts) { initGoogle(); return; }
+    if(gisScript) return;
+    gisScript=document.createElement("script");
+    gisScript.src="https://accounts.google.com/gsi/client";
+    gisScript.async=true; gisScript.defer=true;
+    gisScript.onload=function(){ initGoogle(); };
+    document.head.appendChild(gisScript);
+  }
+  $("googleBtn").addEventListener("click", function(){
+    hideMsg();
+    if(!googleClientId()){
+      showMsg("Google sign-in is not switched on for this copy yet. The app owner can switch it on free in the “App owner?” section below — or just sign up with your Gmail address and password here, that works right now.");
+      var det=document.querySelector(".ownersetup"); if(det) det.open=true;
+      return;
+    }
+    loadGis();
+    setTimeout(function(){
+      if(window.google && google.accounts && google.accounts.id){ google.accounts.id.prompt(); }
+      else showMsg("Google sign-in is loading — tap the Google button below the divider if it appears, or try again in a few seconds.");
+    }, 600);
+  });
+  var savedId=googleClientId();
+  if(savedId){ $("gClientId").value=savedId; loadGis(); }
+  $("gSaveBtn").addEventListener("click", function(){
+    var v=($("gClientId").value||"").trim();
+    try{
+      if(v) localStorage.setItem(GID_KEY, v); else localStorage.removeItem(GID_KEY);
+    }catch(e){}
+    $("gSavedNote").textContent = v ? "Saved. Google sign-in is now live on this device — tap “Continue with Google”." : "Cleared.";
+    if(v) loadGis();
+  });
+  $("logoutBtn").addEventListener("click", function(){
+    try{ localStorage.removeItem(SES_KEY); }catch(e){}
+    location.reload();
+  });
+  var ses=getSession();
+  if(ses && ses.email){
+    applySession(ses);
+  } else {
+    wrap.hidden=false;
+    document.body.style.overflow="hidden";
+  }
+  setMode("in");
+})();
+</script>
+
+<script type="module">
+window.__scmLibsReady=false;
+async function __scmLoadLibs(base){
+  var ff=await import(base+"/@ffmpeg/ffmpeg@0.12.15/dist/esm/index.js");
+  var ut=await import(base+"/@ffmpeg/util@0.12.2/dist/esm/index.js");
+  window.__FFmpeg=ff; window.__ffUtil=ut; window.__scmLibsReady=true;
+}
+__scmLoadLibs("https://unpkg.com").catch(function(){ return __scmLoadLibs("https://cdn.jsdelivr.net/npm"); }).catch(function(e){ window.__scmLibsError=String((e&&e.message)||e); });
+</script>
+</body>
+</html>
