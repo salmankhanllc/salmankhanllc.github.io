@@ -505,6 +505,11 @@
           </div>
           <input type="file" id="fileInput" accept="video/*" hidden />
           <div class="fileinfo" id="fileInfo"></div>
+          <div style="margin-top:14px">
+            <label class="flabel" for="subInput" style="margin-top:0">Subtitles file (optional — Auto mode ke liye)</label>
+            <input type="file" id="subInput" accept=".srt,.vtt" style="width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px" />
+            <div class="hint" id="subStatus">Video ki .srt / .vtt subtitles hon to Auto mode explanation wale clips captions se dhoondhega; na hon to awaaz ki energy se strong hisse chune jayenge.</div>
+          </div>
           <div class="vprev" id="fPrev">
             <div class="thumbwrap" id="fThumbWrap"></div>
             <div class="vmeta"><b id="fTitle">Video file</b><span id="fDur"></span></div>
@@ -543,6 +548,15 @@
             <label class="flabel" for="titleInput">Plan ka naam (optional)</label>
             <input type="text" id="titleInput" placeholder="Misal: Sitinjau Lauik — clips plan" autocomplete="off" />
           </div>
+        </div>
+
+        <div>
+          <label class="flabel">Clips kaise chunein?</label>
+          <div class="seg" id="modeSeg" role="group" aria-label="Clips chunne ka tareeqa">
+            <button type="button" data-mode="auto" aria-pressed="true">🤖 Auto — Best Clips Khud Dhoondho</button>
+            <button type="button" data-mode="split" aria-pressed="false">✂️ Poora Split — Barabar Clips</button>
+          </div>
+          <div class="hint">Auto mode me app video ke captions (YouTube par) ya awaaz (apni file par) ko parh kar sab se <b>strong aur explanation wale hisse</b> khud chunta hai — har card par wajah bhi likhi aayegi ke ye hissa kyun chuna. Captions/signal na mile to barabar clips ban jayenge aur saaf bata diya jayega.</div>
         </div>
 
         <label class="checkline">
@@ -682,7 +696,7 @@
 <script>
 (function(){
   "use strict";
-  var state = { source:"yt", videoId:null, url:"", duration:0, clipLen:150, clips:[], title:"", ratio:"", fileUrl:"", fileName:"", ytBlobUrl:"", ytBlobId:"", cutSrc:"", cutName:"", ytInfo:null, currentProjectId:null, _restoring:false };
+  var state = { source:"yt", videoId:null, url:"", duration:0, clipLen:150, clips:[], title:"", ratio:"", fileUrl:"", fileName:"", ytBlobUrl:"", ytBlobId:"", cutSrc:"", cutName:"", ytInfo:null, currentProjectId:null, _restoring:false, mode:"auto", subCues:null, subName:"", fileSize:0, captions:null, captionsId:"" };
   var $ = function(id){ return document.getElementById(id); };
   var ytUrl=$("ytUrl"), durInput=$("durInput"), errBox=$("errBox"), loadStatus=$("loadStatus");
 
@@ -755,6 +769,7 @@
     hideErr();
     if(state.fileUrl){ try{ URL.revokeObjectURL(state.fileUrl); }catch(e){} }
     state.fileName=f.name;
+    state.fileSize=f.size;
     state.cutSrc=""; state.cutName="";
     state.fileUrl=URL.createObjectURL(f);
     $("fileInfo").innerHTML="File: <b></b> · "+fmtSize(f.size)+" · length parhi ja rahi hai…";
@@ -813,6 +828,29 @@
     seg.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed","false");});
     b.setAttribute("aria-pressed","true");
     state.clipLen=parseInt(b.getAttribute("data-len"),10);
+  });
+
+  /* ---- Clips chunne ka mode ---- */
+  var modeSeg=$("modeSeg");
+  modeSeg.addEventListener("click",function(e){
+    var b=e.target.closest("button[data-mode]"); if(!b) return;
+    modeSeg.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed","false");});
+    b.setAttribute("aria-pressed","true");
+    state.mode=b.getAttribute("data-mode");
+  });
+  var subInput=$("subInput");
+  if(subInput) subInput.addEventListener("change",function(){
+    var f=subInput.files && subInput.files[0]; if(!f) return;
+    f.text().then(function(text){
+      var cues=parseSubtitles(text);
+      if(cues && cues.length>2){
+        state.subCues=cues; state.subName=f.name;
+        $("subStatus").textContent="✓ Subtitles mil gayi: "+f.name+" ("+cues.length+" lines) — Auto mode ab explanation wale clips captions se dhoondhega.";
+      } else {
+        state.subCues=null;
+        $("subStatus").textContent="Ye subtitles file parhi nahi gayi — Auto mode awaaz ki energy se clips dhoondhega.";
+      }
+    }).catch(function(){ $("subStatus").textContent="Subtitles file nahi khuli — Auto mode awaaz se chalega."; });
   });
 
   /* ---- YouTube IFrame API se duration khud lena ---- */
@@ -1008,6 +1046,233 @@
     },500);
   });
 
+  /* ================= Auto Best Clips engine =================
+     YouTube: captions parh kar jumlon ko score karna — explanation
+     wale alfaz (because, means, reason, for example, steps…), hook
+     wale isharay (sawaal, strong alfaz, numbers/facts) aur guftagu
+     ki kasafat. Sab se achhe ghair-mutadakhil (non-overlapping)
+     hisse jumlon ki hudood par kate jate hain.
+     Apni file: subtitles file ho to wahi tareeqa, warna awaaz ki
+     energy ka tajziya (khamoshi se bach kar strong hisse). */
+  function escHtml(t){
+    return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  function parseSubtitles(text){
+    if(!text) return null;
+    var cues=[];
+    if(text.indexOf("<text ")>=0){
+      var reX=/<text start="([\d.]+)"(?: dur="([\d.]+)")?[^>]*>([\s\S]*?)<\/text>/g, mx;
+      while((mx=reX.exec(text))){
+        var st=parseFloat(mx[1]), du=parseFloat(mx[2]||"2");
+        var tx=mx[3].replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
+        if(tx) cues.push({ start:st, end:st+du, text:tx });
+      }
+      return cues.length?cues:null;
+    }
+    var blocks=String(text).replace(/\r/g,"").split(/\n\s*\n/);
+    var reT=/(\d{1,2}):(\d{2}):(\d{2})[.,](\d{1,3})\s*-->\s*(\d{1,2}):(\d{2}):(\d{2})[.,](\d{1,3})/;
+    var reT2=/(\d{1,2}):(\d{2})[.,](\d{1,3})\s*-->\s*(\d{1,2}):(\d{2})[.,](\d{1,3})/;
+    blocks.forEach(function(bl){
+      var m=bl.match(reT), start, end, rest;
+      if(m){ start=(+m[1])*3600+(+m[2])*60+(+m[3])+(+m[4])/1000; end=(+m[5])*3600+(+m[6])*60+(+m[7])+(+m[8])/1000; rest=bl.slice(bl.indexOf(m[0])+m[0].length); }
+      else {
+        m=bl.match(reT2);
+        if(!m) return;
+        start=(+m[1])*60+(+m[2])+(+m[3])/1000; end=(+m[4])*60+(+m[5])+(+m[6])/1000; rest=bl.slice(bl.indexOf(m[0])+m[0].length);
+      }
+      var tx=rest.replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
+      if(tx) cues.push({ start:start, end:end, text:tx });
+    });
+    cues.sort(function(a,b){ return a.start-b.start; });
+    return cues.length?cues:null;
+  }
+  function fetchCaptions(id){
+    if(state.captionsId===id && state.captions) return Promise.resolve(state.captions);
+    var bases=[];
+    if(state.ytInfo && state.ytInfo.instance) bases.push(state.ytInfo.instance);
+    INV_INSTANCES.forEach(function(b){ if(bases.indexOf(b)<0) bases.push(b); });
+    var chain=Promise.reject(new Error("start"));
+    bases.forEach(function(base){
+      chain=chain.catch(function(){
+        return fetchWithTimeout(base+"/api/v1/captions/"+id, 9000)
+          .then(function(r){ if(!r.ok) throw new Error("cap"); return r.json(); })
+          .then(function(j){
+            var tracks=(j&&j.captions)||[];
+            if(!tracks.length) throw new Error("nocap");
+            var track=tracks.filter(function(t){ return t.languageCode==="en" && !/auto/i.test(t.label||""); })[0]
+              || tracks.filter(function(t){ return (t.languageCode||"").indexOf("en")===0; })[0]
+              || tracks[0];
+            return fetchWithTimeout(base+track.url+"&fmt=vtt", 9000).then(function(r){ if(!r.ok) throw new Error("vtt"); return r.text(); });
+          })
+          .then(function(text){
+            var cues=parseSubtitles(text);
+            if(!cues || cues.length<3) throw new Error("emptycap");
+            state.captions=cues; state.captionsId=id;
+            return cues;
+          });
+      });
+    });
+    return chain.catch(function(){ return null; });
+  }
+  var EXPL_WORDS=["because","so that","means","meaning","reason","how it works","why","what is","for example","example","actually","remember","important","step","steps","first","second","third","finally","in other words","result","learn","understand","explain","explains","difference","between","happens","this is how","kyun","is liye","matlab","wajah","masalan","pehle","phir","yani","samajh","tareeqa","is se"];
+  var HOOK_WORDS=["secret","never","always","stop","watch","best","worst","biggest","mistake","truth","shocking","amazing","nobody","everyone","warning","don't","dont","must","fact","real","hidden","powerful","strong","free","proven","galti","sach","khatra","zaroor","hairan"];
+  function countHits(lower, words){
+    var hits=[];
+    words.forEach(function(w){ if(lower.indexOf(w)>=0) hits.push(w); });
+    return hits;
+  }
+  function buildSentences(cues){
+    var sents=[], cur=null;
+    function clean(t){ return t.replace(/♪/g," ").replace(/\[[^\]]*\]/g," ").replace(/\s+/g," ").trim(); }
+    cues.forEach(function(c, idx){
+      var tx=clean(c.text);
+      if(!tx) return;
+      if(!cur) cur={ start:c.start, end:c.end, text:tx };
+      else { cur.text+=" "+tx; cur.end=c.end; }
+      var wc=cur.text.split(/\s+/).length;
+      var next=cues[idx+1];
+      var gap=next ? (next.start-c.end) : 99;
+      if(/[.!?…]["']?$/.test(cur.text) || gap>1.4 || wc>=28 || (cur.end-cur.start)>=20){
+        if(wc>=2 || (cur.end-cur.start)>=1.5) sents.push(cur);
+        cur=null;
+      }
+    });
+    if(cur && cur.text.split(/\s+/).length>=2) sents.push(cur);
+    return sents;
+  }
+  function scoreSentence(sent){
+    var lower=(" "+sent.text.toLowerCase()+" ");
+    var expl=countHits(lower, EXPL_WORDS);
+    var hook=countHits(lower, HOOK_WORDS);
+    var hasQ=sent.text.indexOf("?")>=0;
+    var nums=(sent.text.match(/\d+/g)||[]).length;
+    var wc=sent.text.split(/\s+/).length;
+    var score=expl.length*2 + hook.length*1.6 + (hasQ?3:0) + nums*1.2 + Math.min(wc,26)/13 + (/!$/.test(sent.text)?1:0);
+    return { score:score, expl:expl, hook:hook, hasQ:hasQ, nums:nums, wc:wc };
+  }
+  function autoClipsFromCues(cues, dur){
+    var target=state.clipLen;
+    var minLen=Math.min(target, Math.max(40, Math.round(target*0.6)));
+    var sents=buildSentences(cues);
+    if(sents.length<3) return null;
+    var infos=sents.map(scoreSentence);
+    var cands=[];
+    for(var i=0;i<sents.length;i++){
+      var j=i;
+      while(j<sents.length-1 && (sents[j].end-sents[i].start)<target*0.92) j++;
+      var len=sents[j].end-sents[i].start;
+      if(len<minLen*0.85 || len>target*1.15) continue;
+      var sum=0, wc=0, explAll={}, hookAll={}, anyQ=false;
+      for(var k=i;k<=j;k++){ sum+=infos[k].score; wc+=infos[k].wc; infos[k].expl.forEach(function(w){explAll[w]=1;}); infos[k].hook.forEach(function(w){hookAll[w]=1;}); if(infos[k].hasQ) anyQ=true; }
+      var density=wc/Math.max(1,len);
+      var explHits=0, hookHits=0, qHits=0;
+      for(var k2=i;k2<=j;k2++){ explHits+=infos[k2].expl.length; hookHits+=infos[k2].hook.length; if(infos[k2].hasQ) qHits++; }
+      var signalDensity=(explHits*2+hookHits+qHits*2)/Math.max(1,wc)*100;
+      var score=sum*(0.75+Math.min(0.5, density/4)) + ((infos[i].hasQ||infos[i].hook.length)?3:0) + 1;
+      cands.push({ i:i, j:j, start:sents[i].start, end:sents[j].end, score:score, expl:Object.keys(explAll), hook:Object.keys(hookAll), hasQ:anyQ, density:density, signalDensity:signalDensity });
+    }
+    if(!cands.length) return null;
+    cands.sort(function(a,b){ return b.score-a.score; });
+    if(cands[0].score<4) return null;
+    /* Quality gate: agar sab se achhe hisse me bhi explanation/hook ke
+       isharay bohat kam hain (maslan sirf gaane ke bol), to use best clip
+       kehna jhoot hoga — null wapas karo, barabar split banega. */
+    var strong=cands.filter(function(cd){
+      var distinct=cd.expl.length+cd.hook.length;
+      return cd.signalDensity>=3.2 && distinct>=4;
+    });
+    if(!strong.length) return null;
+    cands=strong;
+    var picked=[];
+    cands.forEach(function(cd){
+      if(picked.length>=5) return;
+      var overlap=picked.some(function(pk){ return cd.start<pk.end+2 && cd.end>pk.start-2; });
+      if(!overlap) picked.push(cd);
+    });
+    if(!picked.length) return null;
+    picked.sort(function(a,b){ return a.start-b.start; });
+    return picked.map(function(cd){
+      var tag, parts=[];
+      if(cd.expl.length>=2 && cd.expl.length>=cd.hook.length){ tag="Best Explanation"; }
+      else if(cd.hasQ || cd.hook.length>=2){ tag="Strong Hook"; }
+      else { tag="Strong Moment"; }
+      if(cd.expl.length) parts.push("explanation words mile: "+cd.expl.slice(0,3).join(", "));
+      if(cd.hasQ) parts.push("sawaal wala hook hai");
+      if(cd.hook.length) parts.push("strong alfaz: "+cd.hook.slice(0,3).join(", "));
+      if(cd.density>=2.1) parts.push("tez aur bhari guftagu — zyada maloomat");
+      parts.push("score "+Math.round(cd.score));
+      var topicSent=null, bestSc=-1;
+      for(var k=cd.i;k<=cd.j;k++){
+        if(/laughter|applause|music/i.test(sents[k].text)) continue;
+        if(infos[k].score>bestSc){ bestSc=infos[k].score; topicSent=sents[k]; }
+      }
+      if(!topicSent) topicSent=sents[cd.i];
+      var topic=topicSent?topicSent.text:(sents[cd.i].text||"");
+      if(topic.length>90) topic=topic.slice(0,87).trim()+"…";
+      return { start:cd.start, end:Math.min(dur, cd.end), topic:topic, tag:tag, reason:"Captions se chuna gaya — "+parts.join("; ")+".", score:Math.round(cd.score) };
+    });
+  }
+  function energyClips(dur){
+    if(!state.fileUrl) return Promise.resolve(null);
+    if(state.fileSize && state.fileSize>260*1024*1024) return Promise.resolve(null);
+    return fetch(state.fileUrl).then(function(r){ return r.arrayBuffer(); }).then(function(ab){
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC) throw new Error("noac");
+      var ctx=new AC();
+      return ctx.decodeAudioData(ab).then(function(buf){ try{ ctx.close(); }catch(e){} return buf; });
+    }).then(function(buf){
+      var ch=buf.getChannelData(0), sr=buf.sampleRate, secs=Math.floor(buf.duration);
+      if(secs<30) return null;
+      var rms=[], sec, k;
+      for(sec=0; sec<secs; sec++){
+        var sum=0, n=0, start=Math.floor(sec*sr), step=Math.max(1, Math.floor(sr/50));
+        for(k=start;k<Math.min(ch.length, start+sr);k+=step){ sum+=ch[k]*ch[k]; n++; }
+        rms.push(Math.sqrt(sum/Math.max(1,n)));
+      }
+      var sorted=rms.slice().sort(function(a,b){ return a-b; });
+      var med=sorted[Math.floor(sorted.length/2)]||0.01, thr=med*1.15;
+      var target=state.clipLen, minLen=Math.min(target, Math.max(40, Math.round(target*0.6)));
+      var cands=[];
+      for(var st=0; st+minLen<=secs; st+=5){
+        var en=Math.min(secs, st+target), len=en-st;
+        if(len<minLen) continue;
+        var mean=0, speech=0, silence=0;
+        for(k=st;k<en;k++){ mean+=rms[k]; if(rms[k]>thr) speech++; if(rms[k]<med*0.5) silence++; }
+        mean/=len;
+        var score=mean*100*(speech/len) - (silence/len)*2;
+        cands.push({ start:st, end:en, score:score });
+      }
+      if(!cands.length) return null;
+      cands.sort(function(a,b){ return b.score-a.score; });
+      var picked=[];
+      cands.forEach(function(cd){
+        if(picked.length>=5) return;
+        if(cd.score<=0) return;
+        var overlap=picked.some(function(pk){ return cd.start<pk.end+2 && cd.end>pk.start-2; });
+        if(!overlap) picked.push(cd);
+      });
+      if(!picked.length) return null;
+      picked.sort(function(a,b){ return a.start-b.start; });
+      return picked.map(function(cd){
+        return { start:cd.start, end:Math.min(dur, cd.end), topic:"", tag:"Strong Moment", reason:"Awaaz se chuna gaya — is hisse me energy aur guftagu sab se zyada hai, khamoshi kam. (Captions nahi thay, is liye awaaz ke tajziye se chuna.) Score "+Math.round(cd.score*10)/10, score:cd.score };
+      });
+    }).catch(function(){ return null; });
+  }
+  function resolveAutoClips(dur){
+    if(state.source==="file"){
+      if(state.subCues && state.subCues.length>2){
+        var cc=autoClipsFromCues(state.subCues, dur);
+        if(cc) return Promise.resolve(cc);
+      }
+      return energyClips(dur);
+    }
+    if(!state.videoId) return Promise.resolve(null);
+    return fetchCaptions(state.videoId).then(function(cues){
+      if(cues && cues.length>2) return autoClipsFromCues(cues, dur);
+      return null;
+    }).catch(function(){ return null; });
+  }
+
   /* ---- Plan banana ---- */
   function buildPlanText(){
     var lines=[];
@@ -1020,6 +1285,7 @@
     lines.push("Total length: "+fmt(state.duration));
     lines.push("Har clip: "+fmt(state.clipLen)+"  |  Size: "+state.ratio);
     lines.push("Total clips: "+state.clips.length);
+    lines.push("Mode: "+(state.mode==="auto" ? "Auto — best clips (captions/awaaz ke tajziye se)" : "Poora split — barabar clips"));
     lines.push("");
     state.clips.forEach(function(c,i){
       lines.push("Clip "+(i+1)+": "+fmt(c.start)+" – "+fmt(c.end)+"  ("+fmt(c.end-c.start)+")");
@@ -1027,6 +1293,7 @@
       if(i===0 && $("hookChk").checked) lines.push("  HOOK: Sab se zor-daar lamha (5–8 sec) is clip ke shuru me lagana hai.");
       var topic=(c.topic||"").trim();
       lines.push("  Topic: "+(topic?topic:"(likhna baqi)"));
+      if(c.reason) lines.push("  Why picked: "+c.reason+(c.tag?" ["+c.tag+"]":""));
       lines.push("");
     });
     lines.push("Note: Ye plan hai — asal clips isi plan ke timestamps se cut honge.");
@@ -1076,6 +1343,28 @@
   var cb=$("copyBtnBottom"); if(cb) cb.addEventListener("click",function(){ copyPlan(this); });
   $("copyBtn2").addEventListener("click",function(){ copyPlan(this); });
 
+  function finishPlan(dur){
+    if(state.mode!=="auto"){ buildPlan(dur); return; }
+    var btn=$("makeBtn");
+    btn.disabled=true;
+    loadStatus.textContent="🤖 Best clips dhoondhe ja rahe hain — captions / awaaz ka tajziya ho raha hai…";
+    loadStatus.className="statusline";
+    resolveAutoClips(dur).then(function(clips){
+      btn.disabled=false;
+      if(clips && clips.length){
+        loadStatus.textContent="✓ Auto mode: "+clips.length+" best clips mil gaye — har card par tag aur wajah likhi hai ke ye hissa kyun chuna gaya.";
+        loadStatus.className="statusline ok";
+        buildPlan(dur, clips);
+      } else {
+        loadStatus.textContent="Is video me captions / awaaz se best hisse nahi mil sake — barabar clips bana diye gaye hain.";
+        loadStatus.className="statusline";
+        buildPlan(dur);
+      }
+    }).catch(function(){
+      btn.disabled=false;
+      buildPlan(dur);
+    });
+  }
   function makePlan(){
     hideErr();
     if(state.source==="file"){
@@ -1083,17 +1372,14 @@
       state.videoId=null; state.url="";
       var fdur=parseDuration(durInput.value);
       if(!fdur){ showErr("File ki length box me likhen, misal 12:03 — phir clips banenge."); durInput.focus(); return; }
-      buildPlan(fdur);
+      finishPlan(fdur);
       return;
     }
     var id=parseVideoId(ytUrl.value);
     if(!id){ showErr(notYtMessage(ytUrl.value)); ytUrl.focus(); return; }
     state.videoId=id; state.url="https://www.youtube.com/watch?v="+id;
     var dur=parseDuration(durInput.value);
-    if(dur){ buildPlan(dur); return; }
-    /* Length khali hai to pehle khud dhoondho — yehi woh jagah thi jahan
-       YouTube link wale clips ruk jate thay: file ki length khud aa jati
-       hai, YouTube ki yahan haath se likhna lazmi kar diya gaya tha. */
+    if(dur){ finishPlan(dur); return; }
     var btn=$("makeBtn");
     btn.disabled=true;
     loadStatus.textContent="YouTube se video ki length dhoondhi ja rahi hai — clips ban rahe hain…";
@@ -1104,7 +1390,7 @@
         durInput.value=fmt(d);
         loadStatus.textContent="✓ Length mil gayi: "+fmt(d);
         loadStatus.className="statusline ok";
-        buildPlan(d);
+        finishPlan(d);
       } else {
         loadStatus.textContent=""; loadStatus.className="statusline";
         showErr("Is video ki length khud nahi mil saki (video private ho sakti hai ya us ka data band hai). Length neeche wale box me minutes:seconds me likh dein, misal 12:03 — phir “Clips ka Plan Banao” dabayen, clips isi se ban jayenge.");
@@ -1113,18 +1399,24 @@
     });
   }
 
-  function buildPlan(dur){
+  function buildPlan(dur, presetClips){
     state.duration=dur;
     state.ratio=$("ratioSel").value;
-    state.clips=[];
-    for(var s=0; s<dur; s+=state.clipLen){
-      state.clips.push({ start:s, end:Math.min(dur,s+state.clipLen), topic:"" });
-    }
-    if(state.clips.length>1){
-      var last=state.clips[state.clips.length-1];
-      if((last.end-last.start) < state.clipLen/2){
-        state.clips[state.clips.length-2].end=last.end;
-        state.clips.pop();
+    if(presetClips && presetClips.length){
+      state.clips=presetClips.map(function(c){
+        return { start:Math.max(0,Math.round(c.start)), end:Math.round(c.end), topic:c.topic||"", reason:c.reason||"", tag:c.tag||"", score:c.score||0 };
+      });
+    } else {
+      state.clips=[];
+      for(var s=0; s<dur; s+=state.clipLen){
+        state.clips.push({ start:s, end:Math.min(dur,s+state.clipLen), topic:"" });
+      }
+      if(state.clips.length>1){
+        var last=state.clips[state.clips.length-1];
+        if((last.end-last.start) < state.clipLen/2){
+          state.clips[state.clips.length-2].end=last.end;
+          state.clips.pop();
+        }
       }
     }
     $("stClips").textContent=state.clips.length;
@@ -1140,12 +1432,12 @@
       var card=document.createElement("article"); card.className="clip";
       var lastNote = (i===state.clips.length-1 && (c.end-c.start)<state.clipLen) ? " · aakhri clip" : "";
       card.innerHTML =
-        '<div class="chead"><span class="clipnum">'+(i+1)+'</span><b>Clip '+(i+1)+'</b><span class="ctime">'+fmt(c.start)+' – '+fmt(c.end)+'</span>'+(i===0&&hookOn?'<span class="hooktag">HOOK</span>':'')+'</div>'+
+        '<div class="chead"><span class="clipnum">'+(i+1)+'</span><b>Clip '+(i+1)+'</b><span class="ctime">'+fmt(c.start)+' – '+fmt(c.end)+'</span>'+(i===0&&hookOn?'<span class="hooktag">HOOK</span>':'')+(c.tag?'<span class="hooktag" style="background:#7c4dff">'+escHtml(c.tag)+'</span>':'')+'</div>'+
         '<div class="timerow">⏱ Kul length <b>'+fmt(c.end-c.start)+'</b>'+lastNote+'</div>'+
         '<div class="cbody">'+
-          (i===0&&hookOn?'<div class="hint" style="margin:0">Hook: sab se zor-daar lamha (5–8 sec) is clip ke bilkul shuru me lagana hai.</div>':'')+
+          (c.reason?'<div class="hint" style="margin:0">🤖 <b>Kyun chuna:</b> '+escHtml(c.reason)+'</div>':'')+(i===0&&hookOn?'<div class="hint" style="margin:0">Hook: sab se zor-daar lamha (5–8 sec) is clip ke bilkul shuru me lagana hai.</div>':'')+
           '<label style="font-size:13px;font-weight:600">Is clip ka topic / mozū'+
-          '<textarea data-topic="'+i+'" autocomplete="off" spellcheck="false" placeholder="Misal: Truck phansa hua hai, log madad kar rahe hain…"></textarea></label>'+
+          '<textarea data-topic="'+i+'" autocomplete="off" spellcheck="false" placeholder="Misal: Truck phansa hua hai, log madad kar rahe hain…">'+escHtml(c.topic||"")+'</textarea></label>'+
           '<button class="btn cdl" type="button" data-clipdl="'+i+'">'+DLICON+' Clip '+(i+1)+' Download Karo</button>'+
           '<div class="dlprog" id="dlp-'+i+'"><span></span><div class="bar"><i></i></div></div>'+
           '<div class="clipshow" id="cs-'+i+'" hidden></div>'+
@@ -1739,7 +2031,7 @@
       source: state.source, videoId: state.videoId||"", url: state.url||"", fileName: state.fileName||"",
       duration: state.duration, clipLen: state.clipLen, ratio: state.ratio,
       hook: $("hookChk").checked,
-      clips: state.clips.map(function(c){ return { start:c.start, end:c.end, topic:c.topic||"" }; }),
+      clips: state.clips.map(function(c){ return { start:c.start, end:c.end, topic:c.topic||"", reason:c.reason||"", tag:c.tag||"" }; }),
       createdAt: Date.now()
     };
   }
@@ -1812,7 +2104,7 @@
       x.setAttribute("aria-pressed", parseInt(x.getAttribute("data-len"),10)===state.clipLen ? "true":"false");
     });
     durInput.value=fmt(pj.duration);
-    buildPlan(pj.duration);
+    buildPlan(pj.duration, (pj.clips && pj.clips.length) ? pj.clips : null);
     pj.clips.forEach(function(c, idx){
       if(state.clips[idx]) state.clips[idx].topic=c.topic||"";
       var ta=document.querySelector('textarea[data-topic="'+idx+'"]');
