@@ -1,1 +1,9 @@
-{"versionCode": 69, "versionName": "2.22.8", "apkUrl": "https://github.com/salmankhanllc/salmankhanllc.github.io/releases/download/fbdashboard-v2.22.9/FBDashboard.apk", "exeUrl": "https://github.com/salmankhanllc/salmankhanllc.github.io/releases/download/fbdashboard-v2.22.9/FBDashboard-Portable.exe", "apkSha256": "ca3a1d7db8a2f2b074920f0fc6b2b23611e4b38643387f8f51af88f474480493", "exeSha256": "cb4aad8b6586f6479c4cf4bfdb691f1283b7618f2753ef8c276ae431c882e4a4", "notes": "License ki muddat khatam hote hi app foran ruk jayegi, aur key band (revoke) ki jaye to bhi app agle check par band ho jayegi — data mehfooz rahega. Laptop ke liye naya Setup (installer) bhi hai jo antivirus ke temp-file maslay se bachata hai."}
+{
+  "versionCode": 69,
+  "versionName": "2.22.9",
+  "apkUrl": "https://github.com/salmankhanllc/salmankhanllc.github.io/releases/download/fbdashboard-v2.22.9/FBDashboard.apk",
+  "exeUrl": "https://github.com/salmankhanllc/salmankhanllc.github.io/releases/download/fbdashboard-v2.22.9/FBDashboard-Portable.exe",
+  "apkSha256": "ca3a1d7db8a2f2b074920f0fc6b2b23611e4b38643387f8f51af88f474480493",
+  "exeSha256": "cb4aad8b6586f6479c4cf4bfdb691f1283b7618f2753ef8c276ae431c882e4a4",
+  "notes": "License ki muddat khatam hote hi app foran ruk jayegi, aur key band (revoke) ki jaye to bhi app agle check par band ho jayegi \u2014 data mehfooz rahega. Laptop ke liye naya Setup (installer) bhi hai jo antivirus ke temp-file maslay se bachata hai."
+}
