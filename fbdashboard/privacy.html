@@ -20,22 +20,23 @@
 <body>
 <main>
   <h1>Privacy Policy — FBDash</h1>
-  <p class="meta">FBDash by Salman Khan &middot; Last updated: 27 November 2026</p>
+  <p class="meta">FBDash by Salman Khan &middot; Last updated: 16 December 2026</p>
 
   <p>FBDash is built around one simple rule: <strong>your Facebook data stays on your own device.</strong> The app has no account system of ours, no analytics, no tracking and no cloud server that your data passes through.</p>
 
   <h2>What the app stores, and where</h2>
-  <p>Everything the app saves lives in the app's own storage on the device you are using — on Android, in the app's private internal storage; on desktop, in a data folder next to the app:</p>
+  <p>Everything the app saves lives in the app's own storage on the device you are using — on Android, in the app's private internal storage; on desktop, in the app's own user-data folder. These files are encrypted at rest (AES-256-GCM; the key is held by the Android Keystore on phone and by the operating system's keystore on desktop), so copying the files alone does not reveal your tokens:</p>
   <ul>
     <li>The Facebook accounts you add, including their access tokens and profile pictures.</li>
     <li>Your scheduled posts (message, Page and time) so they can publish when they are due.</li>
     <li>Your settings (such as the theme), your notifications log and your default Page.</li>
     <li>Your 2FA authenticator secrets, if you add entries in Settings &rarr; 2FA Authenticator.</li>
-    <li>Your license key and, if you set one, your app-lock PIN — the PIN is only ever stored as a salted hash, never as the PIN itself.</li>
+    <li>Your license key, the optional WhatsApp number if you gave one, and, if you set one, your app-lock PIN — the PIN is only ever stored as a salted hash, never as the PIN itself.</li>
+    <li>Your Auto Post queue, Auto RePost watches, Notes rows, and — if you use the Assistant — the free AI API key you enter yourself.</li>
   </ul>
 
   <h2>What the app talks to</h2>
-  <p>The only service the app contacts is <strong>Facebook's official Graph API</strong> (graph.facebook.com), using the access token of the account you connected through Facebook's official login. That is how your Pages, posts, media, inbox and analytics load, and how posts are published to your own Pages. Your token is sent to Facebook only — it is never sent to the developer of this app or to any other third party.</p>
+  <p>Your Pages, posts, media, inbox and analytics load through <strong>Facebook's official Graph API</strong> (graph.facebook.com), using the access token of the account you connected — your token is sent to Facebook only, never to the developer of this app. The app also contacts: the seller's license server (only the activation record described below), GitHub for app updates, and — only for features you turn on — the video sources you add to Auto RePost (such as YouTube or TikTok), Google Drive if you connect it, and the AI provider (such as Google Gemini or Groq) whose API key you enter yourself for the Assistant; your Assistant questions go to that provider under your own key. Nothing else is contacted, and no Facebook token is sent to any of them. The app contains no analytics or tracking SDKs.</p>
 
   <h2>What is never collected</h2>
   <p>The developer receives nothing from your app: no tokens, no Page data, no usage statistics, no crash reports. License keys are verified on the device itself; an activation record (the name written in the key, its expiry, the device type and activation dates) is kept by the seller to manage licenses and one-device use. If you choose to give your WhatsApp number on the activation screen or in Settings, that number is also sent to the seller's license server, only so the seller can identify your license and help you — it is optional, and the app works fully without it. No Facebook account information is included in that record, and nothing else is collected.</p>
