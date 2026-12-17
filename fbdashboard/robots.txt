@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /fbdashboard/
+
+Sitemap: https://salmankhanllc.github.io/fbdashboard/sitemap.xml
