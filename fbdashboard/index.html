@@ -403,7 +403,7 @@
 // Always point the download buttons at the LATEST release: the same
 // version.json the app's own Updates page uses. If the fetch fails,
 // the buttons keep the current-release links baked into the HTML.
-fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
+fetch('version.json' + '?t=' + Date.now(), { cache: 'no-store' })
   .then(function (r) { return r.json(); })
   .then(function (m) {
     if (m.apkUrl) { document.getElementById('dl-apk').href = m.apkUrl; document.getElementById('dl-apk-top').href = m.apkUrl; }
