@@ -6,6 +6,7 @@
 <title>FBDash — Every Facebook Page You Manage. One Dashboard.</title>
 <meta name="description" content="FBDash is the Windows and Android dashboard that manages all your Facebook Pages from one place — Auto Post, Auto RePost, live status and organised records for every Page.">
 <meta name="robots" content="index, follow">
+<meta name="google-site-verification" content="_jaoxW-M2TOvYXlBaru5RtTkqg6Zt7c7Gn7-WZ2Xe64" />
 <meta name="theme-color" content="#FF5636">
 <link rel="canonical" href="https://salmankhanllc.github.io/fbdashboard/">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -365,8 +366,9 @@
       </div>
       <div class="dl-card">
         <h3>Windows App</h3>
-        <p>The same dashboard on your laptop or PC — a portable app, no installation. Just download, open, and use.</p>
-        <a class="btn btn-grad" id="dl-exe" href="https://github.com/salmankhanllc/salmankhanllc.github.io/releases/download/fbdashboard-v2.22.26/FBDashboard-Portable.exe">Download for Windows</a>
+        <p>The same dashboard on your laptop or PC. Download the Setup file, install it once, and updates will come inside the app after that.</p>
+        <a class="btn btn-grad" id="dl-setup" href="https://github.com/salmankhanllc/salmankhanllc.github.io/releases/download/fbdashboard-v2.22.26/FBDashboard-Setup.exe">Download Setup for Windows</a>
+        <a class="btn btn-ghost" id="dl-exe" href="https://github.com/salmankhanllc/salmankhanllc.github.io/releases/download/fbdashboard-v2.22.26/FBDashboard-Portable.exe">Portable version (no install)</a>
       </div>
     </div>
     <p class="dl-ver" id="dl-ver">Latest version: FBDash 2.22.26 &middot; A license key is needed to activate the app.</p>
@@ -401,11 +403,12 @@
 // Always point the download buttons at the LATEST release: the same
 // version.json the app's own Updates page uses. If the fetch fails,
 // the buttons keep the current-release links baked into the HTML.
-fetch('version.json', { cache: 'no-store' })
+fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
   .then(function (r) { return r.json(); })
   .then(function (m) {
     if (m.apkUrl) { document.getElementById('dl-apk').href = m.apkUrl; document.getElementById('dl-apk-top').href = m.apkUrl; }
     if (m.exeUrl) { document.getElementById('dl-exe').href = m.exeUrl; document.getElementById('dl-exe-top').href = m.exeUrl; }
+    if (m.setupUrl) { document.getElementById('dl-setup').href = m.setupUrl; document.getElementById('dl-exe-top').href = m.setupUrl; }
     if (m.versionName) document.getElementById('dl-ver').innerHTML =
       'Latest version: FBDash ' + m.versionName + ' &middot; A license key is needed to activate the app.';
   })
