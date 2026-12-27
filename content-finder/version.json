@@ -1,8 +1,8 @@
 {
-  "versionCode": 10,
-  "versionName": "4.5.0",
+  "versionCode": 11,
+  "versionName": "4.5.1",
   "apkUrl": "https://salmankhanllc.github.io/content-finder/SalContentFinder.apk",
-  "apkSha256": "9d70aa82f675f85e995cecb03dc28f310b34ff20b7c2863d4211d588b88e3b69",
+  "apkSha256": "4be74f317f8f471f06a208318fc09536e18956e85b24f338334756c9f58ee45f",
   "apkSize": 34037,
-  "notes": "Version 4.5.0: fresh page on every launch (old cached screens fixed forever), proper Settings gear icon, My Channel and My Platforms removed, comfortable professional polish. Tap Update inside the app."
+  "notes": "Version 4.5.1: Open original and proof links now open properly, clean result cards (title, creator, views, subscribers, Facebook status, score), extra evidence inside Details, fresh page on every launch, proper Settings gear icon. Tap Update inside the app."
 }
