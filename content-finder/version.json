@@ -1,8 +1,8 @@
 {
-  "versionCode": 6,
-  "versionName": "4.2.0",
+  "versionCode": 7,
+  "versionName": "4.3.0",
   "apkUrl": "https://salmankhanllc.github.io/content-finder/SalContentFinder.apk",
-  "apkSha256": "80f4c62131bce63924e6ed6d7f0859315b07d8ffa8a7933b02975cfe3f887bdd",
+  "apkSha256": "54e1d7a3a2c1ed6f4809da8a73d73fddef282f6b64e40fde87647dd45d2fd406",
   "apkSize": 34037,
-  "notes": "Version 4.2.0: new minimal Home \u2014 large search with filter button, niche chips, platform selector, recent searches, first-launch niche picker. Honest Facebook wording: Found / Possible match / No match found in checked sources / Could not check. Tap Update, watch progress, it installs and relaunches."
+  "notes": "Version 4.3.0: custom range search (subscribers/views/30-day average/likes/comments/duration/score From-To, presets, 5 lakh/1 crore parsing), deep creator check (name, username, popular/new/old titles, bio, profile picture, transcript phrases, thumbnail visuals), Found-on-Facebook hidden by default, My Channel, My Platforms, prominent Connect & research, payment/price text removed. Tap Update inside the app."
 }
