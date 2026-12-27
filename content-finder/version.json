@@ -1,8 +1,8 @@
 {
-  "versionCode": 13,
-  "versionName": "4.6.0",
+  "versionCode": 14,
+  "versionName": "4.7.0",
   "apkUrl": "https://salmankhanllc.github.io/content-finder/SalContentFinder.apk",
-  "apkSha256": "085db78104ff126cdac863104ff7344df8a4d6b1fa1e587e9be4f7420f2caf74",
+  "apkSha256": "b79fd6fca99f70c35c8452b193533a68051dff42c79d3c6e076ac9b241161539",
   "apkSize": 38133,
-  "notes": "Version 4.6.0: connect every platform account inside the app - Facebook, Instagram, TikTok, YouTube, Reddit, Bilibili, Douyin, Kuaishou, RedNote - login on each platform's own official page, session only on your phone, never on our server. Connected platforms strengthen presence checks with logged-in search on your device. Disconnect wipes the session. Tap Update inside the app."
+  "notes": "Version 4.7.0: channel-first results - poora channel research, ek video nahi. Channel card par subscribers, country, 30-day average, best video example aur Facebook status. Connected Facebook/Instagram check ab asal mein chalta hai: Checking Facebook progress nazar ata hai, blocked ho to exact wajah aur Retry button. Tap Update inside the app."
 }
