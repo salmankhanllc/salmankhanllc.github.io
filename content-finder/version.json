@@ -1,0 +1,8 @@
+{
+  "versionCode": 1,
+  "versionName": "1.0.0",
+  "apkUrl": "https://salmankhanllc.github.io/content-finder/SalContentFinder.apk",
+  "apkSha256": "c78cdd3dc5bee0788790e24b69fde619e1145f8e13d1962cbef0fb93fa3163e8",
+  "apkSize": 29941,
+  "notes": "First release. Updates install from inside the app: tap Updates, watch progress, it installs and relaunches."
+}
