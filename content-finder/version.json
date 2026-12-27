@@ -1,8 +1,8 @@
 {
-  "versionCode": 8,
-  "versionName": "4.4.0",
+  "versionCode": 10,
+  "versionName": "4.5.0",
   "apkUrl": "https://salmankhanllc.github.io/content-finder/SalContentFinder.apk",
-  "apkSha256": "a888b335ef11ce9a459f598eeb3552fa6af794d69b5584482ea151298eccbc5b",
+  "apkSha256": "9d70aa82f675f85e995cecb03dc28f310b34ff20b7c2863d4211d588b88e3b69",
   "apkSize": 34037,
-  "notes": "Version 4.4.0: Cash App niche removed, useless Coming later card removed, bigger range presets (1M-10M, 10M+) plus your own saved range presets, add your own niche with power words, Discover redesigned, Add Link preview with Facebook check, Saved folders/search/sort/undo, Detail screen with score breakdown. Tap Update inside the app."
+  "notes": "Version 4.5.0: fresh page on every launch (old cached screens fixed forever), proper Settings gear icon, My Channel and My Platforms removed, comfortable professional polish. Tap Update inside the app."
 }
