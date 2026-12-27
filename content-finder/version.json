@@ -1,8 +1,8 @@
 {
-  "versionCode": 14,
-  "versionName": "4.7.0",
+  "versionCode": 15,
+  "versionName": "4.8.0",
   "apkUrl": "https://salmankhanllc.github.io/content-finder/SalContentFinder.apk",
-  "apkSha256": "b79fd6fca99f70c35c8452b193533a68051dff42c79d3c6e076ac9b241161539",
+  "apkSha256": "34eafd453241d862c296c41fbc7c5071ca6b4ec041e199ff7ef2155e20647302",
   "apkSize": 38133,
-  "notes": "Version 4.7.0: channel-first results - poora channel research, ek video nahi. Channel card par subscribers, country, 30-day average, best video example aur Facebook status. Connected Facebook/Instagram check ab asal mein chalta hai: Checking Facebook progress nazar ata hai, blocked ho to exact wajah aur Retry button. Tap Update inside the app."
+  "notes": "Version 4.8.0: Shorts/Reels channels only - long format removed. Clean channels count choose karo (5/10/20/30/50): app aur queries search karke har channel deep-check karti rahegi jab tak utne clean channels (no match found in checked sources) na mil jayen, ya sources khatam hon to exact numbers. Possible/Found/Could-not-check alag tabs mein, Clean mein kabhi padding nahi. Saaf short labels, chips cut nahi hote. Tap Update inside the app."
 }
