@@ -1,8 +1,8 @@
 {
-  "versionCode": 15,
-  "versionName": "4.8.0",
+  "versionCode": 16,
+  "versionName": "4.8.1",
   "apkUrl": "https://salmankhanllc.github.io/content-finder/SalContentFinder.apk",
-  "apkSha256": "34eafd453241d862c296c41fbc7c5071ca6b4ec041e199ff7ef2155e20647302",
+  "apkSha256": "da4d6fc38cbe6b1a2b5dbc7070d9f1614e8f72abcb07ae9b7992947da8e69ce6",
   "apkSize": 38133,
-  "notes": "Version 4.8.0: Shorts/Reels channels only - long format removed. Clean channels count choose karo (5/10/20/30/50): app aur queries search karke har channel deep-check karti rahegi jab tak utne clean channels (no match found in checked sources) na mil jayen, ya sources khatam hon to exact numbers. Possible/Found/Could-not-check alag tabs mein, Clean mein kabhi padding nahi. Saaf short labels, chips cut nahi hote. Tap Update inside the app."
+  "notes": "Version 4.8.1: Cleaning search wala raw JSON error fix. Search rounds chhote aur tez, server error par bhi hamesha saaf jawab, app khud dobara try karti hai aur Retry button deti hai. Tap Update inside the app."
 }
