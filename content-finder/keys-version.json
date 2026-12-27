@@ -1,8 +1,8 @@
 {
-  "versionCode": 1,
-  "versionName": "1.0.0",
+  "versionCode": 2,
+  "versionName": "1.1.0",
   "apkUrl": "https://salmankhanllc.github.io/content-finder/SalContentFinderKeys.apk",
-  "apkSha256": "82127e4dbafcc72ab8dbc08c05764ec3988bdc93db2d6d54fd76b96d7c86cbba",
+  "apkSha256": "04bad38cc764b04587bcde8cad10382f2b9b4e1f47ce83153c6b0ca1d5ef3bfe",
   "apkSize": 132341,
-  "notes": "Sal Content Finder Keys 1.0.0: owner-only key app. Login with your owner password, generate trial/1 month/3 months/1 year keys, copy or send them on WhatsApp."
+  "notes": "Sal Content Finder Keys 1.1.0: animated professional owner console with live radar, skeleton loading and Connections setup (save Meta/Google/TikTok app credentials encrypted)."
 }
