@@ -1,8 +1,8 @@
 {
-  "versionCode": 7,
-  "versionName": "4.3.0",
+  "versionCode": 8,
+  "versionName": "4.4.0",
   "apkUrl": "https://salmankhanllc.github.io/content-finder/SalContentFinder.apk",
-  "apkSha256": "54e1d7a3a2c1ed6f4809da8a73d73fddef282f6b64e40fde87647dd45d2fd406",
+  "apkSha256": "a888b335ef11ce9a459f598eeb3552fa6af794d69b5584482ea151298eccbc5b",
   "apkSize": 34037,
-  "notes": "Version 4.3.0: custom range search (subscribers/views/30-day average/likes/comments/duration/score From-To, presets, 5 lakh/1 crore parsing), deep creator check (name, username, popular/new/old titles, bio, profile picture, transcript phrases, thumbnail visuals), Found-on-Facebook hidden by default, My Channel, My Platforms, prominent Connect & research, payment/price text removed. Tap Update inside the app."
+  "notes": "Version 4.4.0: Cash App niche removed, useless Coming later card removed, bigger range presets (1M-10M, 10M+) plus your own saved range presets, add your own niche with power words, Discover redesigned, Add Link preview with Facebook check, Saved folders/search/sort/undo, Detail screen with score breakdown. Tap Update inside the app."
 }
