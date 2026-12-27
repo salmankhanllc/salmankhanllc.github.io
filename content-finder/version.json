@@ -1,8 +1,8 @@
 {
-  "versionCode": 12,
-  "versionName": "4.5.2",
+  "versionCode": 13,
+  "versionName": "4.6.0",
   "apkUrl": "https://salmankhanllc.github.io/content-finder/SalContentFinder.apk",
-  "apkSha256": "b52b0d801df5f010c494fb1f27647da5269f7ceaa7af1ae17b6c93d7d5eb0a96",
-  "apkSize": 34037,
-  "notes": "Version 4.5.2: deep check in exact order - name, username, popular 10 titles, new 10 titles, old 10 titles, bio, profile picture, transcript, visuals - every step shown in Details. Open original links fixed, clean cards, fresh page every launch. Tap Update inside the app."
+  "apkSha256": "085db78104ff126cdac863104ff7344df8a4d6b1fa1e587e9be4f7420f2caf74",
+  "apkSize": 38133,
+  "notes": "Version 4.6.0: connect every platform account inside the app - Facebook, Instagram, TikTok, YouTube, Reddit, Bilibili, Douyin, Kuaishou, RedNote - login on each platform's own official page, session only on your phone, never on our server. Connected platforms strengthen presence checks with logged-in search on your device. Disconnect wipes the session. Tap Update inside the app."
 }
