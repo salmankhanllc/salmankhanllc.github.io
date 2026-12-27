@@ -1,8 +1,8 @@
 {
-  "versionCode": 4,
-  "versionName": "4.0.0",
+  "versionCode": 5,
+  "versionName": "4.1.0",
   "apkUrl": "https://salmankhanllc.github.io/content-finder/SalContentFinder.apk",
-  "apkSha256": "28ce3077f62a728fc3371084057e43492c4606400a5fc8bc499b0a0f48af779b",
+  "apkSha256": "73a57e4e03ef322bf18bda48bbd89454f800d85673ad097cbf0ad26061a6b4d9",
   "apkSize": 34037,
-  "notes": "Version 4.0.0: CreatorSpy-grade criteria (country, language, views, subscribers, freshness, format, Facebook presence), 29 niche packs with power words (Cash App and more), saved presets, Connections screen with official OAuth, and in-app Facebook login (session only on your phone) to strengthen presence checks. Clean key screen. Tap Update, watch progress, it installs and relaunches."
+  "notes": "Version 4.1.0: complete premium redesign \u2014 dark animated radar, visual niche cards with icons and gradients, featured niches, compact criteria sheet with tap controls, cinematic result cards with score ring. Same research power: criteria, power words, Facebook presence check, Connections. Tap Update, watch progress, it installs and relaunches."
 }
