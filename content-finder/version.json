@@ -1,8 +1,8 @@
 {
-  "versionCode": 5,
-  "versionName": "4.1.0",
+  "versionCode": 6,
+  "versionName": "4.2.0",
   "apkUrl": "https://salmankhanllc.github.io/content-finder/SalContentFinder.apk",
-  "apkSha256": "73a57e4e03ef322bf18bda48bbd89454f800d85673ad097cbf0ad26061a6b4d9",
+  "apkSha256": "80f4c62131bce63924e6ed6d7f0859315b07d8ffa8a7933b02975cfe3f887bdd",
   "apkSize": 34037,
-  "notes": "Version 4.1.0: complete premium redesign \u2014 dark animated radar, visual niche cards with icons and gradients, featured niches, compact criteria sheet with tap controls, cinematic result cards with score ring. Same research power: criteria, power words, Facebook presence check, Connections. Tap Update, watch progress, it installs and relaunches."
+  "notes": "Version 4.2.0: new minimal Home \u2014 large search with filter button, niche chips, platform selector, recent searches, first-launch niche picker. Honest Facebook wording: Found / Possible match / No match found in checked sources / Could not check. Tap Update, watch progress, it installs and relaunches."
 }
