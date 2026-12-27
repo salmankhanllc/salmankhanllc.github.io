@@ -1,8 +1,8 @@
 {
-  "versionCode": 11,
-  "versionName": "4.5.1",
+  "versionCode": 12,
+  "versionName": "4.5.2",
   "apkUrl": "https://salmankhanllc.github.io/content-finder/SalContentFinder.apk",
-  "apkSha256": "4be74f317f8f471f06a208318fc09536e18956e85b24f338334756c9f58ee45f",
+  "apkSha256": "b52b0d801df5f010c494fb1f27647da5269f7ceaa7af1ae17b6c93d7d5eb0a96",
   "apkSize": 34037,
-  "notes": "Version 4.5.1: Open original and proof links now open properly, clean result cards (title, creator, views, subscribers, Facebook status, score), extra evidence inside Details, fresh page on every launch, proper Settings gear icon. Tap Update inside the app."
+  "notes": "Version 4.5.2: deep check in exact order - name, username, popular 10 titles, new 10 titles, old 10 titles, bio, profile picture, transcript, visuals - every step shown in Details. Open original links fixed, clean cards, fresh page every launch. Tap Update inside the app."
 }
