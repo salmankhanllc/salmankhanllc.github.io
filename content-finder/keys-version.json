@@ -1,8 +1,8 @@
 {
-  "versionCode": 10,
-  "versionName": "1.2.6",
+  "versionCode": 11,
+  "versionName": "1.2.7",
   "apkUrl": "https://salmankhanllc.github.io/content-finder/SalKeys.apk",
-  "apkSha256": "aefe257011083410fcbaa3f72c08a0c6e6de8ce234410f9b3a216ac5eee85bbe",
+  "apkSha256": "3aa8177ae8f0deba73f4f51bf10262570dd295e8ba5b42f03d6a1cf0c8954140",
   "apkSize": 271605,
-  "notes": "Sal Keys 1.2.6: naya naam, fox logo wahi. Purani Keys app ke upar update."
+  "notes": "Sal Keys 1.2.7: Prompt Library ka alag tab, asal installed version, smooth animations."
 }
