@@ -1,8 +1,8 @@
 {
-  "versionCode": 27,
-  "versionName": "4.10.3",
+  "versionCode": 28,
+  "versionName": "4.10.4",
   "apkUrl": "https://salmankhanllc.github.io/content-finder/SalContentFinder.apk",
-  "apkSha256": "b7ef2ecdbdc6d4616900678c81e17284dd1001aea5227b896a73bb91abd8f57f",
+  "apkSha256": "fca788065fcfc0d83a21955493cc992721cd779c3cdaf05af9f3a71116a6b611",
   "apkSize": 283893,
-  "notes": "Version 4.10.3: Professional design, light/dark theme and app color choice in Settings > Appearance. Likes/comments ranges 100-50K with many choices; not-listed videos are kept. Tap Update inside the app."
+  "notes": "Version 4.10.4: Home cleaned up \u2014 Connect card removed, shorter note. Tap Update inside the app."
 }
