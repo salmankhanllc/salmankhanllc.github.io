@@ -1,8 +1,8 @@
 {
-  "versionCode": 17,
-  "versionName": "4.8.2",
+  "versionCode": 18,
+  "versionName": "4.8.3",
   "apkUrl": "https://salmankhanllc.github.io/content-finder/SalContentFinder.apk",
-  "apkSha256": "f79fffc21539f6dca936348da86a1535d864a1b1aff6c4630cc099b8c7258114",
+  "apkSha256": "d074fb4ee4b4579510fd5f87b756a8daccaa35d6258a8b15c84f62d8a6ddb18b",
   "apkSize": 38133,
-  "notes": "Version 4.8.2: Search history ab delete hoti hai \u2014 har search ke saath trash button aur upar Clear all. Tap Update inside the app."
+  "notes": "Version 4.8.3: Strict filters ab sach batate hain \u2014 kitne channels search hue, kis filter ne kitni videos kaati, aur kaun sa filter loosen karna hai. Searched 0 par sources exhausted kabhi nahi. Tap Update inside the app."
 }
