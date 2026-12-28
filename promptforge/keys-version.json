@@ -1,8 +1,8 @@
 {
-  "versionCode": 4,
-  "versionName": "1.0.3",
+  "versionCode": 5,
+  "versionName": "1.0.4",
   "apkUrl": "https://salmankhanllc.github.io/promptforge/PromptForgeKeys.apk",
-  "apkSha256": "524df6115abc9c7082c0f2c3c9ef49d7f71b218d76a4949faad0feb656f43e60",
+  "apkSha256": "6711efcb893f43ada87228e8f9edf827e7f3e89988e25e57b92acfc7ad774c8c",
   "apkSize": 185589,
-  "notes": "GenLib Keys 1.0.3 — update loop fix. Tap Update once inside the app."
+  "notes": "GenLib Keys 1.0.4 — professional polish, update banner aur kai fixes. Tap Update inside the app."
 }
