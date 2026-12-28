@@ -1,8 +1,8 @@
 {
-  "versionCode": 8,
-  "versionName": "1.2.4",
-  "apkUrl": "https://salmankhanllc.github.io/content-finder/SalContentFinderKeys.apk",
-  "apkSha256": "bae431629471720976785b2a8b774a7af807676ab61a277ac52bcc52acca622a",
+  "versionCode": 9,
+  "versionName": "1.2.5",
+  "apkUrl": "https://salmankhanllc.github.io/content-finder/SalKeys.apk",
+  "apkSha256": "007167024bdcbe3a520d3f319c8fb168e74ea51103a8c680a54f97fd37f10c52",
   "apkSize": 271605,
-  "notes": "Sal Content Finder Keys 1.2.4: merged app ki keys + prompt library add/edit/delete, fox logo."
+  "notes": "Sal Keys 1.2.5: naya naam, fox logo wahi. SalFinder keys + prompt library."
 }
