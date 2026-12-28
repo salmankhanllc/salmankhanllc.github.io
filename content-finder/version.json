@@ -1,8 +1,8 @@
 {
-  "versionCode": 24,
-  "versionName": "4.10.0",
+  "versionCode": 25,
+  "versionName": "4.10.1",
   "apkUrl": "https://salmankhanllc.github.io/content-finder/SalContentFinder.apk",
-  "apkSha256": "5e3af2330017da288bc8800f2a04757cf29ef6d1ee2187158273b822d7157fdc",
+  "apkSha256": "411a1e40472051989ca9e5c9ef6c141aee8eb978c4d2e28a2a4352914fc80b4a",
   "apkSize": 283893,
-  "notes": "Version 4.10.0: Professional step-by-step flow (niche boxes, sub-niches, filters, country, language, platform), stronger search ranking and stricter Facebook clean check. Tap Update inside the app."
+  "notes": "Version 4.10.1: Niche suggestions now appear instantly while typing, and Recent searches is clean (no duplicates, no zero-result entries). Tap Update inside the app."
 }
