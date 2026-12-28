@@ -1,8 +1,8 @@
 {
-  "versionCode": 31,
-  "versionName": "5.0.0",
-  "apkUrl": "https://salmankhanllc.github.io/content-finder/SalContentFinder.apk",
-  "apkSha256": "d344f4949d5424d96f354c04e0608c635a3a06854c136a6b8130037e5bc7c685",
+  "versionCode": 32,
+  "versionName": "5.0.1",
+  "apkUrl": "https://salmankhanllc.github.io/content-finder/SalFinder.apk",
+  "apkSha256": "fc11e73c65699c7e89f0be760027fb49c9b2f1d2f2d5b22e410fe65dd0f08566",
   "apkSize": 283893,
-  "notes": "Version 5.0.0: Content Finder + Prompts ek app mein. Clean channel se ek tap master prompt, prompt library free, apni Gemini key. Ek hi key sab ke liye. Tap Update inside the app."
+  "notes": "SalFinder 5.0.1: naya naam, fox logo wahi. Content Finder + Prompts ek app, ek hi key. Tap Update inside the app."
 }
