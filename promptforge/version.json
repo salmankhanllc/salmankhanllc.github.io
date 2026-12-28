@@ -2,7 +2,7 @@
   "versionCode": 3,
   "versionName": "1.2.0",
   "apkUrl": "https://salmankhanllc.github.io/promptforge/PromptForge.apk",
-  "apkSha256": "6e28f2c2b43b2bbdd43887d92f7613b297b156876e421624d064b73c2e19909c",
+  "apkSha256": "c4c1d5c5db34ba558dda3e3feb8fd7915e6a3e33ae1ca5b836a9ecc8909ff66a",
   "apkSize": 169205,
-  "notes": "PromptForge 1.2.0: new professional logo. Explore library now holds only the owner's own prompts, all free for everyone. Owner mode in Settings lets the owner add prompts in the app. Tap Update inside the app."
+  "notes": "GenLib 1.2.0 — Prompt Generator & Library. New name and professional logo. Explore now holds only the owner's own prompts, all free for everyone. Owner mode in Settings lets the owner add prompts in the app. Tap Update inside the app."
 }
