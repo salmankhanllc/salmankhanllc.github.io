@@ -1,8 +1,8 @@
 {
-  "versionCode": 19,
-  "versionName": "4.9.0",
+  "versionCode": 20,
+  "versionName": "4.9.1",
   "apkUrl": "https://salmankhanllc.github.io/content-finder/SalContentFinder.apk",
-  "apkSha256": "964b403221f02e77280b974a7e5273b699220edbc45672f81e8a87d31336bb0c",
+  "apkSha256": "34f6bcbef7e93f6d8d854141f0147d14aabd23972823ca10e79a4c0750e6e266",
   "apkSize": 38133,
-  "notes": "Version 4.9.0: Niche library \u2014 104,263 niches, 33 categories. History likho, 10,327 niches milenge. Niche chuno, subscribers/views filters lagao, search chalao. Tap Update inside the app."
+  "notes": "Version 4.9.1: Featured niches ab sirf wohi jo Facebook par asal perform karti hain \u2014 Cleaning, History, Animals, Cooking, Satisfying, Rescue, Transformations. Cricket featured se remove. Professional UI polish. Tap Update inside the app."
 }
