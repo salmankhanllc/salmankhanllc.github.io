@@ -1,8 +1,8 @@
 {
-  "versionCode": 3,
-  "versionName": "1.2.0",
+  "versionCode": 4,
+  "versionName": "1.2.1",
   "apkUrl": "https://salmankhanllc.github.io/promptforge/PromptForge.apk",
-  "apkSha256": "c4c1d5c5db34ba558dda3e3feb8fd7915e6a3e33ae1ca5b836a9ecc8909ff66a",
+  "apkSha256": "18ebb1dee1618e01f30316552da8242925ac1b4678ef4e8a84a2ae0e15960f2e",
   "apkSize": 169205,
-  "notes": "GenLib 1.2.0 — Prompt Generator & Library. New name and professional logo. Explore now holds only the owner's own prompts, all free for everyone. Owner mode in Settings lets the owner add prompts in the app. Tap Update inside the app."
+  "notes": "GenLib 1.2.1 — update loop fix. Tap Update once inside the app; after install the banner will not come back."
 }
