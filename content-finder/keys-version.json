@@ -1,8 +1,8 @@
 {
-  "versionCode": 4,
-  "versionName": "1.2.0",
+  "versionCode": 5,
+  "versionName": "1.2.1",
   "apkUrl": "https://salmankhanllc.github.io/content-finder/SalContentFinderKeys.apk",
-  "apkSha256": "77ac951a2ccba4c2e78e5be045bd2aadb30e0015ea010b98fbf264d646239c7c",
-  "apkSize": 132341,
-  "notes": "Sal Content Finder Keys 1.2.0: modern dark cinematic design, key search and plan/status/expiry filtering."
+  "apkSha256": "eb6375dac73968b4e332e6186e6ee7956145496dcc0b628be28367b33b8980eb",
+  "apkSize": 91381,
+  "notes": "Sal Content Finder Keys 1.2.1: naya professional premium logo."
 }
