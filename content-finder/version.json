@@ -1,8 +1,8 @@
 {
-  "versionCode": 28,
-  "versionName": "4.10.4",
+  "versionCode": 29,
+  "versionName": "4.10.5",
   "apkUrl": "https://salmankhanllc.github.io/content-finder/SalContentFinder.apk",
-  "apkSha256": "fca788065fcfc0d83a21955493cc992721cd779c3cdaf05af9f3a71116a6b611",
+  "apkSha256": "92c581a0eb84bd4443ca34d86c5d056a21e18524d89725349f85b5702d53ff31",
   "apkSize": 283893,
-  "notes": "Version 4.10.4: Home cleaned up \u2014 Connect card removed, shorter note. Tap Update inside the app."
+  "notes": "Version 4.10.5: Home Connect card removed. Light theme fixed on every screen including header. Tap Update inside the app."
 }
