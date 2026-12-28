@@ -1,8 +1,8 @@
 {
-  "versionCode": 26,
-  "versionName": "4.10.2",
+  "versionCode": 27,
+  "versionName": "4.10.3",
   "apkUrl": "https://salmankhanllc.github.io/content-finder/SalContentFinder.apk",
-  "apkSha256": "b3bcff9ee66c718a2b259e10b876d57653a8ebaff84eb8e39eee1da1ded65d6f",
+  "apkSha256": "b7ef2ecdbdc6d4616900678c81e17284dd1001aea5227b896a73bb91abd8f57f",
   "apkSize": 283893,
-  "notes": "Version 4.10.2: Fixed the update loop \u2014 the app now knows its real version, so after this update it will not ask again. Tap Update inside the app."
+  "notes": "Version 4.10.3: Professional design, light/dark theme and app color choice in Settings > Appearance. Likes/comments ranges 100-50K with many choices; not-listed videos are kept. Tap Update inside the app."
 }
