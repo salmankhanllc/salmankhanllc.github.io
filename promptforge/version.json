@@ -1,8 +1,8 @@
 {
-  "versionCode": 1,
-  "versionName": "1.0.0",
+  "versionCode": 3,
+  "versionName": "1.2.0",
   "apkUrl": "https://salmankhanllc.github.io/promptforge/PromptForge.apk",
   "apkSha256": "6e28f2c2b43b2bbdd43887d92f7613b297b156876e421624d064b73c2e19909c",
   "apkSize": 169205,
-  "notes": "PromptForge 1.0.0: paste a YouTube, TikTok or Facebook link, or upload a video up to 18MB, and get the analysis plus one professional master prompt. Tap Update inside the app for future versions."
+  "notes": "PromptForge 1.2.0: new professional logo. Explore library now holds only the owner's own prompts, all free for everyone. Owner mode in Settings lets the owner add prompts in the app. Tap Update inside the app."
 }
