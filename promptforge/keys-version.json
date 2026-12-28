@@ -1,8 +1,8 @@
 {
-  "versionCode": 2,
-  "versionName": "1.0.1",
+  "versionCode": 1,
+  "versionName": "1.0.0",
   "apkUrl": "https://salmankhanllc.github.io/promptforge/PromptForgeKeys.apk",
-  "apkSha256": "99677c8f0167d57bc76a44d3b4c8c10ff984eeea1e1b782aca4a6b298a1659ab",
-  "apkSize": 165109,
-  "notes": "PromptForge Keys 1.0.1: fresh signed build for reliable install. Same owner tools: licence keys and Prompt Library management."
+  "apkSha256": "94232092be84f5facbc393b704f1657b570e07c3db633a8c5775ac1bbb80e094",
+  "apkSize": 185589,
+  "notes": "PromptForge Keys 1.0.0."
 }
