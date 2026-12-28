@@ -1,8 +1,8 @@
 {
-  "versionCode": 22,
-  "versionName": "4.9.3",
+  "versionCode": 23,
+  "versionName": "4.9.4",
   "apkUrl": "https://salmankhanllc.github.io/content-finder/SalContentFinder.apk",
-  "apkSha256": "b7aaabaa72f13d6acbb315ce9e982e46b28a1efbfac7acef0e7d63390e24bc8c",
-  "apkSize": 156917,
-  "notes": "Version 4.9.3: Gold premium logo — black background par gold luxury logo app icon, app ke andar aur website par. Tap Update inside the app."
+  "apkSha256": "528b125ea2bf59fba4d685a68134765395b25d9a87a05600d9b2aacdc0863e7b",
+  "apkSize": 283893,
+  "notes": "Version 4.9.4: Realistic fox logo, Add Link removed, Facebook-style Settings list, plans 1 month / 3 months / 1 year. Tap Update inside the app."
 }
