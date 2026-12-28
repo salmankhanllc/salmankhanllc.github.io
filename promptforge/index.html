@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PromptForge — Turn a viral video into one master prompt</title>
+<meta name="description" content="PromptForge turns a YouTube, TikTok or Facebook video link — or an uploaded video up to 18MB — into one professional master prompt with hook, format, audience and tone analysis. Android app, licence key on WhatsApp, your own free Gemini key in the app.">
+<link rel="icon" href="icon.png">
+<meta property="og:title" content="PromptForge">
+<meta property="og:description" content="Paste a viral video link or upload a video, get the analysis and one professional master prompt you can copy, save and export.">
+<meta property="og:image" content="https://salmankhanllc.github.io/promptforge/icon.png">
+<style>
+:root{--bg:#080b14;--bg2:#0d1222;--ink:#f6f3ec;--muted:#a8aec4;--line:rgba(255,255,255,.10);--accent:#ff7a1a;--accent2:#ffb03a;--soft:rgba(255,122,26,.13);--card:rgba(255,255,255,.045)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);
+background:radial-gradient(1000px 560px at 88% -8%,rgba(255,122,26,.22),transparent 60%),radial-gradient(860px 520px at -8% 14%,rgba(38,52,110,.45),transparent 60%),radial-gradient(760px 620px at 50% 112%,rgba(255,176,58,.10),transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg) 460px);background-attachment:fixed}
+a{color:var(--accent2)}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 18px 64px}
+header{display:flex;align-items:center;gap:14px;padding:14px 0 8px}
+header img{width:52px;height:52px;border-radius:15px;box-shadow:0 12px 32px rgba(255,122,26,.35)}
+header b{font-size:20px;letter-spacing:-.02em}
+header span{display:block;color:var(--muted);font-size:13px;font-weight:400}
+nav{margin-left:auto;display:flex;gap:18px;font-size:14px;font-weight:700}
+nav a{color:var(--ink);text-decoration:none}
+.hero{background:linear-gradient(140deg,rgba(255,122,26,.24),rgba(255,176,58,.10) 48%,rgba(38,52,110,.28)),rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.13);border-radius:34px;padding:46px 34px;margin:18px 0;box-shadow:0 28px 70px rgba(0,0,0,.5)}
+.heroFlex{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.heroFlex>div:first-child{flex:1;min-width:280px}
+.hero h1{font-size:clamp(34px,6vw,56px);line-height:1.04;letter-spacing:-.035em;margin:0 0 14px}
+.hero h1 .grad{background:linear-gradient(120deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#d6d9e8;font-size:17px;line-height:1.65;max-width:680px;margin:0 0 24px}
+.logoMark{width:170px;height:170px;border-radius:42px;overflow:hidden;flex:none;margin:0 auto;box-shadow:0 24px 60px rgba(255,122,26,.38);border:1px solid rgba(255,255,255,.16)}
+.logoMark img{width:100%;height:100%;object-fit:cover;display:block}
+.btn{display:inline-block;background:linear-gradient(120deg,var(--accent),var(--accent2));color:#1a0e02;border-radius:999px;padding:14px 24px;font-weight:850;text-decoration:none;margin:0 10px 10px 0;box-shadow:0 14px 34px rgba(255,122,26,.35)}
+.btn2{display:inline-block;background:rgba(255,255,255,.07);color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:13px 23px;font-weight:800;text-decoration:none;margin:0 10px 10px 0}
+.wa{background:#128c4a;color:#fff;box-shadow:0 14px 34px rgba(18,140,74,.32)}
+.small{color:var(--muted);font-size:13px;line-height:1.65}
+h2{font-size:28px;letter-spacing:-.025em;margin:42px 0 8px}
+.lead{color:var(--muted);line-height:1.7;max-width:760px;margin:0 0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px;transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 20px 46px rgba(0,0,0,.5)}
+.card h3{margin:0 0 8px;font-size:17px;letter-spacing:-.01em}
+.card p{color:#c9cde4;line-height:1.62;margin:0;font-size:14px}
+.stepNum{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(120deg,var(--accent),var(--accent2));color:#1a0e02;font-weight:900;margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}
+.tag{background:rgba(255,255,255,.06);border:1.5px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:800;font-size:14px}
+.tag i{font-style:normal;color:var(--muted);font-weight:600;font-size:12px}
+.limits{background:var(--soft);border:1px solid rgba(255,176,58,.35);border-radius:26px;padding:24px;margin:14px 0}
+.limits h3{margin:0 0 10px}
+.limits ul{margin:0;padding-left:20px;color:#e8e2d4;line-height:1.8;font-size:14.5px}
+ol{color:#c9cde4;line-height:1.85;padding-left:22px}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin:10px 0}
+summary{cursor:pointer;font-weight:800}
+details p{color:#c9cde4;line-height:1.7;margin:10px 0 2px;font-size:14.5px}
+footer{border-top:1px solid var(--line);margin-top:46px;padding-top:20px;color:var(--muted);font-size:13px;line-height:1.75}
+.promptMeta{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 14px}
+.promptMeta span{background:var(--soft);border:1px solid rgba(255,176,58,.30);color:#ffd9a8;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:750}
+.copyBtn{display:inline-block;background:linear-gradient(120deg,var(--accent),var(--accent2));color:#1a0e02;border:0;border-radius:999px;padding:10px 20px;font-weight:850;font-size:14px;cursor:pointer;font-family:inherit}
+.copyBtn:hover{transform:translateY(-1px)}
+.exploreNote{color:var(--muted);font-size:13px;line-height:1.65;margin:4px 0 14px}
+.customCta{background:linear-gradient(140deg,rgba(18,140,74,.22),rgba(255,122,26,.16) 55%,rgba(38,52,110,.26)),rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);border-radius:30px;padding:32px 30px;margin:14px 0;box-shadow:0 24px 58px rgba(0,0,0,.45)}
+.customCta h2{margin-top:0}
+.customCta p{color:#d6d9e8;line-height:1.7;max-width:760px}
+.themeTags .tag{font-size:13px;padding:8px 14px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.hero,.card{animation:fadeUp .6s cubic-bezier(.22,.9,.3,1) both}
+.logoMark{animation:floaty 5s ease-in-out infinite}
+.btn,.btn2{transition:transform .18s ease,box-shadow .2s ease}
+.btn:hover,.btn2:hover{transform:translateY(-2px)}
+@media(max-width:620px){nav{display:none}.hero{padding:32px 22px}.logoMark{width:132px;height:132px}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body><div class="wrap">
+<header><img src="icon.png" alt="PromptForge icon" onerror="if(this.src.indexOf('logo.png')===-1){this.src='logo.png'}else{this.style.display='none'}"><div><b>PromptForge</b><span>One viral video in. One master prompt out.</span></div>
+<nav><a href="#how">How it works</a><a href="#features">What you get</a><a href="#explore">Explore</a><a href="#custom">Custom prompt</a><a href="#limits">Honest limits</a><a href="#faq">FAQ</a><a href="#download">Download</a></nav></header>
+
+<section class="hero"><div class="heroFlex"><div>
+<h1>Forge the prompt<br><span class="grad">behind the viral video.</span></h1>
+<p>Paste a YouTube, TikTok or Facebook video link — or upload the video itself — and PromptForge breaks down <b>why it works</b>: the hook, the format, the audience and the tone. Then it forges <b>one professional master prompt</b> you can copy, save in your library and export for your next video.</p>
+<a class="btn" href="PromptForge.apk" download>Download Android APK</a>
+<a class="btn wa" href="https://wa.me/923305913259?text=Assalam%20o%20alaikum%2C%20mujhe%20PromptForge%20ka%20licence%20key%20chahiye.%201%20month%2C%203%20months%20aur%201%20year%20plans%20ki%20tafseel%20bata%20dein.">Get a key on WhatsApp</a>
+<p class="small">Android <span id="versionLine">v1.0.0</span> · A licence key is required to use the app — plans run 1 month, 3 months or 1 year, one key on one device. Ask on WhatsApp and the owner will guide you himself. If Android asks, allow “install unknown apps” once for this first install; after that, updates install from inside the app itself.</p>
+</div><div class="logoMark"><img src="icon.png" alt="PromptForge logo" onerror="if(this.src.indexOf('logo.png')===-1){this.src='logo.png'}else{this.parentNode.style.display='none'}"></div></div>
+</section>
+
+<h2 id="how">How it works</h2>
+<p class="lead">Three steps, from a video you admire to a prompt you can build on.</p>
+<div class="grid">
+<div class="card"><span class="stepNum">1</span><h3>Paste a link or upload a video</h3><p>Paste a YouTube, TikTok or Facebook video link, or upload a video file up to <b>18MB</b>. Add your niche and extra notes if you want, and choose how many ideas the prompt should ask for (1 to 20).</p></div>
+<div class="card"><span class="stepNum">2</span><h3>Read the analysis</h3><p>PromptForge reads the niche, topic angle, hook style, format, audience, tone, title style, what to avoid, and why the video goes viral — laid out in plain cards, not a wall of text.</p></div>
+<div class="card"><span class="stepNum">3</span><h3>Copy your master prompt</h3><p>One professional master prompt, ready to paste into your AI tool. It asks for complete vertical short-video concepts: title, hook text, spoken hook, script, caption and call to action for each idea.</p></div>
+</div>
+
+<h2 id="features">What you get</h2>
+<div class="grid">
+<div class="card"><h3>Full analysis cards</h3><p>Niche, topic angle, hook style, format, audience, tone, quality level, title style, five things to avoid, and why it goes viral — each on its own card.</p></div>
+<div class="card"><h3>One master prompt</h3><p>A single, structured prompt built from the analysis: strong opening hook, hook → setup → escalation → payoff structure, and an exact output format for every concept.</p></div>
+<div class="card"><h3>Link or upload</h3><p>Works from a YouTube, TikTok or Facebook link, or from a video you upload (up to 18MB) when you have the file itself.</p></div>
+<div class="card"><h3>Your niche, your notes</h3><p>Steer the result with an optional niche and extra notes, and pick 1 to 20 ideas per prompt.</p></div>
+<div class="card"><h3>Library</h3><p>Every prompt you forge is saved to your library. Search it, reopen it, copy it again, or delete it when you are done.</p></div>
+<div class="card"><h3>Copy, share, export</h3><p>Copy the master prompt in one tap, share it to another app, or export it as a text or Markdown file.</p></div>
+<div class="card"><h3>Your own free Gemini key</h3><p>You add your own free Gemini key inside the app, so the AI analysis runs on your key. Create one at <a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a>.</p></div>
+<div class="card"><h3>Prompt Library in Explore</h3><p>Ready-made prompts across many themes — wildlife documentary, toddler comedy, ASMR cooking, hydraulic press, ocean mystery, miniature craft, military family stories, USA aircraft, time-lapse, DIY, reveal formats, baby talk show and more. <b>Trending</b> and <b>Hot</b> prompts are marked, and every prompt carries a tool tag so you know which AI tool it suits before you copy it.</p></div>
+<div class="card"><h3>Updates inside the app</h3><p>New versions arrive in-app: tap Update, watch the progress, it installs and relaunches. No browser download again.</p></div>
+</div>
+<div class="tags">
+<span class="tag">YouTube <i>link</i></span>
+<span class="tag">TikTok <i>link</i></span>
+<span class="tag">Facebook <i>link</i></span>
+<span class="tag">Uploaded video <i>up to 18MB</i></span>
+</div>
+
+<h2 id="explore">Explore free prompts</h2>
+<p class="lead">PromptForge also carries a Prompt Library. Browse ready-made prompts in <b>Explore</b>, copy one in a single tap, and paste it into your favourite free video tool. A few free prompts are shown here live from the library — the full library lives in the app, and <b>new prompts are added every week</b>.</p>
+<p class="lead">The library covers a wide range of proven short-video themes. Look for the <b>Trending</b> and <b>Hot</b> marks to spot what is working right now, and check each prompt's <b>tool tag</b> — Veo, Kling, Seedance, Dola, ChatGPT, Gemini or Claude — so you paste it into the right tool first time.</p>
+<div class="tags themeTags">
+<span class="tag">Wildlife documentary</span>
+<span class="tag">Toddler comedy</span>
+<span class="tag">ASMR cooking</span>
+<span class="tag">Hydraulic press</span>
+<span class="tag">Ocean mystery</span>
+<span class="tag">Miniature craft</span>
+<span class="tag">Military family</span>
+<span class="tag">USA aircraft</span>
+<span class="tag">Time-lapse</span>
+<span class="tag">DIY</span>
+<span class="tag">Reveal formats</span>
+<span class="tag">Baby talk show</span>
+<span class="tag">Trending <i>marked in app</i></span>
+<span class="tag">Hot <i>marked in app</i></span>
+</div>
+<p class="exploreNote" id="exploreStatus">Loading free prompts from the library…</p>
+<div class="grid" id="exploreGrid"></div>
+<noscript><p class="small">Free prompts load live from the library. <a href="PromptForge.apk" download>Download the app</a> to browse the full Prompt Library in Explore.</p></noscript>
+<p class="lead"><b>Premium prompts unlock with a licence key.</b> Free prompts stay free to copy; the premium shelf of the library opens for licence holders. Get your key from the owner on WhatsApp — plans run 1 month, 3 months or 1 year, one key on one device.</p>
+<a class="btn" href="PromptForge.apk" download>Open in app for full library</a>
+<a class="btn wa" href="https://wa.me/923305913259?text=Assalam%20o%20alaikum%2C%20mujhe%20PromptForge%20ka%20licence%20key%20chahiye.%201%20month%2C%203%20months%20aur%201%20year%20plans%20ki%20tafseel%20bata%20dein.">Get a key on WhatsApp</a>
+
+<section class="customCta" id="custom">
+<h2>Custom prompt chahiye?</h2>
+<p>Saw a video you want to recreate in your own style, but you would rather have the prompt made for you? Send the reference video link on WhatsApp and tell the owner what you want from it — your niche, your angle, the tool you will paste it into. He will study the reference and make a custom master prompt for you, then send it back on the same chat.</p>
+<p><b>Want it right now, without waiting for anyone?</b> That is what <b>Create</b> inside the app is for: paste the same link yourself and PromptForge forges the analysis and master prompt automatically, in moments, as many times as you like. The custom route is there when you want a human eye on your exact idea; the app route is instant and entirely in your hands.</p>
+<a class="btn wa" href="https://wa.me/923305913259?text=Assalam%20o%20alaikum%2C%20mujhe%20ek%20custom%20prompt%20chahiye.%20Mein%20apko%20reference%20video%20ka%20link%20bhej%20raha%20hoon%2C%20please%20is%20style%20ka%20master%20prompt%20bana%20dein.">Send reference link on WhatsApp</a>
+<a class="btn" href="PromptForge.apk" download>Create instantly in the app</a>
+<p class="small">Send the reference link and a line about your niche or idea — that is all the owner needs to start.</p>
+</section>
+
+<h2 id="limits">Honest limits</h2>
+<div class="limits"><h3>Read this before you ask for a key</h3>
+<ul>
+<li><b>A link is not the video itself.</b> From a link, PromptForge analyses the title, author and thumbnail. It does not watch the full video behind a link, so the analysis is only as deep as that information allows.</li>
+<li><b>An uploaded video is analysed directly</b> — the actual frames and sound — up to <b>18MB</b>. A bigger file must be trimmed or compressed first.</li>
+<li><b>You add your own free Gemini key</b> in the app (<a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a>). With your key, you get the full AI analysis. Without a key, PromptForge still works, but only with a <b>basic analysis</b> — and the app labels it as basic, plainly.</li>
+<li><b>A licence key is required.</b> Plans run 1 month, 3 months or 1 year, and one key works on one device. Get your key from the owner on WhatsApp.</li>
+<li>Your free Gemini key comes with Google's own free limits. If Google pauses your key for the day, the AI analysis pauses with it — the basic analysis still works.</li>
+<li>A master prompt is a starting point, not a promise. No views, growth or income is guaranteed or implied — what you make with the prompt is yours.</li>
+</ul></div>
+
+<h2 id="download">Get the app</h2>
+<ol>
+<li>Tap <b>Download Android APK</b> and install it (allow “install unknown apps” once if Android asks).</li>
+<li>Get your licence key on WhatsApp — plans are 1 month, 3 months and 1 year.</li>
+<li>Open PromptForge and enter the key. One key works on one device.</li>
+<li>Add your free Gemini key in the app for the full AI analysis, or start with the basic analysis.</li>
+<li>Future updates: tap <b>Update</b> inside the app — progress, install, relaunch. No browser needed.</li>
+</ol>
+<a class="btn" href="PromptForge.apk" download>Download Android APK</a>
+<a class="btn2" href="https://wa.me/923305913259?text=Assalam%20o%20alaikum%2C%20mujhe%20PromptForge%20ka%20licence%20key%20chahiye.%201%20month%2C%203%20months%20aur%201%20year%20plans%20ki%20tafseel%20bata%20dein.">Get a key on WhatsApp</a>
+
+<h2 id="faq">Questions</h2>
+<details><summary>What is a master prompt?</summary>
+<p>A master prompt is one complete, carefully structured instruction you paste into an AI tool. Instead of a short line like “make a funny baby video”, it carries the whole recipe: the niche, the hook style, the format, the audience, the tone, what to avoid, and the exact shape of the answer you want back — title, hook text, spoken hook, script, caption and call to action for each idea. PromptForge forges that recipe from a reference video, or you copy a ready-made one from the library in Explore.</p></details>
+<details><summary>Which AI tools do the prompts work with?</summary>
+<p>The prompts are plain text, so they work wherever you can paste text. Library prompts carry a tool tag for the tool they suit best — <b>Veo</b>, <b>Kling</b>, <b>Seedance</b> and <b>Dola</b> for video generation, and <b>ChatGPT</b>, <b>Gemini</b> and <b>Claude</b> for scripts, ideas and full concept lists. Check the tag before you copy, and remember each tool has its own free limits and its own way of reading a prompt, so the same prompt can give a slightly different result in different tools.</p></details>
+<details><summary>How does the licence key work?</summary>
+<p>Message the owner on WhatsApp and he will guide you himself. Licence keys run for <b>1 month</b>, <b>3 months</b> or <b>1 year</b>, and <b>one key works on one device</b> — the key is bound to the phone you first enter it on. Enter the key in the app once and everything unlocks, including the premium prompts in Explore. If you change your phone, message the owner on WhatsApp and he will help you move your key.</p></details>
+<details><summary>What is the difference between free and premium prompts?</summary>
+<p><b>Free prompts</b> in Explore are free for everyone to copy — pick one, tap Copy, and paste it into your favourite free video tool. <b>Premium prompts</b> are the deeper shelf of the library and unlock with a licence key. Both are ready-made and carry their theme and tool tags; the premium shelf simply holds more of the library, including the newest additions.</p></details>
+<details><summary>Are new prompts added to the library?</summary>
+<p>Yes — <b>new prompts are added every week</b>, across themes like wildlife documentary, toddler comedy, ASMR cooking, hydraulic press, ocean mystery, miniature craft, military family, USA aircraft, time-lapse, DIY, reveal formats and baby talk show. Prompts that are performing well are marked <b>Trending</b> or <b>Hot</b> in Explore, so you can spot fresh formats quickly.</p></details>
+<details><summary>Can I get a custom prompt made for me?</summary>
+<p>Yes. Send your reference video link on <a href="https://wa.me/923305913259?text=Assalam%20o%20alaikum%2C%20mujhe%20ek%20custom%20prompt%20chahiye.%20Mein%20apko%20reference%20video%20ka%20link%20bhej%20raha%20hoon%2C%20please%20is%20style%20ka%20master%20prompt%20bana%20dein.">WhatsApp</a> with a line about your niche or idea, and the owner will make a custom master prompt for that reference. If you would rather not wait, <b>Create</b> inside the app does the same job automatically and instantly — paste the link yourself and the analysis and master prompt are forged in moments.</p></details>
+<details><summary>Is the Gemini key really free?</summary>
+<p>Yes. You create your own Gemini key at <a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a> and paste it into PromptForge. Google offers a free tier for these keys, with Google's own daily limits. PromptForge never asks you to pay Google, and your key stays on your device. Without a key, the app gives you a clearly labelled basic analysis instead.</p></details>
+<details><summary>Can I use one key on two phones?</summary>
+<p>No — one key works on one device. That is how the licence is bound. If you change your phone, message the owner on WhatsApp and he will help you move your key.</p></details>
+<details><summary>How big can an uploaded video be?</summary>
+<p>Up to <b>18MB</b>. An uploaded video is analysed directly, frame and sound. If your file is bigger, trim it to the important part or compress it, then upload. A link has no size limit, but a link analysis uses the title, author and thumbnail only.</p></details>
+<details><summary>What happens to my video and my Gemini key?</summary>
+<p>Your Gemini key stays on your device — it is not sent to PromptForge's server. An uploaded video is used for the analysis and is not stored by PromptForge. Your saved prompts live in your library, tied to your licence key.</p></details>
+<details><summary>Which links work?</summary>
+<p>YouTube, TikTok and Facebook video links. For a link, PromptForge reads the title, author and thumbnail and builds the analysis from those. For the deepest analysis, upload the video file itself (up to 18MB).</p></details>
+<details><summary>Can I copy the free prompts and use them in free video tools?</summary>
+<p>Yes — that is exactly what they are for. Open <b>Explore</b> in the app (or copy a free prompt shown on this page), tap Copy, and paste it into the free video tool of your choice. Each tool has its own free limits, so what you can generate depends on that tool. The <b>premium prompts</b> in the library unlock with a licence key — message the owner on WhatsApp for yours.</p></details>
+<details><summary>How do updates work?</summary>
+<p>Inside the app. When a new version is ready, tap Update, watch the progress, and the app installs it and relaunches. You never need to come back to this page for an update.</p></details>
+
+<footer>
+PromptForge · Android <span id="versionLineFooter">v1.0.0</span> · For a licence key, contact the owner on <a href="https://wa.me/923305913259?text=Assalam%20o%20alaikum%2C%20mujhe%20PromptForge%20ka%20licence%20key%20chahiye.">WhatsApp</a><br>
+Made by Salman Khan. A master prompt is a tool, not a guarantee — no result is promised.
+</footer>
+</div>
+<script>
+(function(){
+  function setVersion(name){
+    if(!name) return;
+    var text = 'v' + String(name).replace(/^v/i,'');
+    var a = document.getElementById('versionLine');
+    var b = document.getElementById('versionLineFooter');
+    if(a) a.textContent = text;
+    if(b) b.textContent = text;
+  }
+  try{
+    fetch('version.json', {cache:'no-store'})
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(j){ if(j && j.versionName) setVersion(j.versionName); })
+      .catch(function(){ /* keep the v1.0.0 fallback already on the page */ });
+  }catch(e){ /* keep fallback */ }
+})();
+
+// Explore teaser: free prompts are fetched live from the PromptForge
+// library. Nothing is hardcoded here — if the fetch fails for any
+// reason (offline, blocked, empty), honest fallback cards point to
+// the app instead of showing invented prompts.
+(function(){
+  var grid = document.getElementById('exploreGrid');
+  var status = document.getElementById('exploreStatus');
+  if(!grid) return;
+
+  function el(tag, className, text){
+    var node = document.createElement(tag);
+    if(className) node.className = className;
+    if(text !== undefined && text !== null && text !== '') node.textContent = String(text);
+    return node;
+  }
+
+  function copyText(text, btn){
+    function done(){
+      var old = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(function(){ btn.textContent = old; }, 1800);
+    }
+    function fallbackCopy(){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); done(); }
+      catch(e){ btn.textContent = 'Copy failed — open in app'; }
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fallbackCopy);
+    }else{
+      fallbackCopy();
+    }
+  }
+
+  function promptCard(p){
+    var card = el('div', 'card');
+    card.appendChild(el('h3', '', p.title || p.name || 'Free prompt'));
+    var meta = el('div', 'promptMeta');
+    var category = p.category || p.niche;
+    var tool = p.tool || p.recommended_tool || p.platform;
+    var duration = p.duration || p.length;
+    if(!duration && p.duration_seconds) duration = p.duration_seconds + 's';
+    if(category) meta.appendChild(el('span', '', category));
+    if(tool) meta.appendChild(el('span', '', tool));
+    if(duration) meta.appendChild(el('span', '', duration));
+    if(meta.childNodes.length) card.appendChild(meta);
+    var text = p.prompt_text || p.prompt || p.text || '';
+    if(text){
+      var btn = el('button', 'copyBtn', 'Copy prompt');
+      btn.type = 'button';
+      btn.addEventListener('click', function(){ copyText(text, btn); });
+      card.appendChild(btn);
+    }
+    return card;
+  }
+
+  function fallbackCards(){
+    if(status) status.textContent = 'Free prompts could not load on this page right now — they are waiting in Explore inside the app.';
+    grid.innerHTML = '';
+    var cards = [
+      ['Free prompts in Explore', 'Ready-made prompts you can copy in one tap and paste into your favourite free video tool.'],
+      ['Copy, paste, create', 'No writing from zero: pick a prompt, copy it, and let your video tool do the heavy lifting.'],
+      ['Premium shelf for licence holders', 'Premium prompts unlock with a licence key. Free prompts stay free to copy for everyone.']
+    ];
+    cards.forEach(function(c){
+      var card = el('div', 'card');
+      card.appendChild(el('h3', '', c[0]));
+      card.appendChild(el('p', '', c[1]));
+      var link = el('a', 'btn2', 'Download the app');
+      link.href = 'PromptForge.apk';
+      link.setAttribute('download', '');
+      link.style.marginTop = '14px';
+      card.appendChild(link);
+      grid.appendChild(card);
+    });
+  }
+
+  function showPrompts(list){
+    var usable = list.filter(function(p){
+      return p && (p.prompt_text || p.prompt || p.text) && (p.title || p.name);
+    }).slice(0, 6);
+    if(!usable.length){ fallbackCards(); return; }
+    if(status) status.textContent = 'Free to copy — tap Copy prompt, then paste it into your favourite free video tool.';
+    grid.innerHTML = '';
+    usable.forEach(function(p){ grid.appendChild(promptCard(p)); });
+  }
+
+  var controller = ('AbortController' in window) ? new AbortController() : null;
+  var timer = controller ? setTimeout(function(){ controller.abort(); }, 9000) : null;
+  fetch('https://promptforge.salmankhanllc.workers.dev/api/explore?tier=free', controller ? {signal: controller.signal} : {})
+    .then(function(r){
+      if(timer) clearTimeout(timer);
+      if(!r.ok) throw new Error('explore fetch failed');
+      return r.json();
+    })
+    .then(function(j){
+      var list = Array.isArray(j) ? j : (j.prompts || j.items || j.data || j.results || []);
+      showPrompts(Array.isArray(list) ? list : []);
+    })
+    .catch(function(){
+      if(timer) clearTimeout(timer);
+      fallbackCards();
+    });
+})();
+</script>
+</body></html>
