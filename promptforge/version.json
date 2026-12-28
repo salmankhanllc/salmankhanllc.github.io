@@ -1,8 +1,8 @@
 {
-  "versionCode": 4,
-  "versionName": "1.2.1",
+  "versionCode": 5,
+  "versionName": "1.2.2",
   "apkUrl": "https://salmankhanllc.github.io/promptforge/PromptForge.apk",
-  "apkSha256": "18ebb1dee1618e01f30316552da8242925ac1b4678ef4e8a84a2ae0e15960f2e",
+  "apkSha256": "0b38ed5fa1c304f3cdfbb27d8111f898248600504e942c6966cd70d96b9541c9",
   "apkSize": 169205,
-  "notes": "GenLib 1.2.1 — update loop fix. Tap Update once inside the app; after install the banner will not come back."
+  "notes": "GenLib 1.2.2 — Settings ab saaf widgets mein hai, front screen par ek hi logo, overall professional polish. Tap Update inside the app."
 }
