@@ -1,8 +1,8 @@
 {
-  "versionCode": 35,
-  "versionName": "5.0.4",
+  "versionCode": 36,
+  "versionName": "5.0.5",
   "apkUrl": "https://salmankhanllc.github.io/content-finder/SalFinder.apk",
-  "apkSha256": "4f72be5a51568539dff4a61874e87272ef74faa83536bd9646181bb9832cace3",
+  "apkSha256": "3fa54e9602c10b479ffe1d3dfbfe879642b863e4f379d8fbe348b612da5222e5",
   "apkSize": 283893,
-  "notes": "SalFinder 5.0.4: update loop fix (asal installed version), animated Library, smooth animations har screen. Tap Update inside the app."
+  "notes": "SalFinder 5.0.5: key ek baar activate, dobara nahi mangegi. Naya animated hero. Sahi key par lock nahi lagega. Tap Update inside the app."
 }
