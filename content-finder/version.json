@@ -1,8 +1,8 @@
 {
-  "versionCode": 32,
-  "versionName": "5.0.1",
+  "versionCode": 33,
+  "versionName": "5.0.2",
   "apkUrl": "https://salmankhanllc.github.io/content-finder/SalFinder.apk",
-  "apkSha256": "fc11e73c65699c7e89f0be760027fb49c9b2f1d2f2d5b22e410fe65dd0f08566",
+  "apkSha256": "13b6c2698c23bbea77aeeb2ed4716921bb255599ff82ebaec29f956dd8fff26a",
   "apkSize": 283893,
-  "notes": "SalFinder 5.0.1: naya naam, fox logo wahi. Content Finder + Prompts ek app, ek hi key. Tap Update inside the app."
+  "notes": "SalFinder 5.0.2: naya naam, fox logo wahi. Purani app ke upar update, data aur key mehfooz. Tap Update inside the app."
 }
