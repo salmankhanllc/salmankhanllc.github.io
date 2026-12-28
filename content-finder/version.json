@@ -1,8 +1,8 @@
 {
-  "versionCode": 38,
-  "versionName": "5.0.7",
+  "versionCode": 39,
+  "versionName": "5.0.8",
   "apkUrl": "https://salmankhanllc.github.io/content-finder/SalFinder.apk",
-  "apkSha256": "94f30fbb0bbdc567beff24ec19ce16dc02dd0f6d89f643a22b730ca8c166a07b",
+  "apkSha256": "d7d4eb65f5cd87ff0bc0f34add63063aa34a8cdef920079daab9b316030ac6da",
   "apkSize": 283893,
-  "notes": "SalFinder 5.0.7: impressive animated first screen, fox logo, teen chips, key section chips ke bilkul neeche. Activate ke baad key card har jagah se gayab. Tap Update inside the app."
+  "notes": "SalFinder 5.0.8: likes/comments filters remove, channel videos (200/300/400/500+) aur rozana uploads filter, backend halka + auto-retry, Server busy customer ko nahi dikhega. Tap Update inside the app."
 }
