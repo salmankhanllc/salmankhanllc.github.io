@@ -1,8 +1,8 @@
 {
-  "versionCode": 29,
-  "versionName": "4.10.5",
+  "versionCode": 30,
+  "versionName": "4.10.6",
   "apkUrl": "https://salmankhanllc.github.io/content-finder/SalContentFinder.apk",
-  "apkSha256": "92c581a0eb84bd4443ca34d86c5d056a21e18524d89725349f85b5702d53ff31",
+  "apkSha256": "b912cc181a5d84158d0d5dabe1b8c0ce0a60b5627f3afd06682795634c793b16",
   "apkSize": 283893,
-  "notes": "Version 4.10.5: Home Connect card removed. Light theme fixed on every screen including header. Tap Update inside the app."
+  "notes": "Version 4.10.6: tab badalne par Settings main list par wapas aati hai, sub-page khula nahi rehta. Tap Update inside the app."
 }
