@@ -1,8 +1,8 @@
 {
-  "versionCode": 2,
-  "versionName": "1.1.0",
+  "versionCode": 1,
+  "versionName": "1.0.0",
   "apkUrl": "https://salmankhanllc.github.io/promptforge/PromptForge.apk",
-  "apkSha256": "1bb9821e96dfa970cd26a23b1da27ac8d2620eb1566691883649a459142d54a4",
-  "apkSize": 152821,
-  "notes": "PromptForge 1.1.0: new animated front screen with separate YouTube, TikTok, Facebook and Video Upload tiles, plus an Explore layout fix so prompt cards never clip at the screen edge. Tap Update inside the app."
+  "apkSha256": "6e28f2c2b43b2bbdd43887d92f7613b297b156876e421624d064b73c2e19909c",
+  "apkSize": 169205,
+  "notes": "PromptForge 1.0.0: paste a YouTube, TikTok or Facebook link, or upload a video up to 18MB, and get the analysis plus one professional master prompt. Tap Update inside the app for future versions."
 }
