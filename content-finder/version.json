@@ -1,8 +1,8 @@
 {
-  "versionCode": 20,
-  "versionName": "4.9.1",
+  "versionCode": 21,
+  "versionName": "4.9.2",
   "apkUrl": "https://salmankhanllc.github.io/content-finder/SalContentFinder.apk",
-  "apkSha256": "34f6bcbef7e93f6d8d854141f0147d14aabd23972823ca10e79a4c0750e6e266",
-  "apkSize": 38133,
-  "notes": "Version 4.9.1: Featured niches ab sirf wohi jo Facebook par asal perform karti hain \u2014 Cleaning, History, Animals, Cooking, Satisfying, Rescue, Transformations. Cricket featured se remove. Professional UI polish. Tap Update inside the app."
+  "apkSha256": "1ad7f7ca6ed5b623ec6ae7c312551ef92b4fec52f9a9ca594efbda7b6eb90f8c",
+  "apkSize": 103669,
+  "notes": "Version 4.9.2: Naya professional premium logo har jagah \u2014 app icon, app ke andar, website. Featured niches sirf Facebook-performing: Cleaning, History, Animals, Cooking, Satisfying, Rescue, Transformations. Cricket featured se remove. Tap Update inside the app."
 }
