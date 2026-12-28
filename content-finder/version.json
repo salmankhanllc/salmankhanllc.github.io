@@ -1,8 +1,8 @@
 {
-  "versionCode": 23,
-  "versionName": "4.9.4",
+  "versionCode": 24,
+  "versionName": "4.10.0",
   "apkUrl": "https://salmankhanllc.github.io/content-finder/SalContentFinder.apk",
-  "apkSha256": "528b125ea2bf59fba4d685a68134765395b25d9a87a05600d9b2aacdc0863e7b",
+  "apkSha256": "5e3af2330017da288bc8800f2a04757cf29ef6d1ee2187158273b822d7157fdc",
   "apkSize": 283893,
-  "notes": "Version 4.9.4: Realistic fox logo, Add Link removed, Facebook-style Settings list, plans 1 month / 3 months / 1 year. Tap Update inside the app."
+  "notes": "Version 4.10.0: Professional step-by-step flow (niche boxes, sub-niches, filters, country, language, platform), stronger search ranking and stricter Facebook clean check. Tap Update inside the app."
 }
