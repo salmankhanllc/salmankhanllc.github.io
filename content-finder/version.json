@@ -1,8 +1,8 @@
 {
-  "versionCode": 36,
-  "versionName": "5.0.5",
+  "versionCode": 37,
+  "versionName": "5.0.6",
   "apkUrl": "https://salmankhanllc.github.io/content-finder/SalFinder.apk",
-  "apkSha256": "3fa54e9602c10b479ffe1d3dfbfe879642b863e4f379d8fbe348b612da5222e5",
+  "apkSha256": "780338064bd940f2a89be21d421cb710fe6f10d2dce69c5d0e7fdfa706fa6acb",
   "apkSize": 283893,
-  "notes": "SalFinder 5.0.5: key ek baar activate, dobara nahi mangegi. Naya animated hero. Sahi key par lock nahi lagega. Tap Update inside the app."
+  "notes": "SalFinder 5.0.6: activate ke baad licence key card har tab se gayab. Tap Update inside the app."
 }
