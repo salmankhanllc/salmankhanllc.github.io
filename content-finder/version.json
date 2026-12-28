@@ -1,8 +1,8 @@
 {
-  "versionCode": 16,
-  "versionName": "4.8.1",
+  "versionCode": 17,
+  "versionName": "4.8.2",
   "apkUrl": "https://salmankhanllc.github.io/content-finder/SalContentFinder.apk",
-  "apkSha256": "da4d6fc38cbe6b1a2b5dbc7070d9f1614e8f72abcb07ae9b7992947da8e69ce6",
+  "apkSha256": "f79fffc21539f6dca936348da86a1535d864a1b1aff6c4630cc099b8c7258114",
   "apkSize": 38133,
-  "notes": "Version 4.8.1: Cleaning search wala raw JSON error fix. Search rounds chhote aur tez, server error par bhi hamesha saaf jawab, app khud dobara try karti hai aur Retry button deti hai. Tap Update inside the app."
+  "notes": "Version 4.8.2: Search history ab delete hoti hai \u2014 har search ke saath trash button aur upar Clear all. Tap Update inside the app."
 }
