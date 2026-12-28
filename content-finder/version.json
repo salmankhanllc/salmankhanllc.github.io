@@ -1,8 +1,8 @@
 {
-  "versionCode": 33,
-  "versionName": "5.0.2",
+  "versionCode": 34,
+  "versionName": "5.0.3",
   "apkUrl": "https://salmankhanllc.github.io/content-finder/SalFinder.apk",
-  "apkSha256": "13b6c2698c23bbea77aeeb2ed4716921bb255599ff82ebaec29f956dd8fff26a",
+  "apkSha256": "a767240402b7a78a074fe33604b24c8242f91f02fa7eca4b5fee14962f82d4cd",
   "apkSize": 283893,
-  "notes": "SalFinder 5.0.2: naya naam, fox logo wahi. Purani app ke upar update, data aur key mehfooz. Tap Update inside the app."
+  "notes": "SalFinder 5.0.3: Prompt Generator + Prompt Library badges front screen par, key error saaf nazar ayega, Keys mein asal Live/Not live status. Tap Update inside the app."
 }
