@@ -1,8 +1,8 @@
 {
-  "versionCode": 25,
-  "versionName": "4.10.1",
+  "versionCode": 26,
+  "versionName": "4.10.2",
   "apkUrl": "https://salmankhanllc.github.io/content-finder/SalContentFinder.apk",
-  "apkSha256": "411a1e40472051989ca9e5c9ef6c141aee8eb978c4d2e28a2a4352914fc80b4a",
+  "apkSha256": "b3bcff9ee66c718a2b259e10b876d57653a8ebaff84eb8e39eee1da1ded65d6f",
   "apkSize": 283893,
-  "notes": "Version 4.10.1: Niche suggestions now appear instantly while typing, and Recent searches is clean (no duplicates, no zero-result entries). Tap Update inside the app."
+  "notes": "Version 4.10.2: Fixed the update loop \u2014 the app now knows its real version, so after this update it will not ask again. Tap Update inside the app."
 }
