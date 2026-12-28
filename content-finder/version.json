@@ -1,8 +1,8 @@
 {
-  "versionCode": 39,
-  "versionName": "5.0.8",
+  "versionCode": 40,
+  "versionName": "5.0.9",
   "apkUrl": "https://salmankhanllc.github.io/content-finder/SalFinder.apk",
-  "apkSha256": "d7d4eb65f5cd87ff0bc0f34add63063aa34a8cdef920079daab9b316030ac6da",
+  "apkSha256": "24d8403ef312830f4ee893685bcb8a7d03c235956e8a08cbdf98c7993d04d98b",
   "apkSize": 283893,
-  "notes": "SalFinder 5.0.8: likes/comments filters remove, channel videos (200/300/400/500+) aur rozana uploads filter, backend halka + auto-retry, Server busy customer ko nahi dikhega. Tap Update inside the app."
+  "notes": "SalFinder 5.0.9: Prompt Generator remove, sirf Prompt Library. Likes/comments filters remove, channel videos 200/300/400/500+ aur rozana uploads filter. Animated professional design, backend halka + auto-retry. Tap Update inside the app."
 }
