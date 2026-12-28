@@ -1,8 +1,8 @@
 {
-  "versionCode": 34,
-  "versionName": "5.0.3",
+  "versionCode": 35,
+  "versionName": "5.0.4",
   "apkUrl": "https://salmankhanllc.github.io/content-finder/SalFinder.apk",
-  "apkSha256": "a767240402b7a78a074fe33604b24c8242f91f02fa7eca4b5fee14962f82d4cd",
+  "apkSha256": "4f72be5a51568539dff4a61874e87272ef74faa83536bd9646181bb9832cace3",
   "apkSize": 283893,
-  "notes": "SalFinder 5.0.3: Prompt Generator + Prompt Library badges front screen par, key error saaf nazar ayega, Keys mein asal Live/Not live status. Tap Update inside the app."
+  "notes": "SalFinder 5.0.4: update loop fix (asal installed version), animated Library, smooth animations har screen. Tap Update inside the app."
 }
