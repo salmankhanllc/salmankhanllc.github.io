@@ -1,8 +1,8 @@
 {
-  "versionCode": 18,
-  "versionName": "4.8.3",
+  "versionCode": 19,
+  "versionName": "4.9.0",
   "apkUrl": "https://salmankhanllc.github.io/content-finder/SalContentFinder.apk",
-  "apkSha256": "d074fb4ee4b4579510fd5f87b756a8daccaa35d6258a8b15c84f62d8a6ddb18b",
+  "apkSha256": "964b403221f02e77280b974a7e5273b699220edbc45672f81e8a87d31336bb0c",
   "apkSize": 38133,
-  "notes": "Version 4.8.3: Strict filters ab sach batate hain \u2014 kitne channels search hue, kis filter ne kitni videos kaati, aur kaun sa filter loosen karna hai. Searched 0 par sources exhausted kabhi nahi. Tap Update inside the app."
+  "notes": "Version 4.9.0: Niche library \u2014 104,263 niches, 33 categories. History likho, 10,327 niches milenge. Niche chuno, subscribers/views filters lagao, search chalao. Tap Update inside the app."
 }
