@@ -1,8 +1,8 @@
 {
-  "versionCode": 7,
-  "versionName": "1.2.3",
+  "versionCode": 8,
+  "versionName": "1.2.4",
   "apkUrl": "https://salmankhanllc.github.io/content-finder/SalContentFinderKeys.apk",
-  "apkSha256": "c1333355802bc12000d6e3163536e76161cbab83b287d8056503399053eab807",
+  "apkSha256": "bae431629471720976785b2a8b774a7af807676ab61a277ac52bcc52acca622a",
   "apkSize": 271605,
-  "notes": "Sal Content Finder Keys 1.2.3: realistic fox logo, plans 1 month / 3 months / 1 year."
+  "notes": "Sal Content Finder Keys 1.2.4: merged app ki keys + prompt library add/edit/delete, fox logo."
 }
