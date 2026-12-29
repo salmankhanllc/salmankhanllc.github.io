@@ -1,8 +1,8 @@
 {
-  "versionCode": 45,
-  "versionName": "5.1.4",
+  "versionCode": 46,
+  "versionName": "5.1.5",
   "apkUrl": "https://salmankhanllc.github.io/content-finder/SalFinder.apk",
-  "apkSha256": "ac9b12d3dcf23c3dae54341b5a65c1b900b03ae0f9479c20bfce1c4240f70485",
+  "apkSha256": "29efacc3cf23d152c3e6a156acdde46f646de63b2ed8ed1bf03c4dc052343136",
   "apkSize": 283893,
-  "notes": "SalFinder 5.1.4: backend mazboot, research tez, History section, same channel dobara nahi. Tap Update inside the app."
+  "notes": "SalFinder 5.1.5: jo topic library mein nahi hai us par bhi research chalegi, custom topic kabhi block nahi. Tap Update inside the app."
 }
