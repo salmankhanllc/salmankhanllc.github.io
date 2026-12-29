@@ -1,8 +1,8 @@
 {
-  "versionCode": 11,
-  "versionName": "1.2.7",
+  "versionCode": 12,
+  "versionName": "1.2.8",
   "apkUrl": "https://salmankhanllc.github.io/content-finder/SalKeys.apk",
-  "apkSha256": "3aa8177ae8f0deba73f4f51bf10262570dd295e8ba5b42f03d6a1cf0c8954140",
+  "apkSha256": "8784c0814b82a17105eef54042b48113d62bbca8e9174eded5a08313d3b36f24",
   "apkSize": 271605,
-  "notes": "Sal Keys 1.2.7: Prompt Library ka alag tab, asal installed version, smooth animations."
+  "notes": "Sal Keys 1.2.8: Refresh button, Online/Live/login/use ki asal information, tez performance."
 }
