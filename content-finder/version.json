@@ -1,8 +1,8 @@
 {
-  "versionCode": 41,
-  "versionName": "5.1.0",
+  "versionCode": 42,
+  "versionName": "5.1.1",
   "apkUrl": "https://salmankhanllc.github.io/content-finder/SalFinder.apk",
-  "apkSha256": "3224dfe3412cd2e300e42066d06bef269c866ea1550172d87936adb4433f7919",
+  "apkSha256": "4a69f7d7c8f633ef24293fb66ac9bbb9912057aa375fe57df71cbdd41bebe438",
   "apkSize": 283893,
-  "notes": "SalFinder 5.1.0: animated cinematic naya style — living aurora background, shine, spring cards, glowing search. Backend tez: seconds mein zyada asal channel data, strict filters par bhi results, not listed par channel remove nahi, verified pehle. Channel videos 50+/100+ bhi. Tap Update inside the app."
+  "notes": "SalFinder 5.1.1: Settings saaf aur professional. Tap Update inside the app."
 }
