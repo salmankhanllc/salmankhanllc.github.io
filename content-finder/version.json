@@ -1,8 +1,8 @@
 {
-  "versionCode": 42,
-  "versionName": "5.1.1",
+  "versionCode": 43,
+  "versionName": "5.1.2",
   "apkUrl": "https://salmankhanllc.github.io/content-finder/SalFinder.apk",
-  "apkSha256": "4a69f7d7c8f633ef24293fb66ac9bbb9912057aa375fe57df71cbdd41bebe438",
+  "apkSha256": "6011546b0bf4c2ac6a6477a5631511e375ebac07daab111d05ca4aeb80a5568c",
   "apkSize": 283893,
-  "notes": "SalFinder 5.1.1: Settings saaf aur professional. Tap Update inside the app."
+  "notes": "SalFinder 5.1.2: login/Live status asal aur tez. Tap Update inside the app."
 }
