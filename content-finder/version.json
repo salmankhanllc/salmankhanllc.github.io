@@ -1,8 +1,8 @@
 {
-  "versionCode": 46,
-  "versionName": "5.1.5",
-  "apkUrl": "https://salmankhanllc.github.io/content-finder/SalFinder.apk",
-  "apkSha256": "29efacc3cf23d152c3e6a156acdde46f646de63b2ed8ed1bf03c4dc052343136",
-  "apkSize": 283893,
-  "notes": "SalFinder 5.1.5: jo topic library mein nahi hai us par bhi research chalegi, custom topic kabhi block nahi. Tap Update inside the app."
+  "versionCode": 49,
+  "versionName": "5.1.5-test5",
+  "apkUrl": "https://raw.githubusercontent.com/salmankhanllc/salmankhanllc.github.io/main/content-finder/test/SalFinder-TEST5-NEW-DESIGN.apk",
+  "apkSha256": "f1e934d4aecd87a27f72163672723e5b19a3a7369156dc6cd5e2ced7a07868e5",
+  "apkSize": 374067,
+  "notes": "SalFinder TEST5 NEW DESIGN (sal test only): naya cream/pine/orange design, whole-search packs, WhatsApp share + hashtags. Tap Update now inside the app."
 }
