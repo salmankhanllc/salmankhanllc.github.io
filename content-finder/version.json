@@ -1,8 +1,8 @@
 {
-  "versionCode": 46,
-  "versionName": "5.1.5",
-  "apkUrl": "https://salmankhanllc.github.io/content-finder/SalFinder.apk",
-  "apkSha256": "29efacc3cf23d152c3e6a156acdde46f646de63b2ed8ed1bf03c4dc052343136",
-  "apkSize": 283893,
-  "notes": "SalFinder 5.1.5: tap Update inside the app."
+  "versionCode": 62,
+  "versionName": "5.2.0",
+  "apkUrl": "https://raw.githubusercontent.com/salmankhanllc/salmankhanllc.github.io/main/content-finder/SalFinder.apk",
+  "apkSha256": "2cff5ca67613fbda10101d0c0153c2ccc5aa2797d1acd4837e72384d589895e8",
+  "apkSize": 451891,
+  "notes": "SalFinder 5.2.0: strict Shorts-only channels, stronger Facebook check, 14,230 curated niches. Tap Update now inside the app."
 }
