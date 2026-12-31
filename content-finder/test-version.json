@@ -1,8 +1,8 @@
 {
-  "versionCode": 52,
-  "versionName": "5.1.5-test8",
-  "apkUrl": "https://raw.githubusercontent.com/salmankhanllc/salmankhanllc.github.io/main/content-finder/test/SalFinder-TEST8-CINEMATIC.apk",
-  "apkSha256": "12189924a3825b584e78267373ab97a47fe4b611cb4f456688962880179d3eae",
+  "versionCode": 53,
+  "versionName": "5.1.5-test9",
+  "apkUrl": "https://raw.githubusercontent.com/salmankhanllc/salmankhanllc.github.io/main/content-finder/test/SalFinder-TEST9-CINEMATIC.apk",
+  "apkSha256": "3d661d1f97ebdf25b8f96ed90b13e6ec480624cc010b370e02d7f889f9593e69",
   "apkSize": 447795,
-  "notes": "SalFinder TEST8 (sal test only): cinematic design + History save fix. Tap Update now inside the app."
+  "notes": "SalFinder TEST9 (sal test only): cinematic design + History fix + blank-screen fix. Tap Update now inside the app."
 }
