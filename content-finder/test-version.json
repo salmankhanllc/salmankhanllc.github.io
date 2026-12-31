@@ -1,8 +1,8 @@
 {
-  "versionCode": 61,
-  "versionName": "5.1.5-test17",
-  "apkUrl": "https://raw.githubusercontent.com/salmankhanllc/salmankhanllc.github.io/main/content-finder/test/SalFinder-TEST17-CINEMATIC.apk",
-  "apkSha256": "6eb945fbef47346832d85ae94774a9b7c6b4b082ea51799d3a228cf47415f8c2",
-  "apkSize": 451891,
-  "notes": "SalFinder TEST17 (sal test only): weak platforms out of Discover, readable filters, honest clean-so-far, easy English, 14,230 curated niches. Tap Update now inside the app."
+    "apkSha256": "0088e585a2f746401e33f74fd20a89ca4556db799be1b294349e4cc2ae11c9fb",
+    "apkSize": 451891,
+    "apkUrl": "https://raw.githubusercontent.com/salmankhanllc/salmankhanllc.github.io/main/content-finder/test/SalFinder-TEST18-CINEMATIC.apk",
+    "notes": "SalFinder TEST18 (sal test only): strict Shorts-only channel gate, long/inactive channels out, stronger Facebook check (8+ searches), honest clean count, 14,230 curated niches. Tap Update now inside the app.",
+    "versionCode": 62,
+    "versionName": "5.1.5-test18"
 }
