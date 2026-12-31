@@ -1,8 +1,8 @@
 {
-  "versionCode": 63,
-  "versionName": "5.2.1",
+  "versionCode": 64,
+  "versionName": "5.2.2",
   "apkUrl": "https://raw.githubusercontent.com/salmankhanllc/salmankhanllc.github.io/main/content-finder/SalFinder.apk",
-  "apkSha256": "01059f7080b5a488be5f74757d3c531b0fb38e616fb60545acd3a92c51e23ace",
+  "apkSha256": "5614e2404a05663d04c9e1191630fcbf482c285e094e6620dc8a579ed7900c87",
   "apkSize": 451891,
-  "notes": "SalFinder 5.2.1 is live for everyone: strict Shorts-only channels, stronger Facebook check, honest clean count, curated USA-premium niches. Tap Update now inside the app."
+  "notes": "SalFinder 5.2.2: duplicate filters removed, Clear all clears everything, result summary shows why, bigger research pool. Tap Update now inside the app."
 }
