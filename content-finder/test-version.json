@@ -1,8 +1,1 @@
-{
-  "versionCode": 65,
-  "versionName": "5.2.3-test19",
-  "apkUrl": "https://raw.githubusercontent.com/salmankhanllc/salmankhanllc.github.io/main/content-finder/test/SalFinder-TEST19-LOADING.apk",
-  "apkSha256": "8574418bd5832eb9849760e0c125dce7cb3d3ea049ba4c89006348ee08a6803f",
-  "apkSize": 451891,
-  "notes": "TEST19 LOADING FIX (sal testing only, NOT live): app opens instantly from cache, splash short. Test karke batao, phir live hoga."
-}
+{"apkSha256":"faf0bd5b1981e1c97e746c1f7dd3b29c4d172e94e868b16a7365da873759da67","apkSize":451891,"apkUrl":"https://raw.githubusercontent.com/salmankhanllc/salmankhanllc.github.io/main/content-finder/test/SalFinder-TEST20-CLEAR.apk","notes":"TEST20 CLEAR FIX (sal testing only, NOT live): Clear removes saved research for good, 0-clean research does not auto-save, empty card text readable. Test karke batao, phir live hoga.","versionCode":66,"versionName":"5.2.4-test20"}
