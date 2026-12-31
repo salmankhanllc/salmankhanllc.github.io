@@ -1,8 +1,8 @@
 {
-  "versionCode": 53,
-  "versionName": "5.1.5-test9",
-  "apkUrl": "https://raw.githubusercontent.com/salmankhanllc/salmankhanllc.github.io/main/content-finder/test/SalFinder-TEST9-CINEMATIC.apk",
-  "apkSha256": "3d661d1f97ebdf25b8f96ed90b13e6ec480624cc010b370e02d7f889f9593e69",
+  "versionCode": 54,
+  "versionName": "5.1.5-test10",
+  "apkUrl": "https://raw.githubusercontent.com/salmankhanllc/salmankhanllc.github.io/main/content-finder/test/SalFinder-TEST10-CINEMATIC.apk",
+  "apkSha256": "3f821f8eca9ef661a0f6dc055a5c3dd4d6025672c7d14f109cae645cd5cff990",
   "apkSize": 447795,
-  "notes": "SalFinder TEST9 (sal test only): cinematic design + History fix + blank-screen fix. Tap Update now inside the app."
+  "notes": "SalFinder TEST10 (sal test only): Facebook-Clean main feature, 1,355,419 niches, icons + Discover filters redesign. Tap Update now inside the app."
 }
