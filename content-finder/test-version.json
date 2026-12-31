@@ -1,8 +1,8 @@
 {
-  "versionCode": 59,
-  "versionName": "5.1.5-test15",
-  "apkUrl": "https://raw.githubusercontent.com/salmankhanllc/salmankhanllc.github.io/main/content-finder/test/SalFinder-TEST15-CINEMATIC.apk",
-  "apkSha256": "4ef49b75d66f3c46323f35b11f2c70108555e24393208820b507c37bbf5552e4",
+  "versionCode": 60,
+  "versionName": "5.1.5-test16",
+  "apkUrl": "https://raw.githubusercontent.com/salmankhanllc/salmankhanllc.github.io/main/content-finder/test/SalFinder-TEST16-CINEMATIC.apk",
+  "apkSha256": "8b1db287adb1e3e85e5b766aa4f9bd1aa001849735358ae3ac5685cd5e71c5b0",
   "apkSize": 451891,
-  "notes": "SalFinder TEST15 (sal test only): clean research cards, Shorts-only best video, evidence drawer stays open, your filters on results, right hashtags, faster checking. Tap Update now inside the app."
+  "notes": "SalFinder TEST16 (sal test only): original TikTok icon, no search badge number, no hashtags on cards, 11,438 curated niches, better platform search. Tap Update now inside the app."
 }
