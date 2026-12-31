@@ -1,8 +1,8 @@
 {
-  "versionCode": 46,
-  "versionName": "5.1.5",
-  "apkUrl": "https://salmankhanllc.github.io/content-finder/SalFinder.apk",
-  "apkSha256": "29efacc3cf23d152c3e6a156acdde46f646de63b2ed8ed1bf03c4dc052343136",
-  "apkSize": 283893,
-  "notes": "SalFinder 5.1.5: tap Update inside the app."
+  "versionCode": 51,
+  "versionName": "5.1.5-test7",
+  "apkUrl": "https://raw.githubusercontent.com/salmankhanllc/salmankhanllc.github.io/main/content-finder/test/SalFinder-TEST7-CINEMATIC.apk",
+  "apkSha256": "cc230f33310039ac3f254709b17f93303c7c514a462a0b2550c2f0b7c0f0905d",
+  "apkSize": 447795,
+  "notes": "SalFinder TEST7 CINEMATIC (sal test only): pink/red gradient, bara Scout Fox hero, cinematic animations. Tap Update now inside the app."
 }
