@@ -1,8 +1,8 @@
 {
-  "versionCode": 58,
-  "versionName": "5.1.5-test14",
-  "apkUrl": "https://raw.githubusercontent.com/salmankhanllc/salmankhanllc.github.io/main/content-finder/test/SalFinder-TEST14-CINEMATIC.apk",
-  "apkSha256": "6fea6d9eb1255928e788dbec0b4e95aa64a154be5aae1864b6d7fef6bb2d9238",
+  "versionCode": 59,
+  "versionName": "5.1.5-test15",
+  "apkUrl": "https://raw.githubusercontent.com/salmankhanllc/salmankhanllc.github.io/main/content-finder/test/SalFinder-TEST15-CINEMATIC.apk",
+  "apkSha256": "4ef49b75d66f3c46323f35b11f2c70108555e24393208820b507c37bbf5552e4",
   "apkSize": 451891,
-  "notes": "SalFinder TEST14 (sal test only): Scout hero back to first style, 6,753 curated niches honest count, clean suggestions auto scroll. Tap Update now inside the app."
+  "notes": "SalFinder TEST15 (sal test only): clean research cards, Shorts-only best video, evidence drawer stays open, your filters on results, right hashtags, faster checking. Tap Update now inside the app."
 }
