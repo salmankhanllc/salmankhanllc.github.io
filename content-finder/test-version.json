@@ -1,8 +1,8 @@
 {
-  "versionCode": 56,
-  "versionName": "5.1.5-test12",
-  "apkUrl": "https://raw.githubusercontent.com/salmankhanllc/salmankhanllc.github.io/main/content-finder/test/SalFinder-TEST12-CINEMATIC.apk",
-  "apkSha256": "2bb9b3f74cac0303378f4ad63735b206d9549fe92004fe8557afb640f90b0506",
-  "apkSize": 447795,
-  "notes": "SalFinder TEST12 (sal test only): platform icons fixed, Scout fox full face, easy English, History clear. Tap Update now inside the app."
+  "versionCode": 57,
+  "versionName": "5.1.5-test13",
+  "apkUrl": "https://raw.githubusercontent.com/salmankhanllc/salmankhanllc.github.io/main/content-finder/test/SalFinder-TEST13-CINEMATIC.apk",
+  "apkSha256": "231f0ac8b8b301257337cc1fde87a49487c9b0f29565b6142afa99e202805e14",
+  "apkSize": 451891,
+  "notes": "SalFinder TEST13 (sal test only): original platform icons, small WhatsApp button, Scout smaller, preset inside Filters. Tap Update now inside the app."
 }
