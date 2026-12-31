@@ -1,8 +1,8 @@
 {
-  "versionCode": 54,
-  "versionName": "5.1.5-test10",
-  "apkUrl": "https://raw.githubusercontent.com/salmankhanllc/salmankhanllc.github.io/main/content-finder/test/SalFinder-TEST10-CINEMATIC.apk",
-  "apkSha256": "3f821f8eca9ef661a0f6dc055a5c3dd4d6025672c7d14f109cae645cd5cff990",
+  "versionCode": 55,
+  "versionName": "5.1.5-test11",
+  "apkUrl": "https://raw.githubusercontent.com/salmankhanllc/salmankhanllc.github.io/main/content-finder/test/SalFinder-TEST11-CINEMATIC.apk",
+  "apkSha256": "8eade2042898fa17c4ed9d43e7602d76a489fa68f1c2d292428813514c1c3b1f",
   "apkSize": 447795,
-  "notes": "SalFinder TEST10 (sal test only): Facebook-Clean main feature, 1,355,419 niches, icons + Discover filters redesign. Tap Update now inside the app."
+  "notes": "SalFinder TEST11 (sal test only): USA premium, clean easy English, 1,372,488 niches, Facebook-Clean evidence. Tap Update now inside the app."
 }
