@@ -1,8 +1,8 @@
 {
-  "versionCode": 76,
-  "versionName": "5.3.3",
+  "versionCode": 77,
+  "versionName": "5.3.4",
   "apkUrl": "https://raw.githubusercontent.com/salmankhanllc/salmankhanllc.github.io/main/content-finder/SalFinder.apk",
-  "apkSha256": "f9ff41503f467ace0da193f9e8efd7a08b3c9001d32346b85b2f0b361632861d",
+  "apkSha256": "1e8c355cac331de9cd0b947e1d322f9752cf04bc736060a6eca455f78fc5b47a",
   "apkSize": 455987,
-  "notes": "SalFinder 5.3.3: faster opening, Clear really clears, search fixed (no Server busy loop), only relevant Shorts channels, Facebook check stronger (bio link and exact titles), WW1 niches added, 57,037 niches. Tap Update now inside the app."
+  "notes": "SalFinder 5.3.4: search sources empty hon to app ab filters ko ilzaam nahi deti, web-search fallback se asal channels aate hain, searched count asal. Tap Update now inside the app."
 }
