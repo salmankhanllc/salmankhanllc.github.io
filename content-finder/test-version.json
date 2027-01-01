@@ -1,1 +1,8 @@
-{"apkSha256": "148e97fc58e7775bd8bf828c0b44e13b165148322dc0a3035f9c6fb0ee74a729", "apkSize": 455987, "apkUrl": "https://raw.githubusercontent.com/salmankhanllc/salmankhanllc.github.io/main/content-finder/test/SalFinder-TEST29-SEARCH.apk", "notes": "TEST29 WWI FIX (sal testing only, NOT live): WW1 niches add - Wwi/Ww1/Great War likhne par World War I niches pehle, WWII alag. Test karke batao, phir live hoga.", "versionCode": 75, "versionName": "5.3.3-test29"}
+{
+  "versionCode": 76,
+  "versionName": "5.3.3",
+  "apkUrl": "https://raw.githubusercontent.com/salmankhanllc/salmankhanllc.github.io/main/content-finder/SalFinder.apk",
+  "apkSha256": "f9ff41503f467ace0da193f9e8efd7a08b3c9001d32346b85b2f0b361632861d",
+  "apkSize": 455987,
+  "notes": "SalFinder 5.3.3: faster opening, Clear really clears, search fixed (no Server busy loop), only relevant Shorts channels, Facebook check stronger (bio link and exact titles), WW1 niches added, 57,037 niches. Tap Update now inside the app."
+}
